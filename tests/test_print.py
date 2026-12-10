@@ -120,7 +120,11 @@ def test_print_word_list(app):
     chip(app, "かきこみ")
     check_pdf(app, 2, land=False)
     assert app.page.locator("#print-pages .pp-list-row").count() == 14
-    chip(app, "なし（テスト）")
+    # 4線には 字を のせない（お手本は 横の 絵カードの 英語）
+    assert app.page.locator("#print-pages svg text").count() == 0
+    assert app.page.locator("#print-pages .pp-list-row .pp-pic.full").count() == 14
+    chip(app, "絵だけ（テスト）")
+    assert app.page.locator("#print-pages .pp-list-row .pp-pic.full").count() == 0
     assert app.page.locator("#print-pages svg text").count() == 0
     chip(app, "いちらん")
     check_pdf(app, 1, land=False)
