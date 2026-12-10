@@ -3346,8 +3346,10 @@
     const PRINT_OPT_KEY = 'pdPrintOpts';
     const PRINT_DEFAULTS = { kind:'cards', per:8, label:true, karutaYomi:true, karutaMark:true,
         bingoSize:4, bingoCount:4, bingoFree:true, bingoTwoUp:false, bingoLabel:true, bingoCall:true,
-        listMode:'write', listModel:'trace' };
+        listMode:'write', listModel:'card' };
     let printOpts = Object.assign({}, PRINT_DEFAULTS, loadJSON(PRINT_OPT_KEY, {}));
+    // 前の版の お手本(trace/black/none)を 絵カードの えらびかたに よみかえる
+    if(printOpts.listModel !== 'card' && printOpts.listModel !== 'pic') printOpts.listModel = printOpts.listModel === 'none' ? 'pic' : 'card';
     let printGrade = null;
     let printPrevView = null;   // もどるで かえる 画面
     let printTitle = '';
@@ -3525,7 +3527,7 @@
             if(have && have < need) box.appendChild(el('div','pv-note', `ことばが ${need - have}語 たりないので、のこりは ★FREE に なります（${need}語 あると ぜんぶ ことばに なります）`));
         } else {
             choice(row('かたち'), 'listMode', [['write','かきこみ（8語）'],['list','いちらん（24語）']]);
-            if(o.listMode === 'write') choice(row('お手本'), 'listModel', [['trace','うすい字（なぞる）'],['black','こい字（見て書く）'],['none','なし（テスト）']]);
+            if(o.listMode === 'write') choice(row('お手本'), 'listModel', [['card','絵カード（英語つき）'],['pic','絵だけ（テスト）']]);
         }
         const t = document.getElementById('pv-title');
         t.oninput = ()=>{ printTitle = t.value; renderPrintPages(); };
@@ -3573,8 +3575,10 @@
         }
         return h;
     }
-    // 英語の4線(SVG)。model: 'black' | 'trace' | 'none'
-    function fourLine(w, h, word, model){
+    // 英語の4線(SVG)。線だけを ひく。
+    // お手本の字は 4線に のせない: 手もとの フォントで 4線の 高さに ぴったり あう 字は
+    // 出せないので、ずれた お手本に なってしまう。お手本は 横の 絵カードの 英語に まかせる。
+    function fourLine(w, h){
         const NS = 'http://www.w3.org/2000/svg';
         const svg = document.createElementNS(NS, 'svg');
         svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
@@ -3589,18 +3593,6 @@
             if(i === 1) l.setAttribute('stroke-dasharray', '1.2 0.8');
             svg.appendChild(l);
         });
-        if(word && model !== 'none'){
-            const t = document.createElementNS(NS, 'text');
-            const fs = b * 0.4 / 0.52;
-            t.setAttribute('x', 1.5); t.setAttribute('y', ys[2]);
-            t.setAttribute('font-size', fs.toFixed(2));
-            t.setAttribute('font-family', "'UD Digi Kyokasho NK-R','UD デジタル 教科書体 NK-R','UD Digi Kyokasho N-R',Arial,sans-serif");
-            t.setAttribute('fill', model === 'trace' ? '#c8ced2' : '#222');
-            const est = word.length * fs * 0.55, room = w - 3;
-            if(est > room){ t.setAttribute('textLength', room); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
-            t.textContent = word;
-            svg.appendChild(t);
-        }
         return svg;
     }
     function footer(p, text){ p.appendChild(el('div','pp-foot', text)); }
@@ -3759,8 +3751,8 @@
                 part.forEach((it, i)=>{
                     const r = el('div','pp-list-row'); r.style.height = mm(rowH);
                     r.appendChild(el('div','pp-num', String(pi*24 + i + 1)));
-                    r.appendChild(picBox(it, 26, rowH - 3, false));
-                    r.appendChild(fourLine(W/2 - 40, rowH - 4, it.word, 'black'));
+                    r.appendChild(picBox(it, 26, rowH - 3, true));
+                    r.appendChild(fourLine(W/2 - 40, rowH - 4));
                     g.appendChild(r);
                 });
                 // 2れつ目が 上から ならぶように 左→右ではなく 上→下の じゅんに する
@@ -3776,11 +3768,11 @@
                 part.forEach((it, i)=>{
                     const r = el('div','pp-list-row'); r.style.height = mm(rowH);
                     r.appendChild(el('div','pp-num', String(pi*8 + i + 1)));
-                    r.appendChild(picBox(it, 42, rowH - 4, false));
+                    r.appendChild(picBox(it, 42, rowH - 4, o.listModel !== 'pic'));
                     const rest = W - 6 - 42 - 9;
                     const col = el('div'); col.style.display = 'flex'; col.style.flexDirection = 'column'; col.style.gap = mm(1);
-                    col.appendChild(fourLine(rest, (rowH - 3) / 2, it.word, o.listModel));
-                    col.appendChild(fourLine(rest, (rowH - 3) / 2, '', 'none'));
+                    col.appendChild(fourLine(rest, (rowH - 3) / 2));
+                    col.appendChild(fourLine(rest, (rowH - 3) / 2));
                     r.appendChild(col);
                     p.appendChild(r);
                 });
