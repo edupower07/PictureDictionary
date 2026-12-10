@@ -511,6 +511,28 @@
         .present-stage { max-width: 640px; margin: 0 auto; background: white; border-radius: 30px; border: 5px solid var(--flash-border); box-shadow: var(--shadow-hover); padding: 20px; }
         .present-counter { display: inline-block; background: #636e72; color: white; font-family: monospace; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-bottom: 10px; }
         .present-img { width: 80%; max-width: 380px; aspect-ratio: 4/3; object-fit: contain; margin: 0 auto; display: block; }
+        /* ことばが 2つ・3つの 文は 絵も ならべる */
+        .present-imgs { display: flex; justify-content: center; gap: 8px; flex-wrap: nowrap; }
+        .present-imgs .present-img { margin: 0; min-width: 0; flex: 0 1 auto; }
+        .present-imgs.n2 .present-img { width: 48%; }
+        .present-imgs.n3 .present-img { width: 32%; }
+        .present-imgs .img-fallback { width: 60%; aspect-ratio: 4/3; height: auto; font-size: 1.4rem; }
+        .present-stage { position: relative; touch-action: pan-y; }
+        .present-big-btn { position: absolute; top: 12px; right: 14px; border: 2px solid #dfe6e9; background: white; border-radius: 14px; padding: 4px 10px; font-weight: 800; cursor: pointer; color: #636e72; font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 0.85rem; }
+        /* 大きく(電子黒板・プロジェクター用)*/
+        #speech-present-view.big { position: fixed; inset: 0; z-index: 1500; background: white; overflow-y: auto; padding: 12px; }
+        #speech-present-view.big .present-stage { max-width: none; min-height: calc(100vh - 24px); border-width: 6px; display: flex; flex-direction: column; justify-content: center; }
+        #speech-present-view.big .present-img { max-width: none; width: auto; height: 42vh; }
+        #speech-present-view.big .present-imgs.n2 .present-img, #speech-present-view.big .present-imgs.n3 .present-img { width: auto; max-width: 32%; }
+        #speech-present-view.big .present-imgs.n2 .present-img { max-width: 48%; }
+        #speech-present-view.big .present-text { font-size: clamp(2rem, 5.5vw, 5rem); }
+        #speech-present-view.big .present-counter { font-size: 1.3rem; align-self: center; }
+        #speech-present-view.big .present-hint, #speech-present-view.big .present-auto-row, #speech-present-view.big > div:last-child { display: none; }
+        .speech-mini-btn.dup { background: #eef4ff; color: #3867d6; }
+        .speech-mini-btn.cmp { background: #fff3e0; color: #e67e22; }
+        .speech-undo { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; background: #2d3436; color: white; border-radius: 14px; padding: 8px 14px; margin: 0 auto 12px; max-width: 640px; font-weight: bold; font-size: 0.9rem; }
+        .speech-undo button { border: none; background: var(--accent-yellow); color: #6b4e00; border-radius: 12px; padding: 6px 14px; font-weight: 800; cursor: pointer; font-family: 'M PLUS Rounded 1c', sans-serif; }
+        .present-rec-btn.timer::after { content: attr(data-sec); margin-left: 6px; font-family: monospace; }
         .present-text { font-size: 1.8rem; font-weight: 800; color: var(--text-color); margin: 15px 0; line-height: 1.3; min-height: 2.6em; display: flex; align-items: center; justify-content: center; }
         .present-nav { display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 15px; }
         .present-arrow { width: 64px; height: 64px; border-radius: 50%; border: none; background: var(--accent-purple); color: white; font-size: 1.8rem; cursor: pointer; box-shadow: var(--shadow); transition: 0.15s; }
@@ -865,6 +887,7 @@
         </div>
         <div class="speech-reorder-hint" id="speech-reorder-hint">⠿ を ドラッグ、または ▲▼ ボタンで じゅんばんを かえられるよ</div>
         <div id="speech-dup-hint" class="speech-dup-hint" style="display:none"></div>
+        <div id="speech-undo" class="speech-undo" style="display:none"></div>
         <div id="speech-list"></div>
     </div>
 
@@ -903,7 +926,8 @@
     <div id="speech-present-view" class="hidden fade-in">
         <div class="present-stage">
             <div id="present-counter" class="present-counter">1 / 1</div>
-            <img id="present-img" class="present-img" src="" onerror="this.style.display='none'">
+            <button id="present-big-btn" class="present-big-btn" onclick="togglePresentBig()" title="大きく表示（電子黒板・プロジェクター）">⛶ 大きく</button>
+            <div id="present-imgs" class="present-imgs"></div>
             <div id="present-text" class="present-text"></div>
             <div class="present-nav">
                 <button id="present-prev" class="present-arrow" onclick="presentMove(-1)">◀</button>
@@ -913,6 +937,8 @@
             <div class="present-rec-row">
                 <button id="present-rec" class="present-rec-btn" onclick="presentToggleRec()">🎙 ろくおん</button>
                 <button id="present-mine" class="present-mine-btn" onclick="presentPlayMine()" style="display:none">▶ じぶんの声</button>
+                <button id="present-compare" class="present-mine-btn" onclick="presentCompare()" style="display:none" title="おてほん → じぶんの声 の じゅんに きく">🔁 くらべる</button>
+                <button id="present-prevrec" class="present-mine-btn" onclick="presentPlayPrev()" style="display:none" title="ひとつ まえに ろくおんした 声">⏪ まえの声</button>
             </div>
             <div class="present-hint">🔊 は おてほん。じぶんで 言ってから きいてみよう！</div>
             <div class="present-auto-row">
@@ -1235,6 +1261,10 @@
         updateNavButtons();
         if(timer) clearInterval(timer);
         speechSynthesis.cancel();
+        // ろくおん中に はなれたら マイクを とめる / 大きく表示を もどす
+        if(typeof stopSpeechRecording === 'function') stopSpeechRecording();
+        const pv = document.getElementById('speech-present-view');
+        if(pv.classList.contains('big')) togglePresentBig(false);
         window.scrollTo(0, 0);
     }
 
@@ -1250,7 +1280,8 @@
         }
         if (!active && isSetDictionary() && !document.getElementById('home-view').classList.contains('hidden')) { openSetsView(); return; }
         if (active === 'flash-view' || active === 'flash-result-view') { openBankMenu(); }
-        else if (active === 'speech-menu-view' || active === 'speech-present-view') { goTop(); }
+        else if (active === 'speech-present-view') { openSpeechMenu(); }
+        else if (active === 'speech-menu-view') { goTop(); }
         else if (active === 'speech-build-view') {
             if (!document.getElementById('speech-step2').classList.contains('hidden')) {
                 document.getElementById('speech-step2').classList.add('hidden');
@@ -1647,7 +1678,7 @@
             const old = list[at];
             const next = Object.assign({}, entry, { id: old.id });
             if(old.rec && old.text === entry.text) next.rec = old.rec;
-            else if(old.rec) removeSpeechRec(old.id);
+            else if(old.rec) removeAllSpeechRec(old.id);
             list[at] = next;
             showOverlay('✏','なおしたよ！');
         } else {
@@ -1922,7 +1953,11 @@
         }catch(e){}
     }
 
-    let speechRecorder = null, speechRecChunks = [], speechRecId = null;
+    let speechRecorder = null, speechRecChunks = [], speechRecId = null, speechRecTimer = null;
+    const SPEECH_REC_MAX_SEC = 30;   // とめわすれても 30びょうで とまる
+    const PREV_REC = id => id + '#prev';   // ひとつ まえの ろくおん(聞きくらべ用)
+    function stopSpeechRecording(){ if(isSpeechRecording()) speechRecorder.stop(); }
+    async function removeAllSpeechRec(id){ await removeSpeechRec(id); await removeSpeechRec(PREV_REC(id)); }
     function isSpeechRecording(){ return !!(speechRecorder && speechRecorder.state === 'recording'); }
     async function toggleSpeechRec(id, btn){
         if(isSpeechRecording()){ speechRecorder.stop(); return; }
@@ -1940,37 +1975,69 @@
                 const blob = new Blob(speechRecChunks, { type: mt || 'audio/webm' });
                 stream.getTracks().forEach(t=>t.stop());
                 speechRecorder = null; speechRecId = null;
+                clearInterval(speechRecTimer); speechRecTimer = null;
                 try{
+                    // まえの ろくおんは「まえの声」として 1つだけ のこす
+                    const old = await loadSpeechRec(id);
+                    if(old) await saveSpeechRec(PREV_REC(id), old);
                     await saveSpeechRec(id, blob);
                     const list = getSpeech(); const s = list.find(x=>x.id===id);
-                    if(s){ s.rec = 1; setSpeech(list); }
+                    if(s){ s.rec = 1; if(old) s.recPrev = 1; setSpeech(list); }
                     showOverlay('🎙','ろくおん できた！');
                 }catch(e){ alert('ろくおんを ほぞん できませんでした。'); }
                 renderSpeechList(); refreshPresentRecBtns();
             };
             speechRecorder.start();
             if(btn){ btn.classList.add('recording'); btn.textContent = '■'; }
+            const started = Date.now();
+            speechRecTimer = setInterval(()=>{
+                const sec = Math.floor((Date.now() - started) / 1000);
+                const pb = document.getElementById('present-rec');
+                if(pb && pb.classList.contains('recording')){ pb.classList.add('timer'); pb.dataset.sec = (SPEECH_REC_MAX_SEC - sec) + 's'; }
+                if(sec >= SPEECH_REC_MAX_SEC) stopSpeechRecording();
+            }, 250);
         }catch(e){ alert('マイクが つかえませんでした。ブラウザの きょかを かくにんしてね。'); }
     }
+    let speechAudio = null;
     async function playMySpeechVoice(id){
         const blob = await loadSpeechRec(id);
         if(!blob) return;
         speechSynthesis.cancel();
+        if(speechAudio){ try{ speechAudio.pause(); }catch(e){} }
         const url = URL.createObjectURL(blob);
         const a = new Audio(url);
+        speechAudio = a;
         a.onended = ()=>URL.revokeObjectURL(url);
         a.play().catch(()=>{});
     }
+    // 🔁 くらべる: おてほん → (すこし あけて) じぶんの声 の じゅんに ながす
+    let compareToken = 0;
+    function compareSpeech(id, text){
+        stopPresentAutoplay();
+        const token = ++compareToken;
+        let done = false;
+        const mine = (ev)=>{
+            if(done || token !== compareToken) return;
+            if(ev && ev.error) return;          // とちゅうで とめられた
+            done = true;
+            setTimeout(()=>{ if(token === compareToken) playMySpeechVoice(id); }, 500);
+        };
+        speak(text, 1.0, mine);
+        setTimeout(()=>mine(), 2500 + text.length * 110);   // 読みおわりの しらせが こない ブラウザ むけ
+    }
     async function clearMySpeechVoice(id){
-        await removeSpeechRec(id);
+        await removeAllSpeechRec(id);
         const list = getSpeech(); const s = list.find(x=>x.id===id);
-        if(s){ delete s.rec; setSpeech(list); }
+        if(s){ delete s.rec; delete s.recPrev; setSpeech(list); }
         renderSpeechList(); refreshPresentRecBtns();
     }
 
     // ── メニュー（つくった文の いちらん）──
     function openSpeechMenu(){
         stopPresentAutoplay();
+        compareToken++;
+        const pv = document.getElementById('speech-present-view');
+        if(pv.classList.contains('big')) togglePresentBig(false);
         editingSpeechId = null;
         ['grade-select-view','speech-build-view','speech-present-view'].forEach(id=>document.getElementById(id).classList.add('hidden'));
         document.getElementById('speech-menu-view').classList.remove('hidden');
@@ -2029,20 +2096,24 @@
             mine.onclick=()=>playMySpeechVoice(s.id);
             const mineDel = document.createElement('button'); mineDel.className='speech-mini-btn minedel'; mineDel.textContent='🚫'; mineDel.title='ろくおんを けす';
             mineDel.onclick=()=>clearMySpeechVoice(s.id);
+            const cmp = document.createElement('button'); cmp.className='speech-mini-btn cmp'; cmp.textContent='🔁'; cmp.title='おてほん → じぶんの声 で くらべる';
+            cmp.onclick=()=>compareSpeech(s.id, s.text);
+            const dup = document.createElement('button'); dup.className='speech-mini-btn dup'; dup.textContent='📄'; dup.title='この文を コピーする';
+            dup.onclick=()=>duplicateSpeech(i);
             const up = document.createElement('button'); up.className='speech-mini-btn up'; up.textContent='▲'; if(i===0) up.disabled=true; up.onclick=()=>moveSpeech(i,-1);
             const down = document.createElement('button'); down.className='speech-mini-btn down'; down.textContent='▼'; if(i===list.length-1) down.disabled=true; down.onclick=()=>moveSpeech(i,1);
             const del = document.createElement('button'); del.className='speech-mini-btn del'; del.textContent='🗑'; del.onclick=()=>deleteSpeech(i);
 
             const btns = document.createElement('div'); btns.className='speech-row-btns';
             btns.append(play, rec);
-            if(s.rec) btns.append(mine, mineDel);
+            if(s.rec) btns.append(mine, cmp, mineDel);
             // ✏ なおす（えらんだ ことばを そのまま 引きついで つくりなおせる）
             if(tplById(s.tplId) || s.tplId === 'fixed'){
                 const edit = document.createElement('button'); edit.className='speech-mini-btn edit'; edit.textContent='✏'; edit.title='この文を なおす';
                 edit.onclick=()=>editSpeech(i);
                 btns.append(edit);
             }
-            btns.append(up, down, del);
+            btns.append(dup, up, down, del);
             row.append(handle, num, img, text, btns);
             cont.appendChild(row);
         });
@@ -2122,12 +2193,58 @@
         setSpeech(list);
         renderSpeechList();
     }
+    // 🗑 は すぐに けすが、しばらくは「もとにもどす」が できる(ろくおんも そのあいだは のこす)
+    let speechUndo = null;
     function deleteSpeech(i){
+        flushSpeechUndo();
         const list = getSpeech();
         const gone = list.splice(i,1)[0];
+        if(!gone) return;
         setSpeech(list);
-        if(gone && gone.id) removeSpeechRec(gone.id);
+        speechUndo = { entry:gone, index:i, timer:setTimeout(flushSpeechUndo, 10000) };
         renderSpeechList();
+        renderSpeechUndo();
+    }
+    function flushSpeechUndo(){
+        if(!speechUndo) return;
+        clearTimeout(speechUndo.timer);
+        const g = speechUndo.entry;
+        speechUndo = null;
+        if(g && g.id && !getSpeech().some(x=>x.id===g.id)) removeAllSpeechRec(g.id);
+        renderSpeechUndo();
+    }
+    function undoSpeechDelete(){
+        if(!speechUndo) return;
+        clearTimeout(speechUndo.timer);
+        const list = getSpeech();
+        list.splice(Math.min(speechUndo.index, list.length), 0, speechUndo.entry);
+        setSpeech(list);
+        speechUndo = null;
+        renderSpeechList();
+        renderSpeechUndo();
+    }
+    function renderSpeechUndo(){
+        const box = document.getElementById('speech-undo');
+        if(!box) return;
+        box.innerHTML = '';
+        if(!speechUndo){ box.style.display = 'none'; return; }
+        box.append('🗑 けしたよ：', Object.assign(document.createElement('span'), { textContent: speechUndo.entry.text }));
+        const b = document.createElement('button'); b.textContent = '↩ もとに もどす'; b.onclick = undoSpeechDelete;
+        box.appendChild(b);
+        box.style.display = 'flex';
+    }
+    // 📄 コピー: すぐ下に おなじ文を つくる(ろくおんは コピーしない)。✏ で かえて つかう
+    function duplicateSpeech(i){
+        const list = getSpeech();
+        const s = list[i];
+        if(!s) return;
+        const copy = JSON.parse(JSON.stringify(s));
+        copy.id = newSpeechId();
+        delete copy.rec; delete copy.recPrev;
+        list.splice(i + 1, 0, copy);
+        setSpeech(list);
+        renderSpeechList();
+        showOverlay('📄','コピーしたよ！ ✏ で なおそう');
     }
 
     // ── ① 文のかたちを えらぶ ──
@@ -2406,6 +2523,7 @@
     function startPresent(){
         const list = getSpeech();
         if(list.length===0) return;
+        stopSpeechRecording(); flushSpeechUndo();
         presentIdx=0;
         document.getElementById('speech-menu-view').classList.add('hidden');
         document.getElementById('speech-present-view').classList.remove('hidden');
@@ -2420,8 +2538,11 @@
         presentIdx = Math.max(0, Math.min(presentIdx, list.length-1));
         const s = list[presentIdx];
         document.getElementById('present-counter').textContent = `${presentIdx+1} / ${list.length}`;
-        const img = document.getElementById('present-img');
-        img.style.display=''; img.src=(s.words && s.words[0] ? s.words[0].img : s.img);
+        const imgs = document.getElementById('present-imgs');
+        const ws = (s.words && s.words.length ? s.words : [{ word:s.word, img:s.img }]).slice(0, SPEECH_MAX_WORDS);
+        imgs.innerHTML = '';
+        imgs.className = 'present-imgs n' + ws.length;
+        ws.forEach(w=>{ const im = document.createElement('img'); im.className = 'present-img'; fallbackImg(im, w.word); im.src = w.img; imgs.appendChild(im); });
         document.getElementById('present-text').textContent = s.text;
         document.getElementById('present-prev').disabled = presentIdx===0;
         document.getElementById('present-next').disabled = presentIdx===list.length-1;
@@ -2438,9 +2559,54 @@
         recBtn.classList.toggle('recording', isSpeechRecording() && speechRecId===s.id);
         recBtn.textContent = (isSpeechRecording() && speechRecId===s.id) ? '■ とめる' : '🎙 ろくおん';
         mineBtn.style.display = s.rec ? '' : 'none';
+        document.getElementById('present-compare').style.display = s.rec ? '' : 'none';
+        document.getElementById('present-prevrec').style.display = s.rec && s.recPrev ? '' : 'none';
+        if(!(isSpeechRecording() && speechRecId===s.id)) recBtn.classList.remove('timer');
         refreshPresentAutoBtns();
     }
-    function presentMove(dir){ stopPresentAutoplay(); presentIdx+=dir; showPresent(); }
+    function presentMove(dir){
+        const n = getSpeech().length;
+        if(presentIdx + dir < 0 || presentIdx + dir >= n) return;
+        stopPresentAutoplay(); stopSpeechRecording(); compareToken++;
+        presentIdx += dir; showPresent();
+    }
+    function presentCompare(){ const s = getSpeech()[presentIdx]; if(s) compareSpeech(s.id, s.text); }
+    function presentPlayPrev(){ const s = getSpeech()[presentIdx]; if(s) playMySpeechVoice(PREV_REC(s.id)); }
+    // ⛶ 大きく: 画面いっぱいに 大きな字で(電子黒板・プロジェクター)。もういちど おすか Esc で もどる
+    function togglePresentBig(force){
+        const v = document.getElementById('speech-present-view');
+        const on = force === undefined ? !v.classList.contains('big') : force;
+        v.classList.toggle('big', on);
+        document.getElementById('present-big-btn').textContent = on ? '✕ もどす' : '⛶ 大きく';
+        try{
+            if(on && v.requestFullscreen && !document.fullscreenElement) v.requestFullscreen().catch(()=>{});
+            if(!on && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+        }catch(e){}
+    }
+    document.addEventListener('fullscreenchange', ()=>{
+        const v = document.getElementById('speech-present-view');
+        if(!document.fullscreenElement && v.classList.contains('big')) togglePresentBig(false);
+    });
+    // ← → / PageUp PageDown(プレゼン用リモコン)で すすむ・もどる
+    document.addEventListener('keydown', (e)=>{
+        const v = document.getElementById('speech-present-view');
+        if(v.classList.contains('hidden')) return;
+        if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+        if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); presentMove(1); }
+        else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); presentMove(-1); }
+        else if(e.key === 'Escape' && v.classList.contains('big')) togglePresentBig(false);
+    });
+    // タッチで よこに スワイプしても すすむ
+    (function(){
+        let sx = null, sy = 0;
+        const stage = document.querySelector('#speech-present-view .present-stage');
+        stage.addEventListener('pointerdown', e=>{ if(e.pointerType === 'mouse' || e.target.closest('button')) { sx = null; return; } sx = e.clientX; sy = e.clientY; });
+        stage.addEventListener('pointerup', e=>{
+            if(sx === null) return;
+            const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+            if(Math.abs(dx) > 60 && Math.abs(dy) < 50) presentMove(dx < 0 ? 1 : -1);
+        });
+    })();
     function playPresent(){ stopPresentAutoplay(); const list=getSpeech(); if(list[presentIdx]) speak(list[presentIdx].text); }
 
     // ── とおしで きく: 1文ずつ 読んで、おわったら つぎへ すすむ（おしたときだけ うごく）──
