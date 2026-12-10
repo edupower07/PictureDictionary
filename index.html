@@ -518,6 +518,93 @@
         .present-arrow:disabled { background: #dfe6e9; color: #b2bec3; cursor: default; box-shadow: none; }
         .present-speak { width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--accent-yellow); background: white; font-size: 2.4rem; cursor: pointer; box-shadow: var(--shadow); }
         .present-speak:active { transform: scale(0.95); background: #fffbe7; }
+
+        /* --- 🖨 いんさつ（先生用）--- */
+        .tool-entry-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 500px; margin: 15px auto 0; }
+        .tool-entry-btn { flex: 1 1 140px; border: 3px solid white; border-radius: 18px; padding: 10px 12px; background: white; box-shadow: var(--shadow); cursor: pointer; font-weight: 800; color: var(--text-color); font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.2s; }
+        .tool-entry-btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+        .tool-entry-btn small { display: block; font-size: 0.7rem; color: #888; font-weight: bold; }
+        .tool-entry-btn .ico { font-size: 1.5rem; }
+        #print-view { max-width: 1100px; margin: 0 auto; }
+        .pv-panel { background: white; border-radius: 18px; box-shadow: var(--shadow); padding: 12px 14px; margin-bottom: 14px; }
+        .pv-step { font-weight: 800; color: #636e72; margin: 4px 0 8px; font-size: 1rem; }
+        .pv-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+        .pv-label { font-size: 0.85rem; font-weight: 800; color: #888; margin-right: 4px; }
+        .pv-chip { border: 2px solid #dfe6e9; background: white; border-radius: 30px; padding: 5px 12px; font-weight: 800; cursor: pointer; color: #636e72; font-size: 0.85rem; font-family: 'M PLUS Rounded 1c', sans-serif; }
+        .pv-chip.active { background: var(--primary); border-color: var(--primary); color: white; }
+        .pv-chip.part { border-color: var(--primary); color: #00838f; }
+        .pv-chip:disabled { opacity: 0.35; cursor: default; }
+        .pv-kind { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+        @media (max-width: 600px) { .pv-kind { grid-template-columns: 1fr 1fr; } }
+        .pv-kind button { border: 3px solid #dfe6e9; background: white; border-radius: 14px; padding: 8px 4px; font-weight: 800; cursor: pointer; font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 0.95rem; color: var(--text-color); }
+        .pv-kind button small { display: block; font-size: 0.7rem; color: #888; }
+        .pv-kind button.active { border-color: var(--accent-purple); background: #f3f1ff; }
+        .pv-sel { display: flex; flex-wrap: wrap; gap: 4px; max-height: 150px; overflow-y: auto; padding: 4px; background: #f7f9fa; border-radius: 10px; }
+        .pv-sel-item { position: relative; width: 64px; height: 46px; background: white; border-radius: 6px; border: 2px solid #eee; cursor: pointer; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .pv-sel-item img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+        .pv-sel-item .img-fallback { width: 100%; height: 100%; font-size: 0.6rem; padding: 2px; }
+        .pv-sel-item::after { content: '✕'; position: absolute; top: 0; right: 0; background: rgba(214,48,49,0.85); color: white; font-size: 0.6rem; width: 14px; height: 14px; line-height: 14px; text-align: center; border-bottom-left-radius: 6px; }
+        .pv-count { font-weight: 800; color: var(--accent-purple); }
+        .pv-note { font-size: 0.8rem; color: #b36b00; font-weight: bold; }
+        .pv-input { border: 2px solid #dfe6e9; border-radius: 10px; padding: 6px 10px; font-size: 0.95rem; font-family: 'M PLUS Rounded 1c', sans-serif; min-width: 0; flex: 1 1 180px; -webkit-user-select: text; user-select: text; }
+        .pv-num { width: 70px; flex: 0 0 auto; }
+        .pv-actions { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; position: sticky; bottom: 0; background: rgba(255,255,255,0.96); padding: 10px; border-radius: 16px; box-shadow: 0 -4px 15px rgba(0,0,0,0.08); z-index: 20; margin-bottom: 14px; }
+        .pv-print-btn { border: none; border-radius: 18px; padding: 12px 26px; font-weight: 800; font-size: 1.1rem; cursor: pointer; background: var(--accent-purple); color: white; box-shadow: var(--shadow); font-family: 'M PLUS Rounded 1c', sans-serif; }
+        .pv-print-btn:disabled { background: #dfe6e9; color: #b2bec3; cursor: not-allowed; }
+        #print-pages { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 10px 0 40px; overflow-x: hidden; }
+
+        /* いんさつする紙（画面では見本として ちいさく ならべる）*/
+        .pp-page { width: 210mm; height: 297mm; padding: 10mm; box-sizing: border-box; background: white; position: relative; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.18); color: #222; font-family: 'M PLUS Rounded 1c', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .pp-page.land { width: 297mm; height: 210mm; }
+        .pp-grid { display: grid; position: absolute; left: 10mm; top: 10mm; }
+        .pp-cell { border: 0.3mm dashed #b2bec3; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; box-sizing: border-box; position: relative; }
+        .pp-pic { overflow: hidden; display: flex; align-items: flex-start; justify-content: center; flex-shrink: 0; }
+        .pp-pic img { width: 100%; height: auto; display: block; }
+        .pp-pic.full img { height: 100%; object-fit: contain; }
+        .pp-pic .img-fallback { width: 100%; height: 100%; font-size: 6mm; background: none; }
+        .pp-head { display: flex; align-items: flex-end; gap: 6mm; border-bottom: 0.5mm solid #636e72; padding-bottom: 2mm; margin-bottom: 4mm; }
+        .pp-title { font-size: 7mm; font-weight: 800; flex: 1; min-width: 0; font-family: 'Fredoka One', 'M PLUS Rounded 1c', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pp-name { font-size: 4mm; font-weight: 800; white-space: nowrap; }
+        .pp-name span { display: inline-block; border-bottom: 0.3mm solid #222; min-width: 12mm; }
+        .pp-name span.long { min-width: 45mm; }
+        .pp-foot { position: absolute; right: 10mm; bottom: 4mm; font-size: 2.8mm; color: #aaa; }
+        /* かるた */
+        .pp-karuta { border: 0.8mm solid #6c5ce7; border-radius: 3mm; }
+        .pp-mark { position: absolute; left: 2mm; top: 2mm; width: 11mm; height: 11mm; border-radius: 50%; border: 0.6mm solid #6c5ce7; color: #6c5ce7; display: flex; align-items: center; justify-content: center; font-size: 7mm; font-weight: 800; font-family: Arial, sans-serif; background: white; z-index: 2; }
+        .pp-yomi { font-weight: 800; text-align: center; line-height: 1.1; font-family: Arial, 'M PLUS Rounded 1c', sans-serif; padding: 0 2mm; word-break: break-word; }
+        .pp-yomi-row { display: flex; align-items: center; gap: 3mm; width: 100%; padding: 0 3mm; box-sizing: border-box; }
+        .pp-yomi-row .pp-yomi { flex: 1; text-align: left; }
+        /* ビンゴ */
+        .pp-bingo { display: flex; flex-direction: column; align-items: center; }
+        .pp-bingo-title { font-family: 'Fredoka One', Arial, sans-serif; color: #e84393; letter-spacing: 2mm; font-weight: 800; }
+        .pp-bingo-grid { display: grid; border: 0.8mm solid #2d3436; }
+        .pp-bingo-grid > div { border: 0.4mm solid #636e72; display: flex; align-items: center; justify-content: center; overflow: hidden; box-sizing: border-box; }
+        .pp-free { font-family: 'Fredoka One', Arial, sans-serif; color: #f1c40f; font-weight: 800; text-align: center; line-height: 1; }
+        .pp-free small { display: block; color: #636e72; }
+        .pp-bingo-no { position: absolute; right: 0; top: 0; font-size: 3mm; color: #aaa; }
+        .pp-call { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+        .pp-call > div { display: flex; align-items: center; gap: 2mm; border: 0.3mm solid #dfe6e9; border-radius: 2mm; padding: 1mm 2mm; font-size: 3.6mm; font-weight: 800; font-family: Arial, sans-serif; overflow: hidden; }
+        .pp-call .box { width: 4mm; height: 4mm; border: 0.4mm solid #636e72; flex-shrink: 0; }
+        /* 単語リスト */
+        .pp-list-row { display: flex; align-items: center; gap: 3mm; border-bottom: 0.3mm dashed #dfe6e9; box-sizing: border-box; }
+        .pp-list-row svg { display: block; flex-shrink: 0; }
+        .pp-num { width: 6mm; text-align: right; font-size: 3.5mm; color: #888; font-weight: 800; flex-shrink: 0; }
+
+        @page { size: A4 portrait; margin: 0; }
+        @page pdland { size: A4 landscape; margin: 0; }
+        @media print {
+            html, body { background: white !important; }
+            header, #overlay, #speaking-modal, #terms-modal { display: none !important; }
+            #main-container { max-width: none; padding: 0; margin: 0; min-height: 0; }
+            #main-container > :not(#print-view) { display: none !important; }
+            #print-view > :not(#print-pages) { display: none !important; }
+            #print-pages { display: block; padding: 0; zoom: 1 !important; }
+            /* ちょうど 297mm だと 端数で 白紙が 1まい ふえることがあるので ほんの少し ちいさく */
+            .pp-page { box-shadow: none; margin: 0; height: 296.5mm; break-after: page; page-break-after: always; }
+            .pp-page.land { height: 209.5mm; }
+            .pp-page.land { page: pdland; }
+            .pp-page:last-child { break-after: auto; page-break-after: auto; }
+        }
     </style>
 </head>
 <body>
@@ -548,6 +635,10 @@
         <div class="speech-entry-btn" onclick="openSpeechMenu()">
             <div class="bank-icon">🎤</div>
             <div class="bank-text"><div class="bank-title">My Speech</div><div class="bank-sub">えいごで はっぴょうを つくろう</div></div>
+        </div>
+
+        <div class="tool-entry-row">
+            <button class="tool-entry-btn" id="print-entry-btn" onclick="openPrintView()"><span class="ico">🖨</span><span>いんさつ<small>先生用・A4</small></span></button>
         </div>
 
         <div class="terms-link-area">
@@ -610,6 +701,7 @@
         <div id="header-area" style="text-align:center; margin-bottom:10px;">
             <h2 id="view-title" style="margin:0; font-size:1.5rem;">Title</h2>
             <button id="replay-btn" class="nav-btn hidden" style="margin-top:15px;" onclick="replayAudio()">🔊 もういちど聞く</button>
+            <button id="print-cat-btn" class="nav-btn hidden" style="margin-top:8px; background:#a29bfe;" onclick="printCurrentCategory()">🖨 このカテゴリーを いんさつ</button>
         </div>
         <div id="karuta-bar" class="scoreboard hidden">
             <div style="background:white; padding:8px 25px; border-radius:30px; font-weight:bold; box-shadow:var(--shadow);">のこり: <span id="k-left" style="color:var(--accent-purple); font-size:1.1rem;">0</span></div>
@@ -774,6 +866,33 @@
         <div style="text-align:center; margin-top:20px;">
             <button class="nav-btn" style="background:#b2bec3;" onclick="openSpeechMenu()">おわる</button>
         </div>
+    </div>
+
+    <div id="print-view" class="hidden fade-in">
+        <h2 style="text-align:center; color:#6c5ce7; margin:0 0 10px;">🖨 いんさつ <small style="font-size:0.9rem; color:#888;">（先生用・A4）</small></h2>
+        <div class="pv-panel">
+            <div class="pv-step">① いんさつする ことば <span class="pv-count" id="pv-count">0語</span></div>
+            <div class="pv-row" id="pv-grades"></div>
+            <div class="pv-row" id="pv-cats"></div>
+            <div class="pv-row" id="pv-sources"></div>
+            <div class="pv-sel" id="pv-sel"></div>
+        </div>
+        <div class="pv-panel">
+            <div class="pv-step">② つくるもの</div>
+            <div class="pv-kind" id="pv-kind">
+                <button data-kind="cards">🃏 絵カード<small>1・4・8・16枚</small></button>
+                <button data-kind="karuta">🎴 かるた札<small>取り札・読み札</small></button>
+                <button data-kind="bingo">🎯 ビンゴ用紙<small>3×3〜5×5</small></button>
+                <button data-kind="list">📝 単語リスト<small>ワークシート</small></button>
+            </div>
+            <div id="pv-opts"></div>
+            <div class="pv-row"><span class="pv-label">タイトル</span><input id="pv-title" class="pv-input" type="text" maxlength="40" placeholder="（なしでもOK）"></div>
+        </div>
+        <div class="pv-actions">
+            <span id="pv-pages" style="font-weight:800; color:#636e72;"></span>
+            <button id="pv-print-btn" class="pv-print-btn" onclick="doPrint()">🖨 いんさつする</button>
+        </div>
+        <div id="print-pages"></div>
     </div>
 
     <div id="speaking-modal" class="hidden">
@@ -1027,7 +1146,7 @@
     }
 
     function goTop() {
-        ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'home-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'home-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view', 'print-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
         document.getElementById('grade-select-view').classList.remove('hidden');
         updateNavButtons();
         if(timer) clearInterval(timer);
@@ -1036,8 +1155,9 @@
     }
 
     function handleBack() {
-        const views = ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view'];
+        const views = ['print-view', 'app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view'];
         let active = views.find(v => !document.getElementById(v).classList.contains('hidden'));
+        if (active === 'print-view') { closePrintView(); return; }
         if (active === 'flash-view' || active === 'flash-result-view') { openBankMenu(); }
         else if (active === 'speech-menu-view' || active === 'speech-present-view') { goTop(); }
         else if (active === 'speech-build-view') {
@@ -1139,6 +1259,7 @@
         document.getElementById('memory-bar').classList.add('hidden');
         document.getElementById('replay-btn').classList.add('hidden');
         document.getElementById('replay-btn').classList.remove('large-replay');
+        document.getElementById('print-cat-btn').classList.add('hidden');
         document.getElementById('card-area').className = 'grid'; 
         document.getElementById('card-area').innerHTML = '';
         updateNavButtons();
@@ -1181,7 +1302,8 @@
         return card;
     }
 
-    function startStudy(key){ startAppView(); const data=dictionary[key]; document.getElementById('view-title').innerText=data.label_en; const area=document.getElementById('card-area'); data.items.forEach(itemStr=>{ area.appendChild(buildWordCard(itemStr, {mic:true, heart:true, slow:true, speakOnTap:true})); }); }
+    function printCurrentCategory(){ if(selectedCatKey && dictionary[selectedCatKey]) openPrintView(dictionary[selectedCatKey].items.slice(), dictionary[selectedCatKey].label_en); }
+    function startStudy(key){ startAppView(); document.getElementById('print-cat-btn').classList.remove('hidden'); const data=dictionary[key]; document.getElementById('view-title').innerText=data.label_en; const area=document.getElementById('card-area'); data.items.forEach(itemStr=>{ area.appendChild(buildWordCard(itemStr, {mic:true, heart:true, slow:true, speakOnTap:true})); }); }
     function toggleHeart(e, itemStr, el){ e.stopPropagation(); if(isInBank(itemStr)){ removeFromBank(itemStr); el.classList.remove('saved'); }else{ addToBank(itemStr); el.classList.add('saved'); } }
     function showBankList(action){ mode='bank_'+action; startAppView(); document.getElementById('view-title').innerText=action==='check'?"Check Word Bank":"Organize Bank"; const bank=getBank(); if(bank.length===0){ document.getElementById('card-area').innerHTML="<div class='empty-msg'>Empty<br><span style='font-size:1rem'>中身はなにもありません</span></div>"; return; } const area=document.getElementById('card-area'); bank.forEach(itemStr=>{ const opts=action==='organize'?{remove:true}:{mic:true, slow:true, speakOnTap:true}; area.appendChild(buildWordCard(itemStr, opts)); }); }
     function removeItemFromBank(e, itemStr, cardEl){ e.stopPropagation(); removeFromBank(itemStr); cardEl.style.opacity='0'; setTimeout(()=>{ cardEl.remove(); if(getBank().length===0){ document.getElementById('card-area').innerHTML="<div class='empty-msg'>Empty<br><span style='font-size:1rem'>中身はなにもありません</span></div>"; } }, 300); }
@@ -2291,6 +2413,491 @@
     }
     function presentPlayMine(){ const list=getSpeech(); const s=list[presentIdx]; if(s) playMySpeechVoice(s.id); }
 
+    // ===== 🖨 いんさつ（先生用）: 絵カード / かるた札 / ビンゴ用紙 / 単語リスト =====
+    // 画面の見本(#print-pages)を そのまま @media print で A4 に いんさつする。
+    // えらんだ ことばと 設定は この端末の localStorage にだけ のこす。
+    const PRINT_SEL_KEY = 'pdPrintSel';
+    const PRINT_OPT_KEY = 'pdPrintOpts';
+    const PRINT_DEFAULTS = { kind:'cards', per:8, label:true, karutaYomi:true, karutaMark:true,
+        bingoSize:4, bingoCount:4, bingoFree:true, bingoTwoUp:false, bingoLabel:true, bingoCall:true,
+        listMode:'write', listModel:'trace' };
+    let printOpts = Object.assign({}, PRINT_DEFAULTS, loadJSON(PRINT_OPT_KEY, {}));
+    let printGrade = null;
+    let printPrevView = null;   // もどるで かえる 画面
+    let printTitle = '';
+
+    function loadJSON(key, fallback){
+        try{ const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }catch(e){ return fallback; }
+    }
+    function saveJSON(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }catch(e){} }
+    // おなじ ことば(word)は 1つに まとめる。じゅんばんは のこす
+    function uniqueItems(arr){
+        const seen = new Set();
+        return arr.filter(s=>{ const w = parseItem(s).word; if(seen.has(w)) return false; seen.add(w); return true; });
+    }
+    function getPrintSel(){ const a = loadJSON(PRINT_SEL_KEY, []); return Array.isArray(a) ? a.filter(x=>typeof x === 'string') : []; }
+    function setPrintSel(a){ saveJSON(PRINT_SEL_KEY, uniqueItems(a)); }
+    function addToPrintSel(items){ setPrintSel(getPrintSel().concat(items)); }
+    function shuffled(arr){
+        const a = arr.slice();
+        for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+        return a;
+    }
+    function el(tag, cls, text){
+        const e = document.createElement(tag);
+        if(cls) e.className = cls;
+        if(text != null) e.textContent = text;
+        return e;
+    }
+    function isLetterImg(item){ return /_(capital|small)\.jpg$/.test(item.img); }
+
+    // 画面を ひらく。items をわたすと その ことばで はじめる(カテゴリー画面・検索から)
+    function openPrintView(items, title){
+        const views = ['grade-select-view','home-view','app-view','bank-menu-view','speech-menu-view','search-view','sets-view'];
+        printPrevView = views.find(v=>{ const e = document.getElementById(v); return e && !e.classList.contains('hidden'); }) || 'grade-select-view';
+        views.forEach(v=>{ const e = document.getElementById(v); if(e) e.classList.add('hidden'); });
+        if(items){ setPrintSel(items); }
+        printTitle = title || '';
+        printGrade = currentGrade || printGrade || 'grade5';
+        document.getElementById('print-view').classList.remove('hidden');
+        updateNavButtons();
+        speechSynthesis.cancel();
+        renderPrintView();
+        window.scrollTo(0,0);
+    }
+    function closePrintView(){
+        document.getElementById('print-view').classList.add('hidden');
+        const back = document.getElementById(printPrevView || 'grade-select-view');
+        (back || document.getElementById('grade-select-view')).classList.remove('hidden');
+        updateNavButtons();
+        if(printPrevView === 'search-view' && typeof renderSearch === 'function') renderSearch();
+        window.scrollTo(0,0);
+    }
+
+    function renderPrintView(){
+        renderPrintSources();
+        renderPrintOptions();
+        renderPrintPages();
+    }
+
+    // ① ことばを えらぶ: 学年 → カテゴリー(タップで まとめて 足す/はずす)
+    function renderPrintSources(){
+        const sel = getPrintSel();
+        const selWords = new Set(sel.map(s=>parseItem(s).word));
+        const grades = document.getElementById('pv-grades');
+        grades.innerHTML = '';
+        grades.appendChild(el('span','pv-label','学年'));
+        [['grade3','3年'],['grade4','4年'],['grade5','5年'],['grade6','6年']].forEach(([g,label])=>{
+            const b = el('button','pv-chip' + (g === printGrade ? ' active' : ''), label);
+            b.onclick = ()=>{ printGrade = g; renderPrintSources(); };
+            grades.appendChild(b);
+        });
+        const cats = document.getElementById('pv-cats');
+        cats.innerHTML = '';
+        const data = allData[printGrade];
+        Object.keys(data).forEach(k=>{
+            const words = data[k].items.map(s=>parseItem(s).word);
+            const have = words.filter(w=>selWords.has(w)).length;
+            const b = el('button','pv-chip' + (have === words.length ? ' active' : have ? ' part' : ''), data[k].label_en);
+            b.title = data[k].label_jp;
+            b.onclick = ()=>{
+                const cur = getPrintSel();
+                if(have === words.length){
+                    const drop = new Set(words);
+                    setPrintSel(cur.filter(s=>!drop.has(parseItem(s).word)));
+                } else {
+                    setPrintSel(cur.concat(data[k].items));
+                    if(!printTitle) printTitle = data[k].label_en;
+                }
+                renderPrintView();
+            };
+            cats.appendChild(b);
+        });
+        const src = document.getElementById('pv-sources');
+        src.innerHTML = '';
+        const bank = getBank();
+        const bBank = el('button','pv-chip','📒 単語バンク (' + bank.length + ')');
+        bBank.disabled = !bank.length;
+        bBank.onclick = ()=>{ addToPrintSel(bank); if(!printTitle) printTitle = 'My Word Bank'; renderPrintView(); };
+        src.appendChild(bBank);
+        if(typeof getAllSets === 'function'){
+            const bSet = el('button','pv-chip','📚 単元セットから');
+            bSet.onclick = ()=>openSetsView();
+            src.appendChild(bSet);
+        }
+        const bClr = el('button','pv-chip','🗑 ぜんぶ はずす');
+        bClr.disabled = !sel.length;
+        bClr.onclick = ()=>{ setPrintSel([]); printTitle = ''; renderPrintView(); };
+        src.appendChild(bClr);
+        if(sel.length > 1){
+            const bMix = el('button','pv-chip','🔀 まぜる');
+            bMix.onclick = ()=>{ setPrintSel(shuffled(getPrintSel())); renderPrintView(); };
+            src.appendChild(bMix);
+        }
+        document.getElementById('pv-count').textContent = sel.length + '語';
+        const box = document.getElementById('pv-sel');
+        box.innerHTML = '';
+        if(!sel.length){
+            box.appendChild(el('div','pv-note','カテゴリーを タップするか、🔎 さがす で えらんだ ことばが ここに 入ります'));
+        }
+        sel.forEach(s=>{
+            const it = parseItem(s);
+            const d = el('div','pv-sel-item');
+            d.title = it.word + '（タップで はずす）';
+            const im = el('img'); fallbackImg(im, it.word); im.src = it.img; im.loading = 'lazy';
+            d.appendChild(im);
+            d.onclick = ()=>{ setPrintSel(getPrintSel().filter(x=>x !== s)); renderPrintView(); };
+            box.appendChild(d);
+        });
+        const t = document.getElementById('pv-title');
+        if(document.activeElement !== t) t.value = printTitle;
+    }
+
+    // ② つくるものの せってい
+    function renderPrintOptions(){
+        const o = printOpts;
+        document.querySelectorAll('#pv-kind button').forEach(b=>{
+            b.classList.toggle('active', b.dataset.kind === o.kind);
+            b.onclick = ()=>setPrintOpt('kind', b.dataset.kind);
+        });
+        const box = document.getElementById('pv-opts');
+        box.innerHTML = '';
+        const row = (label)=>{ const r = el('div','pv-row'); r.appendChild(el('span','pv-label',label)); box.appendChild(r); return r; };
+        const choice = (r, key, pairs)=>pairs.forEach(([v,label])=>{
+            const b = el('button','pv-chip' + (o[key] === v ? ' active' : ''), label);
+            b.onclick = ()=>setPrintOpt(key, v);
+            r.appendChild(b);
+            return b;
+        });
+        if(o.kind === 'cards'){
+            choice(row('1ページに'), 'per', [[1,'1枚（大）'],[4,'4枚'],[8,'8枚'],[16,'16枚']]);
+            choice(row('ラベル'), 'label', [[true,'あり（英語つき）'],[false,'なし（絵だけ）']]);
+        } else if(o.kind === 'karuta'){
+            choice(row('取り札の かど'), 'karutaMark', [[true,'頭文字マークあり'],[false,'なし']]);
+            choice(row('読み札'), 'karutaYomi', [[true,'つける'],[false,'つけない']]);
+            box.appendChild(el('div','pv-note','取り札は 絵だけ（1ページ8枚）。読み札は 英語＋小さな絵（1ページ16枚）。'));
+        } else if(o.kind === 'bingo'){
+            choice(row('マス'), 'bingoSize', [[3,'3×3'],[4,'4×4'],[5,'5×5']]);
+            const r = row('枚数');
+            const n = el('input','pv-input pv-num'); n.type = 'number'; n.min = 1; n.max = 60; n.value = o.bingoCount;
+            n.onchange = ()=>setPrintOpt('bingoCount', Math.max(1, Math.min(60, parseInt(n.value, 10) || 1)));
+            r.appendChild(n);
+            r.appendChild(el('span','pv-label','枚（1枚ずつ 中身と じゅんばんが ちがいます）'));
+            const fr = row('まん中');
+            choice(fr, 'bingoFree', [[true,'FREE'],[false,'ことば']]);
+            if(o.bingoSize % 2 === 0) fr.querySelectorAll('button').forEach(b=>{ b.disabled = true; });
+            choice(row('1ページに'), 'bingoTwoUp', [[false,'1枚'],[true,'2枚']]);
+            choice(row('ラベル'), 'bingoLabel', [[true,'あり'],[false,'なし（絵だけ）']]);
+            choice(row('先生用'), 'bingoCall', [[true,'よみあげリストを つける'],[false,'つけない']]);
+            const need = o.bingoSize * o.bingoSize - ((o.bingoFree && o.bingoSize % 2) ? 1 : 0);
+            const have = getPrintSel().length;
+            if(have && have < need) box.appendChild(el('div','pv-note', `ことばが ${need - have}語 たりないので、のこりは ★FREE に なります（${need}語 あると ぜんぶ ことばに なります）`));
+        } else {
+            choice(row('かたち'), 'listMode', [['write','かきこみ（8語）'],['list','いちらん（24語）']]);
+            if(o.listMode === 'write') choice(row('お手本'), 'listModel', [['trace','うすい字（なぞる）'],['black','こい字（見て書く）'],['none','なし（テスト）']]);
+        }
+        const t = document.getElementById('pv-title');
+        t.oninput = ()=>{ printTitle = t.value; renderPrintPages(); };
+    }
+    function setPrintOpt(key, v){
+        printOpts[key] = v;
+        saveJSON(PRINT_OPT_KEY, printOpts);
+        renderPrintOptions();
+        renderPrintPages();
+    }
+
+    // ── 紙の部品 ──
+    const PAGE = { w:210, h:297, m:10 };
+    function newPage(land){ return el('div','pp-page' + (land ? ' land' : '')); }
+    function mm(v){ return v.toFixed(2) + 'mm'; }
+    // 絵を w×h(mm) の わくに おさめる。label=false なら 下の ラベル帯を きりおとす
+    function picBox(item, w, h, label){
+        const full = label || isLetterImg(item);
+        const aspect = full ? 1040/720 : 1040/505;
+        let pw = Math.min(w, h * aspect); const ph = pw / aspect;
+        const box = el('div','pp-pic' + (full ? ' full' : ''));
+        box.style.width = mm(pw); box.style.height = mm(ph);
+        const im = el('img'); fallbackImg(im, item.word); im.src = item.img; im.alt = item.word;
+        box.appendChild(im);
+        return box;
+    }
+    function gridPage(land, cols, rows, gapMM){
+        const p = newPage(land);
+        const W = (land ? PAGE.h : PAGE.w) - PAGE.m*2, H = (land ? PAGE.w : PAGE.h) - PAGE.m*2;
+        const g = el('div','pp-grid');
+        g.style.width = mm(W); g.style.height = mm(H);
+        g.style.gridTemplateColumns = `repeat(${cols}, 1fr)`; g.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+        g.style.gap = mm(gapMM || 0);
+        p.appendChild(g);
+        return { page:p, grid:g, cw:(W - (cols-1)*(gapMM||0))/cols, ch:(H - (rows-1)*(gapMM||0))/rows };
+    }
+    function chunk(arr, n){ const out = []; for(let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; }
+    function headBlock(title, withName){
+        const h = el('div','pp-head');
+        h.appendChild(el('div','pp-title', title || ''));
+        if(withName){
+            const n = el('div','pp-name');
+            n.append(el('span'), ' 年 ', el('span'), ' 組  なまえ ', Object.assign(el('span'), { className:'long' }));
+            h.appendChild(n);
+        }
+        return h;
+    }
+    // 英語の4線(SVG)。model: 'black' | 'trace' | 'none'
+    function fourLine(w, h, word, model){
+        const NS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        svg.setAttribute('width', w + 'mm'); svg.setAttribute('height', h + 'mm');
+        const b = h * 0.8, top = h * 0.1;
+        const ys = [top, top + b*0.3, top + b*0.7, top + b];
+        ys.forEach((y, i)=>{
+            const l = document.createElementNS(NS, 'line');
+            l.setAttribute('x1', 0); l.setAttribute('x2', w); l.setAttribute('y1', y); l.setAttribute('y2', y);
+            l.setAttribute('stroke', i === 2 ? '#e17055' : '#9aa5ab');
+            l.setAttribute('stroke-width', i === 2 ? 0.35 : 0.25);
+            if(i === 1) l.setAttribute('stroke-dasharray', '1.2 0.8');
+            svg.appendChild(l);
+        });
+        if(word && model !== 'none'){
+            const t = document.createElementNS(NS, 'text');
+            const fs = b * 0.4 / 0.52;
+            t.setAttribute('x', 1.5); t.setAttribute('y', ys[2]);
+            t.setAttribute('font-size', fs.toFixed(2));
+            t.setAttribute('font-family', "'UD Digi Kyokasho NK-R','UD デジタル 教科書体 NK-R','UD Digi Kyokasho N-R',Arial,sans-serif");
+            t.setAttribute('fill', model === 'trace' ? '#c8ced2' : '#222');
+            const est = word.length * fs * 0.55, room = w - 3;
+            if(est > room){ t.setAttribute('textLength', room); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+            t.textContent = word;
+            svg.appendChild(t);
+        }
+        return svg;
+    }
+    function footer(p, text){ p.appendChild(el('div','pp-foot', text)); }
+
+    // ── 絵カード ──
+    const CARD_LAYOUT = { 1:{ land:true, c:1, r:1 }, 4:{ land:true, c:2, r:2 }, 8:{ land:false, c:2, r:4 }, 16:{ land:true, c:4, r:4 } };
+    function buildCardPages(items, o){
+        const L = CARD_LAYOUT[o.per] || CARD_LAYOUT[8];
+        return chunk(items, L.c * L.r).map(part=>{
+            const g = gridPage(L.land, L.c, L.r, 0);
+            part.forEach(it=>{
+                const cell = el('div','pp-cell');
+                cell.appendChild(picBox(it, g.cw - 4, g.ch - 4, o.label));
+                g.grid.appendChild(cell);
+            });
+            return g.page;
+        });
+    }
+
+    // ── かるた札: 取り札(絵だけ) + 読み札(英語) ──
+    function buildKarutaPages(items, o){
+        const pages = chunk(items, 8).map(part=>{
+            const g = gridPage(false, 2, 4, 3);
+            part.forEach(it=>{
+                const cell = el('div','pp-cell pp-karuta');
+                if(o.karutaMark){
+                    const ch = (it.word.match(/[A-Za-z0-9]/) || [''])[0];
+                    cell.appendChild(el('div','pp-mark', ch));
+                }
+                cell.appendChild(picBox(it, g.cw - 8, g.ch - 6, false));
+                g.grid.appendChild(cell);
+            });
+            footer(g.page, '取り札');
+            return g.page;
+        });
+        if(o.karutaYomi){
+            chunk(items, 16).forEach(part=>{
+                const g = gridPage(false, 2, 8, 0);
+                part.forEach(it=>{
+                    const cell = el('div','pp-cell');
+                    const r = el('div','pp-yomi-row');
+                    r.appendChild(picBox(it, 36, 24, false));
+                    const y = el('div','pp-yomi', it.word);
+                    y.style.fontSize = mm(it.word.length > 16 ? 5 : it.word.length > 10 ? 6.5 : 8.5);
+                    r.appendChild(y);
+                    cell.appendChild(r);
+                    g.grid.appendChild(cell);
+                });
+                footer(g.page, '読み札');
+                pages.push(g.page);
+            });
+        }
+        return pages;
+    }
+
+    // ── ビンゴ用紙: 1枚ずつ 中身と じゅんばんを まぜる ──
+    function makeBingoSheet(pool, size, free){
+        const n = size * size;
+        const center = (free && size % 2) ? Math.floor(n / 2) : -1;
+        const need = n - (center >= 0 ? 1 : 0);
+        const words = shuffled(pool).slice(0, need);
+        const cells = words.map(w=>({ item:w }));
+        while(cells.length < need) cells.push({ free:true });
+        const mixed = shuffled(cells);
+        if(center >= 0) mixed.splice(center, 0, { free:true });
+        return mixed;
+    }
+    function bingoBlock(sheet, size, S, label, title, no, headH){
+        const wrap = el('div','pp-bingo');
+        wrap.style.position = 'relative';
+        const t = el('div','pp-bingo-title', 'BINGO');
+        t.style.fontSize = mm(headH * 0.45);
+        wrap.appendChild(t);
+        const h = headBlock(title, true);
+        h.style.width = mm(PAGE.w - PAGE.m*2); h.style.marginBottom = mm(3);
+        h.querySelector('.pp-title').style.fontSize = mm(4.5);
+        wrap.appendChild(h);
+        const g = el('div','pp-bingo-grid');
+        g.style.width = mm(S); g.style.height = mm(S);
+        g.style.gridTemplateColumns = `repeat(${size}, 1fr)`; g.style.gridTemplateRows = `repeat(${size}, 1fr)`;
+        const c = S / size;
+        sheet.forEach(cell=>{
+            const d = el('div');
+            if(cell.free){
+                const f = el('div','pp-free', '★');
+                f.style.fontSize = mm(c * 0.38);
+                const s = el('small', null, 'FREE'); s.style.fontSize = mm(c * 0.14);
+                f.appendChild(s);
+                d.appendChild(f);
+            } else {
+                d.appendChild(picBox(cell.item, c - 2, c - 2, label));
+            }
+            g.appendChild(d);
+        });
+        wrap.appendChild(g);
+        wrap.appendChild(Object.assign(el('div','pp-bingo-no', 'No.' + no)));
+        return wrap;
+    }
+    function buildBingoPages(items, o){
+        const size = o.bingoSize, count = o.bingoCount;
+        const pages = [];
+        const contentW = PAGE.w - PAGE.m*2;
+        if(o.bingoTwoUp){
+            const half = (PAGE.h - PAGE.m*2) / 2;
+            const headH = 24, S = Math.min(contentW, half - headH - 8);
+            for(let i = 0; i < count; i += 2){
+                const p = newPage(false);
+                for(let k = 0; k < 2 && i + k < count; k++){
+                    const b = bingoBlock(makeBingoSheet(items, size, o.bingoFree), size, S, o.bingoLabel, printTitle, i + k + 1, headH);
+                    b.style.height = mm(half); b.style.boxSizing = 'border-box';
+                    if(k === 0){ b.style.borderBottom = '0.3mm dashed #b2bec3'; }
+                    else { b.style.paddingTop = mm(4); }
+                    p.appendChild(b);
+                }
+                pages.push(p);
+            }
+        } else {
+            const headH = 30, S = Math.min(contentW, PAGE.h - PAGE.m*2 - headH - 14);
+            for(let i = 0; i < count; i++){
+                const p = newPage(false);
+                p.appendChild(bingoBlock(makeBingoSheet(items, size, o.bingoFree), size, S, o.bingoLabel, printTitle, i + 1, headH));
+                pages.push(p);
+            }
+        }
+        if(o.bingoCall){
+            chunk(items, 64).forEach((part, pi)=>{
+                const p = newPage(false);
+                p.appendChild(headBlock('よみあげリスト' + (printTitle ? '：' + printTitle : '') + (pi ? '（つづき）' : ''), false));
+                const list = el('div','pp-call');
+                part.forEach(it=>{
+                    const d = el('div');
+                    d.appendChild(el('span','box'));
+                    d.appendChild(picBox(it, 12, 9, false));
+                    d.appendChild(el('span', null, it.word));
+                    list.appendChild(d);
+                });
+                p.appendChild(list);
+                footer(p, '先生用');
+                pages.push(p);
+            });
+        }
+        return pages;
+    }
+
+    // ── 単語リスト(ワークシート)──
+    function buildListPages(items, o){
+        const W = PAGE.w - PAGE.m*2;
+        const pages = [];
+        if(o.listMode === 'list'){
+            chunk(items, 24).forEach((part, pi)=>{
+                const p = newPage(false);
+                p.appendChild(headBlock(printTitle, true));
+                const g = el('div');
+                g.style.display = 'grid'; g.style.gridTemplateColumns = '1fr 1fr'; g.style.columnGap = mm(6);
+                const rowH = (PAGE.h - PAGE.m*2 - 16) / 12;
+                part.forEach((it, i)=>{
+                    const r = el('div','pp-list-row'); r.style.height = mm(rowH);
+                    r.appendChild(el('div','pp-num', String(pi*24 + i + 1)));
+                    r.appendChild(picBox(it, 26, rowH - 3, false));
+                    r.appendChild(fourLine(W/2 - 40, rowH - 4, it.word, 'black'));
+                    g.appendChild(r);
+                });
+                // 2れつ目が 上から ならぶように 左→右ではなく 上→下の じゅんに する
+                g.style.gridAutoFlow = 'column'; g.style.gridTemplateRows = `repeat(12, ${mm(rowH)})`;
+                p.appendChild(g);
+                pages.push(p);
+            });
+        } else {
+            chunk(items, 8).forEach((part, pi)=>{
+                const p = newPage(false);
+                p.appendChild(headBlock(printTitle, true));
+                const rowH = (PAGE.h - PAGE.m*2 - 16) / 8;
+                part.forEach((it, i)=>{
+                    const r = el('div','pp-list-row'); r.style.height = mm(rowH);
+                    r.appendChild(el('div','pp-num', String(pi*8 + i + 1)));
+                    r.appendChild(picBox(it, 42, rowH - 4, false));
+                    const rest = W - 6 - 42 - 9;
+                    const col = el('div'); col.style.display = 'flex'; col.style.flexDirection = 'column'; col.style.gap = mm(1);
+                    col.appendChild(fourLine(rest, (rowH - 3) / 2, it.word, o.listModel));
+                    col.appendChild(fourLine(rest, (rowH - 3) / 2, '', 'none'));
+                    r.appendChild(col);
+                    p.appendChild(r);
+                });
+                pages.push(p);
+            });
+        }
+        return pages;
+    }
+
+    function renderPrintPages(){
+        const box = document.getElementById('print-pages');
+        if(!box) return;
+        box.innerHTML = '';
+        const items = getPrintSel().map(parseItem);
+        const o = printOpts;
+        let pages = [];
+        if(items.length){
+            if(o.kind === 'cards') pages = buildCardPages(items, o);
+            else if(o.kind === 'karuta') pages = buildKarutaPages(items, o);
+            else if(o.kind === 'bingo') pages = buildBingoPages(items, o);
+            else pages = buildListPages(items, o);
+        }
+        pages.forEach(p=>box.appendChild(p));
+        document.getElementById('pv-pages').textContent = pages.length ? `${pages.length}ページ（A4）` : 'ことばを えらんでね';
+        document.getElementById('pv-print-btn').disabled = !pages.length;
+        fitPrintPreview();
+    }
+    // 画面の見本は はばに あわせて ちいさく 見せる(いんさつは 実寸)
+    function fitPrintPreview(){
+        const box = document.getElementById('print-pages');
+        if(!box || !box.firstChild) return;
+        const mmPx = 96 / 25.4;
+        const widest = (box.querySelector('.pp-page.land') ? PAGE.h : PAGE.w) * mmPx;
+        const avail = document.getElementById('print-view').clientWidth - 8;
+        box.style.zoom = widest > avail ? (avail / widest).toFixed(3) : 1;
+    }
+    window.addEventListener('resize', ()=>{ const v = document.getElementById('print-view'); if(v && !v.classList.contains('hidden')) fitPrintPreview(); });
+
+    // 絵が ぜんぶ よみこまれてから いんさつ画面を ひらく(欠けて いんさつされるのを ふせぐ)
+    async function doPrint(){
+        const imgs = Array.from(document.querySelectorAll('#print-pages img'));
+        await Promise.race([
+            Promise.all(imgs.map(im => im.complete ? null : new Promise(r=>{ im.addEventListener('load', r, { once:true }); im.addEventListener('error', r, { once:true }); }))),
+            new Promise(r=>setTimeout(r, 8000))
+        ]);
+        window.print();
+    }
+
     // Terms Modal
     function openTerms(){ document.getElementById('terms-modal').classList.remove('hidden'); }
     function closeTerms(){ document.getElementById('terms-modal').classList.add('hidden'); }
@@ -2302,6 +2909,7 @@
         if(!h) return;
         try{
             if(h === 'bank'){ goTop(); openBankMenu(); return; }
+            if(h === 'print'){ goTop(); openPrintView(); return; }
             const m = h.match(/^g([3-6])(?:-(study|quiz|game))?$/);
             if(m){
                 goTop();
