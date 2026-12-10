@@ -3583,14 +3583,17 @@
         const svg = document.createElementNS(NS, 'svg');
         svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
         svg.setAttribute('width', w + 'mm'); svg.setAttribute('height', h + 'mm');
-        const b = h * 0.8, top = h * 0.1;
-        const ys = [top, top + b*0.3, top + b*0.7, top + b];
+        // 線は 上下いっぱいに ひく(よはくは 外がわの gap で とる)。
+        // 4本の あいだは 3等分。上と下の 線を 少し こくして、ひと組の まとまりを 見やすく する。
+        const top = 0.3, b = h - 0.6;
+        const ys = [top, top + b/3, top + b*2/3, top + b];
         ys.forEach((y, i)=>{
             const l = document.createElementNS(NS, 'line');
             l.setAttribute('x1', 0); l.setAttribute('x2', w); l.setAttribute('y1', y); l.setAttribute('y2', y);
-            l.setAttribute('stroke', i === 2 ? '#e17055' : '#9aa5ab');
-            l.setAttribute('stroke-width', i === 2 ? 0.35 : 0.25);
-            if(i === 1) l.setAttribute('stroke-dasharray', '1.2 0.8');
+            // 2本目(点線)は 小文字の 高さの めやす。見落とさないよう こく・太く、点を 大きめに。
+            l.setAttribute('stroke', i === 2 ? '#e17055' : (i === 1 ? '#4a7fb5' : '#6b7a82'));
+            l.setAttribute('stroke-width', i === 2 ? 0.45 : (i === 1 ? 0.4 : 0.3));
+            if(i === 1) l.setAttribute('stroke-dasharray', '2 1.2');
             svg.appendChild(l);
         });
         return svg;
@@ -3752,7 +3755,7 @@
                     const r = el('div','pp-list-row'); r.style.height = mm(rowH);
                     r.appendChild(el('div','pp-num', String(pi*24 + i + 1)));
                     r.appendChild(picBox(it, 26, rowH - 3, true));
-                    r.appendChild(fourLine(W/2 - 40, rowH - 4));
+                    r.appendChild(fourLine(W/2 - 40, Math.min(rowH - 8, 12)));
                     g.appendChild(r);
                 });
                 // 2れつ目が 上から ならぶように 左→右ではなく 上→下の じゅんに する
@@ -3770,9 +3773,10 @@
                     r.appendChild(el('div','pp-num', String(pi*8 + i + 1)));
                     r.appendChild(picBox(it, 42, rowH - 4, o.listModel !== 'pic'));
                     const rest = W - 6 - 42 - 9;
-                    const col = el('div'); col.style.display = 'flex'; col.style.flexDirection = 'column'; col.style.gap = mm(1);
-                    col.appendChild(fourLine(rest, (rowH - 3) / 2));
-                    col.appendChild(fourLine(rest, (rowH - 3) / 2));
+                    // 4線は 1語に 1組だけ、大きめに ひく。2組を かさねると つづいて 見えて、
+                    // どれが 基線か わからなくなる。線が 長いので 1組に 何回も 書ける。
+                    const col = el('div'); col.style.display = 'flex'; col.style.alignItems = 'center';
+                    col.appendChild(fourLine(rest, Math.min(rowH - 10, 16)));
                     r.appendChild(col);
                     p.appendChild(r);
                 });
