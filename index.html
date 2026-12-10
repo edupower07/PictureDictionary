@@ -590,6 +590,29 @@
         .pp-list-row svg { display: block; flex-shrink: 0; }
         .pp-num { width: 6mm; text-align: right; font-size: 3.5mm; color: #888; font-weight: 800; flex-shrink: 0; }
 
+
+        /* --- 🔎 さがす --- */
+        #search-view { max-width: 1000px; margin: 0 auto; }
+        .search-box { position: sticky; top: 60px; z-index: 30; background: rgba(240,244,248,0.96); padding: 8px 0; display: flex; gap: 8px; align-items: center; }
+        #search-input { flex: 1; min-width: 0; font-size: 1.3rem; padding: 12px 16px; border-radius: 30px; border: 3px solid var(--primary); font-family: 'Fredoka One', 'M PLUS Rounded 1c', sans-serif; outline: none; -webkit-user-select: text; user-select: text; }
+        .search-clear { border: none; background: #dfe6e9; width: 44px; height: 44px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; flex-shrink: 0; }
+        .search-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 6px 0 10px; font-weight: 800; color: #636e72; font-size: 0.9rem; }
+        .search-meta .pv-chip { font-size: 0.85rem; }
+        .search-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); padding-bottom: 40px; }
+        @media (max-width: 420px) { .search-grid { grid-template-columns: 1fr 1fr; gap: 8px; } }
+        .search-card { background: white; border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; border: 3px solid transparent; }
+        .search-card.in-print { border-color: var(--accent-purple); }
+        .search-card .sc-img { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: #fff; }
+        .search-card .sc-img img { width: 92%; height: 92%; object-fit: contain; }
+        .search-card .sc-cat { font-size: 0.7rem; color: #888; font-weight: bold; text-align: center; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .search-card .sc-btns { display: flex; justify-content: space-around; padding: 6px 4px 8px; gap: 4px; }
+        .sc-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #eee; background: white; font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #b2bec3; }
+        .sc-btn.speak { color: inherit; background: #e0f7fa; border-color: #b2ebf2; }
+        .sc-btn.heart.saved { color: #ff4757; border-color: #ff4757; background: #fff0f0; }
+        .sc-btn.prn.on { color: white; background: var(--accent-purple); border-color: var(--accent-purple); }
+        .search-hint { text-align: center; color: #b2bec3; font-weight: 800; padding: 30px 10px; line-height: 1.7; }
+        mark.sc-hit { background: #ffeaa7; color: inherit; border-radius: 3px; padding: 0 1px; }
+
         @page { size: A4 portrait; margin: 0; }
         @page pdland { size: A4 landscape; margin: 0; }
         @media print {
@@ -638,6 +661,7 @@
         </div>
 
         <div class="tool-entry-row">
+            <button class="tool-entry-btn" id="search-entry-btn" onclick="openSearchView()"><span class="ico">🔎</span><span>ことばを さがす<small>Search</small></span></button>
             <button class="tool-entry-btn" id="print-entry-btn" onclick="openPrintView()"><span class="ico">🖨</span><span>いんさつ<small>先生用・A4</small></span></button>
         </div>
 
@@ -866,6 +890,22 @@
         <div style="text-align:center; margin-top:20px;">
             <button class="nav-btn" style="background:#b2bec3;" onclick="openSpeechMenu()">おわる</button>
         </div>
+    </div>
+
+    <div id="search-view" class="hidden fade-in">
+        <h2 style="text-align:center; color:var(--primary); margin:0 0 4px;">🔎 ことばを さがす</h2>
+        <div class="search-box">
+            <input id="search-input" type="text" placeholder="えいごで さがす（れい: ap）" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button class="search-clear" onclick="clearSearch()" title="けす">✕</button>
+        </div>
+        <div class="search-meta">
+            <span id="search-count"></span>
+            <span style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button id="search-add-all" class="pv-chip" onclick="searchAddAllToPrint()">🖨 ぜんぶ いんさつに 入れる</button>
+                <button id="search-go-print" class="pv-chip active" onclick="openPrintView()">🖨 いんさつへ</button>
+            </span>
+        </div>
+        <div id="search-results" class="search-grid"></div>
     </div>
 
     <div id="print-view" class="hidden fade-in">
@@ -1146,7 +1186,7 @@
     }
 
     function goTop() {
-        ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'home-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view', 'print-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'home-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view', 'print-view', 'search-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
         document.getElementById('grade-select-view').classList.remove('hidden');
         updateNavButtons();
         if(timer) clearInterval(timer);
@@ -1155,9 +1195,10 @@
     }
 
     function handleBack() {
-        const views = ['print-view', 'app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view'];
+        const views = ['print-view', 'search-view', 'app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view'];
         let active = views.find(v => !document.getElementById(v).classList.contains('hidden'));
         if (active === 'print-view') { closePrintView(); return; }
+        if (active === 'search-view') { goTop(); return; }
         if (active === 'flash-view' || active === 'flash-result-view') { openBankMenu(); }
         else if (active === 'speech-menu-view' || active === 'speech-present-view') { goTop(); }
         else if (active === 'speech-build-view') {
@@ -2898,6 +2939,116 @@
         window.print();
     }
 
+    // ===== 🔎 ことばを さがす: ぜんぶの学年の カードを 英語で しぼりこむ =====
+    // ならびは「ぴったり → はじまりが同じ → とちゅうの語の はじまり → どこかに ふくむ」。大文字小文字は 区別しない。
+    let searchIndexCache = null;
+    function getSearchIndex(){
+        if(searchIndexCache) return searchIndexCache;
+        const map = new Map();
+        ['grade3','grade4','grade5','grade6'].forEach(g=>{
+            Object.keys(allData[g]).forEach(c=>{
+                const cat = allData[g][c];
+                cat.items.forEach(s=>{
+                    const it = parseItem(s);
+                    const where = SPEECH_GRADE_LABEL[g] + ' ' + cat.label_en;
+                    if(map.has(it.word)){ map.get(it.word).where.push(where); return; }
+                    map.set(it.word, { s, word:it.word, img:it.img, lower:it.word.toLowerCase(), where:[where],
+                                       catText:(cat.label_en + ' ' + cat.label_jp).toLowerCase() });
+                });
+            });
+        });
+        searchIndexCache = Array.from(map.values());
+        return searchIndexCache;
+    }
+    function normSearch(q){ return String(q || '').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim(); }
+    function searchWords(q){
+        q = normSearch(q);
+        if(!q) return [];
+        const out = [];
+        getSearchIndex().forEach(e=>{
+            let rank = -1;
+            if(e.lower === q) rank = 0;
+            else if(e.lower.startsWith(q)) rank = 1;
+            else if(e.lower.indexOf(' ' + q) >= 0 || e.lower.indexOf('-' + q) >= 0) rank = 2;
+            else if(e.lower.indexOf(q) >= 0) rank = 3;
+            else if(e.catText.indexOf(q) >= 0) rank = 4;   // カテゴリー名(日本語でも)に あう
+            if(rank >= 0) out.push({ e, rank });
+        });
+        out.sort((a,b)=> a.rank - b.rank || a.e.word.length - b.e.word.length || a.e.lower.localeCompare(b.e.lower));
+        return out.map(x=>x.e);
+    }
+
+    function openSearchView(){
+        ['grade-select-view','home-view','print-view'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+        document.getElementById('search-view').classList.remove('hidden');
+        updateNavButtons();
+        renderSearch();
+        window.scrollTo(0,0);
+        const inp = document.getElementById('search-input');
+        try{ inp.focus({ preventScroll:true }); }catch(e){}
+    }
+    function clearSearch(){ const i = document.getElementById('search-input'); i.value = ''; renderSearch(); i.focus(); }
+
+    const SEARCH_LIMIT = 200;
+    function renderSearch(){
+        const q = document.getElementById('search-input').value;
+        const box = document.getElementById('search-results');
+        const hits = searchWords(q);
+        box.innerHTML = '';
+        const printSet = new Set(getPrintSel().map(s=>parseItem(s).word));
+        document.getElementById('search-go-print').textContent = `🖨 いんさつへ（${printSet.size}）`;
+        document.getElementById('search-add-all').style.display = hits.length > 1 ? '' : 'none';
+        const count = document.getElementById('search-count');
+        if(!normSearch(q)){
+            count.textContent = '';
+            box.innerHTML = `<div class="search-hint" style="grid-column:1/-1">ぜんぶで ${getSearchIndex().length}語 の カードから さがせるよ<br>れい: <b>ap</b> → apple, April …　<b>ball</b> → baseball, dodgeball …</div>`;
+            return;
+        }
+        count.textContent = hits.length ? `${hits.length}こ みつかったよ` + (hits.length > SEARCH_LIMIT ? `（はじめの ${SEARCH_LIMIT}こ）` : '') : '';
+        if(!hits.length){
+            box.innerHTML = '<div class="search-hint" style="grid-column:1/-1">みつからなかったよ。つづりを たしかめてね</div>';
+            return;
+        }
+        const nq = normSearch(q);
+        hits.slice(0, SEARCH_LIMIT).forEach(e=>{
+            const card = el('div', 'search-card' + (printSet.has(e.word) ? ' in-print' : ''));
+            const pic = el('div','sc-img');
+            const im = el('img'); fallbackImg(im, e.word); im.src = e.img; im.loading = 'lazy';
+            pic.appendChild(im);
+            card.appendChild(pic);
+            const label = el('div','sc-cat');
+            const at = e.lower.indexOf(nq);
+            if(at >= 0){
+                const w = el('div'); w.style.cssText = 'font-weight:800; text-align:center; font-family:Fredoka One, sans-serif; font-size:1rem; padding:2px 4px 0; word-break:break-word;';
+                w.append(e.word.slice(0, at), Object.assign(el('mark','sc-hit'), { textContent:e.word.slice(at, at + nq.length) }), e.word.slice(at + nq.length));
+                card.appendChild(w);
+            }
+            label.textContent = e.where.join(' / ');
+            label.title = label.textContent;
+            card.appendChild(label);
+            const btns = el('div','sc-btns');
+            const sp = el('button','sc-btn speak','🔊'); sp.title = 'きく'; sp.onclick = ()=>speak(e.word);
+            const ht = el('button','sc-btn heart' + (isInBank(e.s) ? ' saved' : ''),'♥'); ht.title = '単語バンクに 入れる';
+            ht.onclick = (ev)=>toggleHeart(ev, e.s, ht);
+            const pr = el('button','sc-btn prn' + (printSet.has(e.word) ? ' on' : ''),'🖨'); pr.title = 'いんさつに 入れる / はずす';
+            pr.onclick = ()=>{
+                const cur = getPrintSel();
+                if(cur.some(s=>parseItem(s).word === e.word)) setPrintSel(cur.filter(s=>parseItem(s).word !== e.word));
+                else setPrintSel(cur.concat([e.s]));
+                renderSearch();
+            };
+            btns.append(sp, ht, pr);
+            card.appendChild(btns);
+            box.appendChild(card);
+        });
+    }
+    function searchAddAllToPrint(){
+        addToPrintSel(searchWords(document.getElementById('search-input').value).slice(0, SEARCH_LIMIT).map(e=>e.s));
+        renderSearch();
+    }
+    document.getElementById('search-input').addEventListener('input', renderSearch);
+    document.getElementById('search-input').addEventListener('keydown', e=>{ if(e.key === 'Enter') e.target.blur(); });
+
     // Terms Modal
     function openTerms(){ document.getElementById('terms-modal').classList.remove('hidden'); }
     function closeTerms(){ document.getElementById('terms-modal').classList.add('hidden'); }
@@ -2910,6 +3061,7 @@
         try{
             if(h === 'bank'){ goTop(); openBankMenu(); return; }
             if(h === 'print'){ goTop(); openPrintView(); return; }
+            if(h === 'search'){ goTop(); openSearchView(); return; }
             const m = h.match(/^g([3-6])(?:-(study|quiz|game))?$/);
             if(m){
                 goTop();
