@@ -87,7 +87,14 @@ class AppPage:
         self.errors = []
         self.external = []
         page.on("pageerror", lambda e: self.errors.append(str(e)))
-        page.on("dialog", lambda d: d.accept())
+        self.prompt_answer = None     # prompt() に こたえる文字(None なら そのまま OK)
+        page.on("dialog", self._on_dialog)
+
+    def _on_dialog(self, d):
+        if d.type == "prompt" and self.prompt_answer is not None:
+            d.accept(self.prompt_answer)
+        else:
+            d.accept()
 
     def open(self, path="index.html", clear=True):
         self.page.goto(f"{self.base_url}/{path}")

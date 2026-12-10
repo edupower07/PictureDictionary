@@ -613,6 +613,38 @@
         .search-hint { text-align: center; color: #b2bec3; font-weight: 800; padding: 30px 10px; line-height: 1.7; }
         mark.sc-hit { background: #ffeaa7; color: inherit; border-radius: 3px; padding: 0 1px; }
 
+
+        /* --- 📚 単元セット --- */
+        #sets-view { max-width: 1000px; margin: 0 auto; }
+        .set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 16px; }
+        .set-card { background: white; border-radius: 16px; box-shadow: var(--shadow); padding: 10px 12px; cursor: pointer; border: 3px solid transparent; transition: transform 0.15s; text-align: left; font-family: 'M PLUS Rounded 1c', sans-serif; color: var(--text-color); }
+        .set-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+        .set-card.mine { border-left: 6px solid var(--bank-color); }
+        .set-card-top { display: flex; gap: 8px; align-items: center; }
+        .set-ico { font-size: 1.6rem; flex-shrink: 0; }
+        .set-unit { font-size: 0.75rem; color: #888; font-weight: 800; }
+        .set-name { font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+        .set-thumbs { display: flex; gap: 3px; margin-top: 8px; align-items: center; }
+        .set-thumbs img { width: 48px; min-width: 0; flex: 0 1 48px; height: 34px; object-fit: cover; object-position: top; border-radius: 4px; background: #f7f9fa; }
+        .set-thumbs .img-fallback { min-width: 0; flex: 0 1 48px; width: 48px; height: 34px; font-size: 0.55rem; padding: 1px; }
+        .set-n { margin-left: auto; font-size: 0.75rem; font-weight: 800; color: white; background: #636e72; border-radius: 10px; padding: 2px 8px; flex-shrink: 0; }
+        .set-detail { background: white; border-radius: 18px; box-shadow: var(--shadow-hover); padding: 14px; margin-bottom: 16px; border: 3px solid var(--primary); }
+        .set-detail h3 { margin: 0 0 4px; }
+        .set-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .set-btn { border: none; border-radius: 14px; padding: 10px 16px; font-weight: 800; cursor: pointer; font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 0.95rem; box-shadow: var(--shadow); background: #f1f2f6; color: var(--text-color); }
+        .set-btn.main { background: var(--primary); color: white; }
+        .set-btn.warn { background: #ffe6e6; color: #c0392b; }
+        .set-words { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; margin-top: 8px; max-height: 40vh; overflow-y: auto; padding: 2px; }
+        .set-word { background: #f7f9fa; border-radius: 8px; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid #eee; position: relative; }
+        .set-word img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+        .set-word.pick { cursor: pointer; }
+        .set-word.pick.on { border-color: var(--accent-pink); background: #fff0f3; }
+        .set-word.del { cursor: pointer; }
+        .set-word.del::after { content: '✕'; position: absolute; top: 0; right: 0; background: rgba(214,48,49,0.85); color: white; font-size: 0.7rem; width: 18px; height: 18px; line-height: 18px; text-align: center; border-bottom-left-radius: 6px; }
+        .set-share { display: flex; gap: 6px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+        .set-share input { flex: 1 1 200px; min-width: 0; font-size: 0.8rem; padding: 8px; border-radius: 10px; border: 2px solid #dfe6e9; -webkit-user-select: text; user-select: text; }
+        .sets-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+
         @page { size: A4 portrait; margin: 0; }
         @page pdland { size: A4 landscape; margin: 0; }
         @media print {
@@ -662,6 +694,7 @@
 
         <div class="tool-entry-row">
             <button class="tool-entry-btn" id="search-entry-btn" onclick="openSearchView()"><span class="ico">🔎</span><span>ことばを さがす<small>Search</small></span></button>
+            <button class="tool-entry-btn" id="sets-entry-btn" onclick="openSetsView()"><span class="ico">📚</span><span>単元セット<small>Unit Words</small></span></button>
             <button class="tool-entry-btn" id="print-entry-btn" onclick="openPrintView()"><span class="ico">🖨</span><span>いんさつ<small>先生用・A4</small></span></button>
         </div>
 
@@ -890,6 +923,17 @@
         <div style="text-align:center; margin-top:20px;">
             <button class="nav-btn" style="background:#b2bec3;" onclick="openSpeechMenu()">おわる</button>
         </div>
+    </div>
+
+    <div id="sets-view" class="hidden fade-in">
+        <h2 style="text-align:center; color:#e67e22; margin:0 0 6px;">📚 単元セット</h2>
+        <p style="text-align:center; color:#888; font-weight:bold; margin:0 0 10px; font-size:0.9rem;">単元の ことばを まとめた セットで、学ぶ・ゲーム・いんさつが できるよ</p>
+        <div id="sets-detail"></div>
+        <div class="sets-head">
+            <div class="pv-row" id="sets-tabs" style="margin:0;"></div>
+            <button class="set-btn main" onclick="openSetEditor(null)">➕ セットを つくる</button>
+        </div>
+        <div id="sets-list" class="set-grid"></div>
     </div>
 
     <div id="search-view" class="hidden fade-in">
@@ -1186,7 +1230,7 @@
     }
 
     function goTop() {
-        ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'home-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view', 'print-view', 'search-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'home-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view', 'print-view', 'search-view', 'sets-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
         document.getElementById('grade-select-view').classList.remove('hidden');
         updateNavButtons();
         if(timer) clearInterval(timer);
@@ -1195,10 +1239,16 @@
     }
 
     function handleBack() {
-        const views = ['print-view', 'search-view', 'app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view'];
+        const views = ['print-view', 'search-view', 'sets-view', 'app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view'];
         let active = views.find(v => !document.getElementById(v).classList.contains('hidden'));
         if (active === 'print-view') { closePrintView(); return; }
         if (active === 'search-view') { goTop(); return; }
+        if (active === 'sets-view') {
+            if (setEditor || setsOpenId) { setEditor = null; setsOpenId = null; renderSetDetail(); }
+            else goTop();
+            return;
+        }
+        if (!active && isSetDictionary() && !document.getElementById('home-view').classList.contains('hidden')) { openSetsView(); return; }
         if (active === 'flash-view' || active === 'flash-result-view') { openBankMenu(); }
         else if (active === 'speech-menu-view' || active === 'speech-present-view') { goTop(); }
         else if (active === 'speech-build-view') {
@@ -1222,6 +1272,7 @@
         window.scrollTo(0, 0); 
     }
 
+    function isSetDictionary(){ const k = Object.keys(dictionary || {})[0]; return !!(k && k.indexOf('set_') === 0); }
     function goHome() {
         ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
         document.getElementById('home-view').classList.remove('hidden');
@@ -1239,7 +1290,7 @@
             const div = document.createElement('div');
             div.className = `cat-card ${d.group}`;
             div.innerHTML = `
-                <img src="${imgSrc(d.icon)}" class="cat-icon-img" onerror="this.style.display='none'">
+                ${d.icon ? `<img src="${imgSrc(d.icon)}" class="cat-icon-img" onerror="this.style.display='none'">` : '<div class="cat-icon-img" style="font-size:44px; line-height:60px;">📚</div>'}
                 <div class="cat-title-en">${d.label_en}</div>
                 <div class="cat-title-jp">${d.label_jp}</div>
                 <div class="cat-count">${d.items.length} words</div>
@@ -2566,6 +2617,11 @@
             bSet.onclick = ()=>openSetsView();
             src.appendChild(bSet);
         }
+        if(sel.length){
+            const bSave = el('button','pv-chip','💾 セットに ほぞん');
+            bSave.onclick = savePrintSelAsSet;
+            src.appendChild(bSave);
+        }
         const bClr = el('button','pv-chip','🗑 ぜんぶ はずす');
         bClr.disabled = !sel.length;
         bClr.onclick = ()=>{ setPrintSel([]); printTitle = ''; renderPrintView(); };
@@ -3049,6 +3105,348 @@
     document.getElementById('search-input').addEventListener('input', renderSearch);
     document.getElementById('search-input').addEventListener('keydown', e=>{ if(e.key === 'Enter') e.target.blur(); });
 
+    // ===== 📚 単元セット: 学年×単元の ことばの まとまり =====
+    // 初期データは Englishapp(学年別アプリ)の apps/ 各アプリが つかっている語彙のうち、
+    // この絵じてんに カードが ある ことばを 単元ごとに あつめたもの。単元名は ポータルの APPS と そろえてある。
+    // 先生が つくった セットは この端末の localStorage にだけ ほぞんし、URL(#set=…)で 共有できる。
+    const UNIT_SETS = [
+        { id:"g3_u1", grade:"grade3", unit:"Unit 1", name:"世界のあいさつ", icon:"🌏", app:"せかいのあいさつ図鑑",
+          items:["Japan", "America", "China", "Korea", "India", "Kenya", "Finland", "France", "Hello", "Konnichiwa", "Nihao", "Namaste", "Bonjour"] },
+        { id:"g3_u2", grade:"grade3", unit:"Unit 2", name:"きもちの表現", icon:"😊", app:"きもちジェスチャーカード",
+          items:["happy", "fine", "good", "sad", "angry", "tired", "hungry", "sleepy", "thirsty", "scared"] },
+        { id:"g3_u3", grade:"grade3", unit:"Unit 3", name:"かず", icon:"🔢", app:"すうじかくれんぼゲーム",
+          items:["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "cat", "dog", "rabbit", "bird", "apple", "banana", "stars", "ball", "pencil", "fish"] },
+        { id:"g3_u45", grade:"grade3", unit:"Unit 4\u30fb5", name:"すきなもの", icon:"📊", app:"すきなものアンケート&グラフ",
+          items:["red", "blue", "yellow", "green", "pink", "purple", "black", "white", "baseball", "soccer", "tennis", "swimming", "basketball", "dodgeball", "apple", "banana", "pizza", "curry and rice", "ice cream", "melon"] },
+        { id:"g3_u6", grade:"grade3", unit:"Unit 6", name:"アルファベット大文字", icon:"🅰️", app:"アルファベット大文字かるた",
+          items:["A=a_capital", "B=b_capital", "C=c_capital", "D=d_capital", "E=e_capital", "F=f_capital", "G=g_capital", "H=h_capital", "I=i_capital", "J=j_capital", "K=k_capital", "L=l_capital", "M=m_capital", "N=n_capital", "O=o_capital", "P=p_capital", "Q=q_capital", "R=r_capital", "S=s_capital", "T=t_capital", "U=u_capital", "V=v_capital", "W=w_capital", "X=x_capital", "Y=y_capital", "Z=z_capital", "apple", "banana", "cat", "dog", "elephant", "fish", "gorilla", "hat", "ice cream", "lion", "monkey", "notebook", "orange=orange_color", "pig", "rabbit", "sun", "tiger", "watch=watch_item", "zebra"] },
+        { id:"g3_u7", grade:"grade3", unit:"Unit 7", name:"色とかたち", icon:"🎁", app:"This is for you カードメーカー",
+          items:["red", "blue", "yellow", "green", "pink", "purple", "orange=orange_color", "white", "circle", "square", "rectangle", "triangle", "heart", "star", "diamond", "flower"] },
+        { id:"g3_u8", grade:"grade3", unit:"Unit 8", name:"なぞなぞ", icon:"❓", app:"What's this? なぞなぞビルダー",
+          items:["cat", "dog", "rabbit", "elephant", "lion", "apple", "banana", "melon", "pizza", "star"] },
+        { id:"g3_u9", grade:"grade3", unit:"Unit 9", name:"どうぶつ・からだ", icon:"🐘", app:"どうぶつ・からだ神経衰弱",
+          items:["cat", "dog", "rabbit", "bird", "elephant", "lion", "monkey", "panda", "tiger", "bear", "head", "eye", "ear", "nose", "mouth", "hand", "leg", "shoulder"] },
+        { id:"g4_u2", grade:"grade4", unit:"Unit 2", name:"天気と服そう", icon:"☀️", app:"天気&服装コーディネート",
+          items:["sunny", "rainy", "cloudy", "snowy", "windy", "cap", "T-shirt"] },
+        { id:"g4_u3", grade:"grade4", unit:"Unit 3", name:"曜日", icon:"📅", app:"曜日タイムテーブルビルダー",
+          items:["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "play soccer", "play the piano", "swim", "watch TV", "jump rope", "play cards", "read", "study"] },
+        { id:"g4_u4", grade:"grade4", unit:"Unit 4", name:"時こく", icon:"🕐", app:"なんじなにをする?時計アプリ",
+          items:["get up", "eat breakfast", "go to school", "study", "eat lunch", "play", "do my homework", "eat dinner", "watch TV", "take a bath", "go to bed", "breakfast time", "lunch time", "snack time", "dinner time", "bath time", "bed time", "AM", "PM"] },
+        { id:"g4_u5", grade:"grade4", unit:"Unit 5", name:"文房具", icon:"✏️", app:"文房具ショップごっこ",
+          items:["pen", "pencil", "eraser", "ruler", "notebook", "scissors=scissors_janken", "marker", "crayon", "pencil case"] },
+        { id:"g4_u6", grade:"grade4", unit:"Unit 6", name:"アルファベット小文字", icon:"🔡", app:"小文字タイピング&神経衰弱",
+          items:["a=a_small", "b=b_small", "c=c_small", "d=d_small", "e=e_small", "f=f_small", "g=g_small", "h=h_small", "i=i_small", "j=j_small", "k=k_small", "l=l_small", "m=m_small", "n=n_small", "o=o_small", "p=p_small", "q=q_small", "r=r_small", "s=s_small", "t=t_small", "u=u_small", "v=v_small", "w=w_small", "x=x_small", "y=y_small", "z=z_small"] },
+        { id:"g4_u7", grade:"grade4", unit:"Unit 7", name:"たべもの", icon:"🍕", app:"オリジナルジュース・ピザ作り / オリジナルヨーグルトサラダをつくろう",
+          items:["apple", "banana", "orange=orange_color", "grapes", "strawberry", "melon", "peach", "pineapple", "kiwi fruit", "tomato", "onion", "green pepper", "mushroom", "corn", "sausage", "bacon", "cheese", "pizza", "watermelon", "cherry", "Japanese pear"] },
+        { id:"g4_u8", grade:"grade4", unit:"Unit 8", name:"道案内", icon:"🏫", app:"学校道案内メーカー",
+          items:["library", "gym", "music room", "science room", "computer room", "teachers' office", "classroom", "entrance", "swimming pool", "playground", "Go straight=go straight", "Turn right=turn right", "Turn left=turn left", "Stop=stop"] },
+        { id:"g4_u9", grade:"grade4", unit:"Unit 9", name:"1日の生活", icon:"🌅", app:"まいにちのタイムライン日課",
+          items:["get up", "wash my face", "eat breakfast", "go to school", "study", "eat lunch", "play with my friends", "go home", "do my homework", "eat dinner", "watch TV", "take a bath", "go to bed", "brush my teeth", "clean my room", "wash the dishes", "take out the garbage", "walk the dog", "play tag", "play cards", "play dodgeball", "jump rope", "play soccer", "play the piano", "play the recorder"] },
+        { id:"g5_u1", grade:"grade5", unit:"Unit 1", name:"自己紹介", icon:"🪪", app:"名前スペリング&自己紹介カード",
+          items:["red", "blue", "yellow", "green", "pink", "purple", "black", "orange=orange_color", "soccer", "baseball", "basketball", "tennis", "swimming", "dodgeball", "pizza", "sushi", "curry and rice", "ramen", "ice cream", "hamburger"] },
+        { id:"g5_u2", grade:"grade5", unit:"Unit 2", name:"誕生日", icon:"🎂", app:"バースデーカレンダー",
+          items:["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "cake", "ball", "smartphone", "racket", "jump rope", "cap", "T-shirt", "flower", "dog", "crayon"] },
+        { id:"g5_u3", grade:"grade5", unit:"Unit 3", name:"将来の夢", icon:"💭", app:"将来の夢マッチング",
+          items:["Japanese", "math", "science", "social studies", "music", "arts and crafts", "P.E.=PE", "English", "home economics", "calligraphy", "teacher", "doctor", "vet", "cook", "soccer player", "baseball player", "singer", "florist", "game creator", "astronaut", "firefighter", "baker"] },
+        { id:"g5_u4", grade:"grade5", unit:"Unit 4", name:"できること", icon:"🦸", app:"マイヒーロー紹介ジェネレーター",
+          items:["father", "mother", "brother", "sister", "grandfather", "grandmother", "friend", "teacher", "swim", "cook", "dance", "sing well", "run fast", "play the piano", "play the guitar", "play the recorder", "play soccer", "ride a unicycle", "jump rope", "draw"] },
+        { id:"g5_u5", grade:"grade5", unit:"Unit 5", name:"道案内", icon:"🗺️", app:"道案内マップアプリ",
+          items:["post office", "hospital", "station", "park", "supermarket", "library", "school", "police station", "convenience store", "flower shop", "restaurant", "fire station", "Go straight=go straight", "Turn right=turn right", "Turn left=turn left"] },
+        { id:"g5_u6", grade:"grade5", unit:"Unit 6", name:"レストラン", icon:"🍔", app:"バーチャルレストラン注文",
+          items:["hamburger", "pizza", "spaghetti", "curry and rice", "sandwich", "salad", "steak", "soup", "orange juice", "tea", "milk", "soda", "water", "ice cream", "cake", "pudding", "donut", "yogurt"] },
+        { id:"g5_u7", grade:"grade5", unit:"Unit 7", name:"季節と行事", icon:"🎲", app:"季節と行事すごろく",
+          items:["spring", "summer", "fall", "winter", "the Doll Festival", "the Star Festival", "a fireworks festival", "a summer festival", "setsubun", "a snow festival"] },
+        { id:"g5_u8", grade:"grade5", unit:"Unit 8", name:"ヒーロー紹介", icon:"🎤", app:"マイヒーロー投票&スピーチカード",
+          items:["father", "mother", "brother", "sister", "grandfather", "grandmother", "friend", "teacher", "soccer player", "singer", "kind", "funny", "cool=cool_nice", "smart", "brave", "strong", "cheerful", "friendly", "cooking", "singing", "dancing", "drawing pictures", "playing the piano", "swimming", "running"] },
+        { id:"g6_u1", grade:"grade6", unit:"Unit 1", name:"自己紹介", icon:"🙋", app:"自己紹介プロフィールカード",
+          items:["Japan", "America", "Australia", "China", "Korea", "France", "Italy", "Brazil", "India", "Canada", "Egypt", "Kenya", "dog", "cat", "rabbit", "panda", "lion", "dolphin", "penguin", "koala", "soccer", "baseball", "basketball", "tennis", "swimming", "dancing", "music", "cooking", "pizza", "sushi", "ice cream"] },
+        { id:"g6_u2", grade:"grade6", unit:"Unit 2", name:"学校生活", icon:"🚌", app:"スクールライフ比較アプリ",
+          items:["always", "usually", "sometimes", "never", "play soccer", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] },
+        { id:"g6_u3", grade:"grade6", unit:"Unit 3", name:"世界の国", icon:"🌍", app:"世界の国紹介ポスタービルダー",
+          items:["Italy", "America", "Australia", "France", "China", "Korea", "Egypt", "Brazil", "India", "beautiful", "famous", "exciting", "delicious", "big", "wonderful", "pizza", "spaghetti", "noodles", "cheese"] },
+        { id:"g6_u4", grade:"grade6", unit:"Unit 4", name:"夏の思い出", icon:"🏖️", app:"サマーバケーション思い出マップ",
+          items:["beach", "mountain", "river", "zoo", "aquarium", "museum", "a fireworks festival", "hot spring", "swimming", "fishing", "watermelon", "ice cream", "curry and rice", "noodles", "fun", "great", "exciting", "delicious", "beautiful", "nice", "went", "ate", "saw", "enjoyed"] },
+        { id:"g6_u5", grade:"grade6", unit:"Unit 5", name:"食物連鎖", icon:"🦈", app:"食物連鎖クイズビルダー",
+          items:["seaweed", "shrimp", "crab", "squid", "octopus", "shark", "whale", "grass", "grasshopper", "mouse", "frog", "snake", "owl", "eagle"] },
+        { id:"g6_u6", grade:"grade6", unit:"Unit 6", name:"食べ物と国", icon:"🍚", app:"フードマップ食材の国調べ",
+          items:["Japan", "the U.S.=the_US", "Canada", "Australia", "Brazil", "Chile", "the Philippines", "New Zealand", "rice", "corn", "beef", "pork", "chicken", "salmon", "shrimp", "banana", "kiwi fruit"] },
+        { id:"g6_u7", grade:"grade6", unit:"Unit 7", name:"思い出", icon:"📔", app:"ベストメモリーアルバムメーカー",
+          items:["sports day", "school trip", "music festival", "field trip", "swimming meet", "drama festival", "camping trip", "volunteer day", "graduation ceremony", "mountain", "sea", "museum", "gym", "fun", "exciting", "great", "wonderful", "delicious", "saw", "ate", "enjoyed", "played"] },
+        { id:"g6_u8", grade:"grade6", unit:"Unit 8", name:"将来の夢", icon:"🌟", app:"将来の夢プレゼンカード",
+          items:["brass band", "soccer team", "baseball team", "basketball team", "tennis team", "volleyball team", "table tennis team", "track team", "science club", "drama club", "dance club", "singing", "running", "swimming", "cooking", "drawing pictures", "playing the piano", "math", "English", "teacher", "doctor", "vet", "cook", "soccer player", "baseball player", "singer", "game creator", "astronaut", "nurse", "firefighter", "comedian"] }
+    ];
+    const MY_SETS_KEY = 'pdMySets';
+    let setsTab = null;          // 'grade3'…'grade6' | 'mine'
+    let setsOpenId = null;       // ひらいている セット
+    let setsShared = null;       // URL で うけとった セット(まだ ほぞんしていない)
+    let setEditor = null;        // { id, name, items }
+
+    function getMySets(){
+        const a = loadJSON(MY_SETS_KEY, []);
+        return Array.isArray(a) ? a.filter(s=>s && typeof s.name === 'string' && Array.isArray(s.items)) : [];
+    }
+    function setMySets(a){ saveJSON(MY_SETS_KEY, a); }
+    function getAllSets(){ return UNIT_SETS.concat(getMySets().map(s=>Object.assign({ mine:true, icon:'⭐' }, s))); }
+    function findSet(id){ if(setsShared && setsShared.id === id) return setsShared; return getAllSets().find(s=>s.id === id) || null; }
+    function setLabel(s){ return s.mine || s.shared ? s.name : `${SPEECH_GRADE_LABEL[s.grade]} ${s.unit} ${s.name}`; }
+
+    // ことば(英語)から 絵じてんの カードを ひく。知らない ことばは すてる(共有URLから 変な画像パスを 入れさせない)
+    function itemForWord(w){
+        const e = getSearchIndex().find(x=>x.word === w) || getSearchIndex().find(x=>x.lower === String(w).toLowerCase());
+        return e ? e.s : null;
+    }
+    function setShareURL(s){
+        const words = s.items.map(x=>parseItem(x).word);
+        const base = location.href.split('#')[0];
+        return base + '#set=' + encodeURIComponent(s.name) + '/' + words.map(encodeURIComponent).join(',');
+    }
+    function parseSharedSet(hash){
+        const body = hash.slice('set='.length);
+        const at = body.indexOf('/');
+        if(at < 0) return null;
+        let name = '';
+        try{ name = decodeURIComponent(body.slice(0, at)).slice(0, 40); }catch(e){ return null; }
+        const items = uniqueItems(body.slice(at + 1).split(',').map(w=>{ try{ return itemForWord(decodeURIComponent(w)); }catch(e){ return null; } }).filter(Boolean));
+        if(!items.length) return null;
+        return { id:'shared', shared:true, icon:'🔗', name: name || 'もらったセット', items };
+    }
+
+    function openSetsView(tab){
+        ['grade-select-view','home-view','print-view','search-view'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+        document.getElementById('sets-view').classList.remove('hidden');
+        setsTab = tab || setsTab || (currentGrade && allData[currentGrade] ? currentGrade : 'grade5');
+        setEditor = null;
+        updateNavButtons();
+        speechSynthesis.cancel();
+        renderSets();
+        window.scrollTo(0,0);
+    }
+    function renderSets(){
+        const tabs = document.getElementById('sets-tabs');
+        tabs.innerHTML = '';
+        [['grade3','3年'],['grade4','4年'],['grade5','5年'],['grade6','6年'],['mine','⭐ じぶんの']].forEach(([k,label])=>{
+            const b = el('button','pv-chip' + (setsTab === k ? ' active' : ''), label + (k === 'mine' ? ` (${getMySets().length})` : ''));
+            b.onclick = ()=>{ setsTab = k; setsOpenId = null; renderSets(); };
+            tabs.appendChild(b);
+        });
+        const list = document.getElementById('sets-list');
+        list.innerHTML = '';
+        const sets = setsTab === 'mine' ? getAllSets().filter(s=>s.mine) : UNIT_SETS.filter(s=>s.grade === setsTab);
+        if(!sets.length){
+            list.appendChild(el('div','search-hint', setsTab === 'mine'
+                ? 'まだ ありません。「➕ セットを つくる」か、いんさつ画面の「💾 セットに ほぞん」で つくれます'
+                : 'この学年の セットは ありません'));
+            list.firstChild.style.gridColumn = '1/-1';
+        }
+        sets.forEach(s=>list.appendChild(setCard(s)));
+        renderSetDetail();
+    }
+    function setCard(s){
+        const c = el('button','set-card' + (s.mine ? ' mine' : ''));
+        c.dataset.id = s.id;
+        const top = el('div','set-card-top');
+        top.appendChild(el('div','set-ico', s.icon || '📚'));
+        const t = el('div');
+        if(!s.mine && !s.shared) t.appendChild(el('div','set-unit', `${SPEECH_GRADE_LABEL[s.grade]} ${s.unit}`));
+        t.appendChild(el('div','set-name', s.name));
+        top.appendChild(t);
+        c.appendChild(top);
+        const th = el('div','set-thumbs');
+        s.items.slice(0, 4).forEach(x=>{ const it = parseItem(x); const im = el('img'); fallbackImg(im, it.word); im.src = it.img; im.loading = 'lazy'; th.appendChild(im); });
+        th.appendChild(el('span','set-n', s.items.length + '語'));
+        c.appendChild(th);
+        c.onclick = ()=>{ setsOpenId = s.id; setEditor = null; renderSetDetail(); window.scrollTo(0,0); };
+        return c;
+    }
+    function renderSetDetail(){
+        const box = document.getElementById('sets-detail');
+        box.innerHTML = '';
+        if(setEditor){ renderSetEditor(box); return; }
+        const s = setsOpenId ? findSet(setsOpenId) : null;
+        if(!s) return;
+        const d = el('div','set-detail');
+        const h = el('h3', null, (s.icon || '📚') + ' ' + setLabel(s));
+        d.appendChild(h);
+        if(s.app) d.appendChild(el('div','set-unit', 'アプリ: ' + s.app));
+        if(s.shared) d.appendChild(el('div','pv-note', 'URLで もらった セットです。「💾 ほぞん」すると この端末の「じぶんの」に 入ります'));
+        const words = el('div','set-words');
+        s.items.forEach(x=>{
+            const it = parseItem(x);
+            const w = el('div','set-word'); w.title = it.word;
+            const im = el('img'); fallbackImg(im, it.word); im.src = it.img; im.loading = 'lazy';
+            w.appendChild(im);
+            words.appendChild(w);
+        });
+        d.appendChild(words);
+        const act = el('div','set-actions');
+        const add = (label, cls, fn)=>{ const b = el('button','set-btn' + (cls ? ' ' + cls : ''), label); b.onclick = fn; act.appendChild(b); return b; };
+        add('▶ このセットで 学ぶ・あそぶ', 'main', ()=>useSet(s));
+        add('🖨 いんさつ', '', ()=>openPrintView(s.items.slice(), s.mine || s.shared ? s.name : `${s.unit} ${s.name}`));
+        if(s.shared) add('💾 ほぞん', 'main', ()=>{ saveSetCopy(s, s.name); });
+        else if(s.mine){
+            add('✏ なおす', '', ()=>openSetEditor(s));
+            add('🔗 共有URL', '', ()=>showSetShare(d, s));
+            add('🗑 けす', 'warn', ()=>{
+                if(!confirm(`「${s.name}」を けしますか？`)) return;
+                setMySets(getMySets().filter(x=>x.id !== s.id)); setsOpenId = null; renderSets();
+            });
+        } else {
+            add('📋 コピーして じぶんの セットに', '', ()=>saveSetCopy(s, `${s.name}（${SPEECH_GRADE_LABEL[s.grade]}）`));
+        }
+        add('とじる', '', ()=>{ setsOpenId = null; if(s.shared) setsShared = null; renderSetDetail(); });
+        d.appendChild(act);
+        box.appendChild(d);
+    }
+    function showSetShare(box, s){
+        let row = box.querySelector('.set-share');
+        if(row){ row.remove(); return; }
+        row = el('div','set-share');
+        const inp = el('input'); inp.readOnly = true; inp.value = setShareURL(s);
+        const copy = el('button','set-btn','コピー');
+        copy.onclick = ()=>{
+            inp.select();
+            const done = ()=>{ copy.textContent = 'コピーしました'; };
+            if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(done, ()=>{ try{ document.execCommand('copy'); done(); }catch(e){} });
+            else { try{ document.execCommand('copy'); done(); }catch(e){} }
+        };
+        row.append(inp, copy);
+        row.appendChild(el('div','pv-note','このURLを ひらくと、同じ セットが 見られます（ことばの なまえだけが 入っています）'));
+        box.appendChild(row);
+    }
+    function newSetId(){ return 'my' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+    function saveSetCopy(s, name){
+        const mine = getMySets();
+        const n = { id:newSetId(), name:(name || s.name).slice(0, 40), items:uniqueItems(s.items) };
+        mine.push(n); setMySets(mine);
+        if(s.shared){ setsShared = null; history.replaceState(null, '', location.pathname + location.search); }
+        setsTab = 'mine'; setsOpenId = n.id;
+        renderSets();
+        showOverlay('💾','ほぞん したよ！');
+    }
+    // いんさつ画面の ことばを そのまま セットに する
+    function savePrintSelAsSet(){
+        const items = getPrintSel();
+        if(!items.length) return;
+        const name = (prompt('セットの なまえ', printTitle || 'じぶんの セット') || '').trim();
+        if(!name) return;
+        const mine = getMySets();
+        mine.push({ id:newSetId(), name:name.slice(0, 40), items });
+        setMySets(mine);
+        showOverlay('💾','セットに ほぞん したよ！');
+    }
+
+    // ── セットを つくる・なおす ──
+    function openSetEditor(s){
+        setEditor = { id: s && s.mine ? s.id : null, name: s ? s.name : '', items: s ? s.items.slice() : [], q:'', grade: setsTab && allData[setsTab] ? setsTab : 'grade5' };
+        renderSetDetail();
+        window.scrollTo(0,0);
+    }
+    function renderSetEditor(box){
+        const E = setEditor;
+        const d = el('div','set-detail');
+        d.appendChild(el('h3', null, E.id ? '✏ セットを なおす' : '➕ セットを つくる'));
+        const nr = el('div','pv-row');
+        nr.appendChild(el('span','pv-label','なまえ'));
+        const name = el('input','pv-input'); name.id = 'set-name-input'; name.maxLength = 40; name.value = E.name; name.placeholder = 'れい: 5年 Unit3 しごと';
+        name.oninput = ()=>{ E.name = name.value; saveBtn.disabled = !(E.name.trim() && E.items.length); };
+        nr.appendChild(name);
+        d.appendChild(nr);
+        d.appendChild(el('div','pv-step', `えらんだ ことば ${E.items.length}語（タップで はずす）`));
+        const cur = el('div','set-words');
+        E.items.forEach(x=>{
+            const it = parseItem(x);
+            const w = el('div','set-word del'); w.title = it.word;
+            const im = el('img'); fallbackImg(im, it.word); im.src = it.img; w.appendChild(im);
+            w.onclick = ()=>{ E.items = E.items.filter(y=>y !== x); renderSetDetail(); };
+            cur.appendChild(w);
+        });
+        if(!E.items.length){ const n = el('div','pv-note','下から ことばを えらんでね'); n.style.gridColumn = '1/-1'; cur.appendChild(n); }
+        d.appendChild(cur);
+        // 足す: 英語で さがす / 学年のカテゴリーから
+        d.appendChild(el('div','pv-step','ことばを たす'));
+        const sr = el('div','pv-row');
+        const q = el('input','pv-input'); q.id = 'set-search-input'; q.placeholder = 'えいごで さがす'; q.value = E.q; q.autocomplete = 'off';
+        sr.appendChild(q);
+        d.appendChild(sr);
+        const gr = el('div','pv-row');
+        [['grade3','3年'],['grade4','4年'],['grade5','5年'],['grade6','6年']].forEach(([g,label])=>{
+            const b = el('button','pv-chip' + (g === E.grade && !E.q ? ' active' : ''), label);
+            b.onclick = ()=>{ E.grade = g; E.q = ''; E.cat = null; renderSetDetail(); };
+            gr.appendChild(b);
+        });
+        d.appendChild(gr);
+        const cr = el('div','pv-row');
+        const data = allData[E.grade];
+        Object.keys(data).forEach(k=>{
+            const b = el('button','pv-chip' + (k === E.cat && !E.q ? ' active' : ''), data[k].label_en);
+            b.onclick = ()=>{ E.cat = k; E.q = ''; renderSetDetail(); };
+            cr.appendChild(b);
+        });
+        if(!E.q) d.appendChild(cr);
+        const pool = el('div','set-words');
+        pool.id = 'set-pool';
+        const fill = ()=>{
+            pool.innerHTML = '';
+            const have = new Set(E.items.map(x=>parseItem(x).word));
+            const src = E.q ? searchWords(E.q).slice(0, 60).map(e=>e.s) : (E.cat ? data[E.cat].items : []);
+            if(!src.length){ const n = el('div','pv-note', E.q ? 'みつからなかったよ' : 'カテゴリーを えらぶか、えいごで さがしてね'); n.style.gridColumn = '1/-1'; pool.appendChild(n); return; }
+            if(!E.q && E.cat){
+                const all = el('button','set-btn','この カテゴリーを ぜんぶ たす');
+                all.style.gridColumn = '1/-1';
+                all.onclick = ()=>{ E.items = uniqueItems(E.items.concat(data[E.cat].items)); renderSetDetail(); };
+                pool.appendChild(all);
+            }
+            src.forEach(x=>{
+                const it = parseItem(x);
+                const w = el('div','set-word pick' + (have.has(it.word) ? ' on' : '')); w.title = it.word;
+                const im = el('img'); fallbackImg(im, it.word); im.src = it.img; im.loading = 'lazy'; w.appendChild(im);
+                w.onclick = ()=>{
+                    if(have.has(it.word)) E.items = E.items.filter(y=>parseItem(y).word !== it.word);
+                    else E.items = E.items.concat([x]);
+                    const y = window.scrollY; renderSetDetail(); window.scrollTo(0, y);
+                    const qi = document.getElementById('set-search-input'); if(E.q && qi){ qi.focus(); }
+                };
+                pool.appendChild(w);
+            });
+        };
+        q.oninput = ()=>{ const had = !!E.q; E.q = q.value; if(had !== !!E.q){ renderSetDetail(); const qi = document.getElementById('set-search-input'); qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); } else fill(); };
+        fill();
+        d.appendChild(pool);
+        const act = el('div','set-actions');
+        const saveBtn = el('button','set-btn main','💾 ほぞん');
+        saveBtn.disabled = !(E.name.trim() && E.items.length);
+        saveBtn.onclick = ()=>{
+            const mine = getMySets();
+            const rec = { id: E.id || newSetId(), name: E.name.trim().slice(0, 40), items: uniqueItems(E.items) };
+            const at = mine.findIndex(x=>x.id === rec.id);
+            if(at >= 0) mine[at] = rec; else mine.push(rec);
+            setMySets(mine);
+            setEditor = null; setsTab = 'mine'; setsOpenId = rec.id;
+            renderSets();
+            showOverlay('💾','ほぞん したよ！');
+        };
+        const cancel = el('button','set-btn','やめる');
+        cancel.onclick = ()=>{ setEditor = null; renderSetDetail(); };
+        act.append(saveBtn, cancel);
+        d.appendChild(act);
+        box.appendChild(d);
+    }
+
+    // セットを えらぶと、その ことばだけの「カテゴリー」として 学ぶ・練習・ゲームの 画面を ひらく
+    function useSet(s){
+        const key = 'set_' + s.id;
+        const label = s.mine || s.shared ? s.name : `${s.unit} ${s.name}`;
+        currentGrade = (s.grade && allData[s.grade]) ? s.grade : null;
+        dictionary = { [key]: { label_en: label, label_jp: s.mine || s.shared ? 'じぶんの セット' : `${SPEECH_GRADE_LABEL[s.grade]} ${s.app || ''}`, icon: '', group: 'grp-5', items: s.items.slice() } };
+        document.getElementById('sets-view').classList.add('hidden');
+        document.getElementById('home-view').classList.remove('hidden');
+        document.getElementById('grade-title').innerText = '📚 ' + label;
+        switchMode(mode === 'quiz' || mode === 'game' ? mode : 'study');
+        renderCategories();
+        updateNavButtons();
+        window.scrollTo(0,0);
+    }
+
     // Terms Modal
     function openTerms(){ document.getElementById('terms-modal').classList.remove('hidden'); }
     function closeTerms(){ document.getElementById('terms-modal').classList.add('hidden'); }
@@ -3056,9 +3454,22 @@
     // --- ポータルからのクイックアクセス(URLハッシュでモードを直接ひらく) ---
     // 例) #g3(3年生), #g5-game(5年生のゲームタブ), #bank(全学年の単語バンク)
     function routeFromHash(){
-        const h = (location.hash || '').replace('#', '').toLowerCase();
+        const raw = (location.hash || '').replace('#', '');
+        const h = raw.toLowerCase();
         if(!h) return;
         try{
+            // 共有された セット: #set=なまえ/word,word,…  単元セット: #unit=g5_u3  一覧: #sets
+            if(raw.indexOf('set=') === 0){
+                const shared = parseSharedSet(raw);
+                goTop();
+                setsShared = shared;
+                openSetsView('mine');
+                if(shared){ setsOpenId = 'shared'; renderSetDetail(); }
+                return;
+            }
+            if(h === 'sets'){ goTop(); openSetsView(); return; }
+            const u = h.match(/^unit=(g[3-6]_u\w+)$/);
+            if(u){ const us = UNIT_SETS.find(x=>x.id === u[1]); goTop(); openSetsView(us ? us.grade : null); if(us){ setsOpenId = us.id; renderSetDetail(); } return; }
             if(h === 'bank'){ goTop(); openBankMenu(); return; }
             if(h === 'print'){ goTop(); openPrintView(); return; }
             if(h === 'search'){ goTop(); openSearchView(); return; }
