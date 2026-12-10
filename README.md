@@ -45,6 +45,12 @@ python3 -m pytest tests/ -q
 - 読み上げ(`speechSynthesis.speak`)は記録用に差しかえてあり、音は出ません。マイクは Chromium のにせデバイスを使います。
 - 外部への通信(Google Fonts など)はテスト中は止めています。
 
+リファクタ(挙動を変えないはずの整理)のあとは、前の版と画面・読み上げが一致するかを次でも確かめます(乱数を固定して同じ操作をくらべる)。
+
+```sh
+python3 tests/compare_versions.py HEAD~1     # 1つ前のコミットと 作業中の index.html
+```
+
 | ファイル | 中身 |
 | --- | --- |
 | `tests/test_regression.py` | 今ある主要機能(学ぶ・単語バンク・フラッシュカード・練習・スペリング・ビンゴ・かるた・神経衰弱・My Speech)の回帰テスト |

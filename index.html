@@ -1070,10 +1070,138 @@
 
 <script>
     // --- Data Definitions ---
-    const grade3Data = { "g3_u01": { "label_jp": "あいさつ", "label_en": "Greetings", "icon": "g3_unit1.jpg", "group": "grp-1", "items": ["Hello", "Hi", "Good morning", "Good afternoon", "Good evening", "Goodbye", "See you", "I am", "name"] }, "g3_u02": { "label_jp": "気持ち", "label_en": "Feelings", "icon": "g3_unit2.jpg", "group": "grp-2", "items": ["happy", "good", "fine", "hungry", "sleepy", "tired", "sad", "thank you", "great"] }, "g3_u03": { "label_jp": "数・ジャンケン", "label_en": "Numbers", "icon": "g3_unit3.jpg", "group": "grp-3", "items": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "rock", "scissors=scissors_janken", "paper"] }, "g3_u04": { "label_jp": "色", "label_en": "Colors", "icon": "g3_unit4.jpg", "group": "grp-4", "items": ["blue", "red", "green", "yellow", "pink", "orange=orange_color", "purple", "white", "black", "brown", "gold", "silver", "rainbow"] }, "g3_u05": { "label_jp": "食べ物・スポーツ", "label_en": "Food & Sports", "icon": "g3_unit5.jpg", "group": "grp-5", "items": ["soccer", "baseball", "basketball", "dodgeball", "swimming", "tennis", "apple", "orange=orange_fruit", "banana", "grape", "melon", "peach", "strawberry", "kiwi fruit", "ice cream", "steak", "sushi", "curry and rice", "hamburger", "pizza", "cake", "donut", "water", "sandwich", "chocolate"] }, "g3_u06": { "label_jp": "アルファベット(大文字)", "label_en": "Alphabet (ABC)", "icon": "g3_unit6.jpg", "group": "grp-1", "items": ["A=a_capital", "B=b_capital", "C=c_capital", "D=d_capital", "E=e_capital", "F=f_capital", "G=g_capital", "H=h_capital", "I=i_capital", "J=j_capital", "K=k_capital", "L=l_capital", "M=m_capital", "N=n_capital", "O=o_capital", "P=p_capital", "Q=q_capital", "R=r_capital", "S=s_capital", "T=t_capital", "U=u_capital", "V=v_capital", "W=w_capital", "X=x_capital", "Y=y_capital", "Z=z_capital"] }, "g3_u07": { "label_jp": "形・プレゼント", "label_en": "Shapes & Presents", "icon": "g3_unit7.jpg", "group": "grp-2", "items": ["circle", "triangle", "square", "rectangle", "star", "heart", "diamond", "card", "present"] }, "g3_u08": { "label_jp": "動物・体", "label_en": "Animals & Body", "icon": "g3_unit8.jpg", "group": "grp-3", "items": ["dog", "cat", "elephant", "lion", "rabbit", "panda", "monkey", "koala", "snake", "cow", "pig", "tiger", "bear", "mouse", "bird", "horse", "big", "small", "long", "short", "ear", "eye", "nose", "mouth", "tail", "leg", "body", "gorilla", "fox"] }, "g3_u09": { "label_jp": "物語", "label_en": "Story Characters", "icon": "g3_unit9.jpg", "group": "grp-4", "items": ["Momotaro", "dog", "monkey", "pheasant", "demon", "princess", "prince"] } };
-    const grade4Data = { "g4_u01": { "label_jp": "世界の国・あいさつ", "label_en": "Countries & Greetings", "icon": "g4_unit1.jpg", "group": "grp-1", "items": ["Japan", "America", "Australia", "Brazil", "China", "Korea", "Russia", "India", "France", "Hello", "Konnichiwa", "Nihao", "Bonjour", "Namaste", "Sawasdee"] }, "g4_u02": { "label_jp": "天気・遊び", "label_en": "Weather & Play", "icon": "g4_unit2.jpg", "group": "grp-2", "items": ["sunny", "cloudy", "rainy", "snowy", "play tag", "play cards", "play dodgeball", "jump rope", "windy"] }, "g4_u03": { "label_jp": "曜日", "label_en": "Days of the Week", "icon": "g4_unit3.jpg", "group": "grp-3", "items": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "school", "fun", "study", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] }, "g4_u04": { "label_jp": "時間", "label_en": "Time", "icon": "g4_unit4.jpg", "group": "grp-4", "items": ["one o'clock", "two o'clock", "three o'clock", "four o'clock", "five o'clock", "six o'clock", "seven o'clock", "eight o'clock", "nine o'clock", "ten o'clock", "eleven o'clock", "twelve o'clock", "AM", "PM", "breakfast time", "lunch time", "snack time", "dinner time", "bath time", "bed time", "wake up time"] }, "g4_u05": { "label_jp": "文房具", "label_en": "Stationery", "icon": "g4_unit5.jpg", "group": "grp-5", "items": ["pen", "pencil", "red pencil", "eraser", "ruler", "pencil case", "magnet", "marker", "notebook", "staples", "glue", "scissors", "crayon", "tape"] }, "g4_u06": { "label_jp": "アルファベット(小文字)", "label_en": "Alphabet (abc)", "icon": "g4_unit6.jpg", "group": "grp-1", "items": ["a=a_small", "b=b_small", "c=c_small", "d=d_small", "e=e_small", "f=f_small", "g=g_small", "h=h_small", "i=i_small", "j=j_small", "k=k_small", "l=l_small", "m=m_small", "n=n_small", "o=o_small", "p=p_small", "q=q_small", "r=r_small", "s=s_small", "t=t_small", "u=u_small", "v=v_small", "w=w_small", "x=x_small", "y=y_small", "z=z_small"] }, "g4_u07": { "label_jp": "ほしいもの", "label_en": "Vegetables & Food", "icon": "g4_unit7.jpg", "group": "grp-2", "items": ["potato", "tomato", "onion", "carrot", "green pepper", "corn", "mushroom", "ham", "sausage", "cheese", "tuna", "bacon", "pineapple", "cherry"] }, "g4_u08": { "label_jp": "学校・道案内", "label_en": "School & Directions", "icon": "g4_unit8.jpg", "group": "grp-3", "items": ["classroom", "library", "music room", "gym", "arts and crafts room", "science room", "computer room", "teachers' office", "school nurse's office", "school principal's office", "restroom", "entrance", "Go straight=go straight", "Turn right=turn right", "Turn left=turn left", "Stop=stop", "playground"] }, "g4_u09": { "label_jp": "一日の生活", "label_en": "My Day", "icon": "g4_unit9.jpg", "group": "grp-4", "items": ["get up", "wash my face", "eat breakfast", "go to school", "study", "eat lunch", "go home", "eat dinner", "take a bath", "go to bed", "every day"] } };
-    const grade5Data = { c01: { label_jp: "今の気持ち", label_en: "Feelings", icon: "cat_feelings.jpg", group: "grp-1", items: ["fine", "happy", "good", "great", "sleepy", "tired", "hungry", "thirsty", "sad", "angry", "excited", "nervous", "busy", "scared"] }, c18: { label_jp: "自分の性格", label_en: "Personality", icon: "cat_personality.jpg", group: "grp-1", items: ["active", "brave", "cool=cool_nice", "famous", "friendly", "kind", "strong", "cheerful", "funny", "smart", "shy"] }, c14: { label_jp: "好きな教科", label_en: "Subject", icon: "cat_subject.jpg", group: "grp-4", items: ["Japanese", "English", "math", "science", "social studies", "music", "P.E.=PE", "calligraphy", "arts and crafts", "home economics", "moral education", "the period for integrated study=integrated_study"] }, c15: { label_jp: "得意なこと・動作", label_en: "Abilities / Actions", icon: "cat_actions.jpg", group: "grp-5", items: ["sing well", "cook", "swim", "run fast", "dance", "jump rope", "do kendama", "play soccer", "play basketball", "play baseball", "play volleyball", "play table tennis", "play dodgeball", "play badminton", "play the piano", "play the recorder", "play the guitar", "draw pictures", "ride a unicycle"] }, c17: { label_jp: "将来の仕事", label_en: "Job", icon: "cat_job.jpg", group: "grp-4", items: ["actor", "comedian", "singer", "artist", "athlete", "baseball player", "tennis player", "figure skater", "chef", "baker", "farmer", "florist", "teacher", "journalist", "designer", "robot creator", "vet", "dentist", "nurse", "doctor", "astronaut", "firefighter", "zookeeper", "YouTuber", "game creator"] }, c13: { label_jp: "一週間の曜日", label_en: "Days", icon: "cat_days.jpg", group: "grp-1", items: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] }, c11: { label_jp: "一年間の月", label_en: "Months", icon: "cat_months.jpg", group: "grp-1", items: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] }, c25: { label_jp: "数字（0〜100）", label_en: "Number", icon: "cat_numbers.jpg", group: "grp-5", items: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "one hundred"] }, c12: { label_jp: "持ち物・学用品", label_en: "Personal Items", icon: "cat_items.jpg", group: "grp-4", items: ["pen", "pencil", "eraser", "pencil case", "computer", "tablet", "glue", "ruler", "scissors", "notebook", "card", "cup", "clock", "watch=watch_item", "ball", "racket", "bed", "desk", "chair", "cap", "hat", "shoes", "pants", "glasses", "bag", "T-shirt", "sweater", "smartphone", "calendar", "balloon", "P.E.=PE"] }, c03: { label_jp: "いろいろな色と形", label_en: "Color, Shape", icon: "cat_color.jpg", group: "grp-5", items: ["red", "blue", "green", "yellow", "pink", "white", "orange=orange_color", "purple", "black", "brown", "gray", "circle", "triangle", "cross", "heart", "square", "rectangle", "star", "diamond"] }, c04: { label_jp: "スポーツの種類", label_en: "Sport", icon: "cat_sport.jpg", group: "grp-5", items: ["baseball", "basketball", "dodgeball", "volleyball", "soccer", "swimming", "table tennis", "tennis", "badminton", "dancing", "skiing"] }, c05: { label_jp: "動物の名前", label_en: "Animal", icon: "cat_animal.jpg", group: "grp-2", items: ["cat", "dog", "rabbit", "hamster", "tiger", "bear", "horse"] }, c06: { label_jp: "野菜と果物", label_en: "Fruit, Vegetable", icon: "cat_fruit.jpg", group: "grp-3", items: ["apple", "banana", "strawberry", "grapes", "peach", "melon", "pineapple", "persimmon", "watermelon", "Japanese pear", "potato", "carrot", "onion", "cabbage", "tomato", "mushroom", "green pepper", "cucumber", "corn", "spinach", "eggplant", "orange=orange_fruit"] }, c08: { label_jp: "いろいろな料理", label_en: "Food", icon: "cat_food.jpg", group: "grp-3", items: ["pizza", "steak", "hamburger", "spaghetti", "sandwich", "French fries", "omelet", "rice", "rice ball", "curry and rice", "rice cake", "fried rice", "fried chicken", "grilled fish", "miso soup", "noodles", "soup", "salad", "bread", "sausage", "ramen", "hot pot"] }, c07: { label_jp: "料理の材料", label_en: "Ingredients", icon: "cat_ingredients.jpg", group: "grp-3", items: ["beef", "pork", "chicken", "egg", "octopus", "crab", "squid", "seaweed", "cheese", "bacon", "shrimp", "salmon"] }, c09: { label_jp: "飲み物とデザート", label_en: "Drink, Dessert", icon: "cat_drink.jpg", group: "grp-3", items: ["milk", "orange juice", "soda", "tea", "green tea", "coffee", "water", "cake", "ice cream", "pudding", "yogurt"] }, c10: { label_jp: "食べ物の味", label_en: "Taste, Texture", icon: "cat_taste.jpg", group: "grp-3", items: ["delicious", "sweet", "bitter", "sour", "salty", "spicy", "soft", "hard"] }, c19: { label_jp: "町の施設", label_en: "Town", icon: "cat_town.jpg", group: "grp-4", items: ["house", "school", "bookstore", "station", "library", "post office", "fire station", "police station", "hospital", "city hall", "restaurant", "flower shop", "supermarket", "bus stop", "park", "stadium", "gym", "zoo", "aquarium", "museum", "temple", "shrine", "castle", "garden", "convenience store", "amusement park"] }, c21: { label_jp: "道案内と場所", label_en: "Directions", icon: "cat_directions.jpg", group: "grp-5", items: ["on", "in", "under", "by", "go straight", "turn right", "turn left", "stop", "corner", "block"] }, c02: { label_jp: "今日の天気", label_en: "Weather", icon: "cat_weather.jpg", group: "grp-2", items: ["sunny", "rainy", "cloudy", "snowy", "hot", "cold", "warm", "cool=cool_weather"] }, c20: { label_jp: "身近な自然", label_en: "Nature", icon: "cat_nature.jpg", group: "grp-2", items: ["sea", "beach", "river", "mountain", "lake", "pond", "forest", "island", "waterfall", "tree", "flower", "cherry blossoms", "sun", "sunrise", "sunset", "rainbow", "stars", "hot spring", "autumn leaves"] }, c16: { label_jp: "家族や友達", label_en: "People", icon: "cat_people.jpg", group: "grp-4", items: ["grandmother", "grandfather", "mother", "father", "brother", "sister", "me", "friend", "neighbor"] }, c23: { label_jp: "物の様子", label_en: "State", icon: "cat_state.jpg", group: "grp-1", items: ["big", "small", "old", "new", "long", "short", "cool=cool_nice", "beautiful", "cute", "popular", "fresh"] }, c24: { label_jp: "感じたこと", label_en: "Impressions", icon: "cat_impressions.jpg", group: "grp-1", items: ["nice", "good", "great", "wonderful", "fun", "exciting", "interesting"] } };
-    const grade6Data = { g01: { label_jp: "世界の国々", label_en: "Country", icon: "cat_country.jpg", group: "grp-5", items: ["Australia", "Azerbaijan", "Brazil", "Canada", "Chile", "China", "Egypt", "Finland", "France", "Germany", "India", "Italy", "Japan", "Kenya", "Korea", "New Zealand", "Norway", "Peru", "Russia", "Saudi Arabia", "South Africa", "Thailand", "the Maldives", "the Philippines", "the U.K.=the_UK", "the U.S.=the_US"] }, g13: { label_jp: "中学校の部活動", label_en: "Club Activity", icon: "cat_club.jpg", group: "grp-4", items: ["baseball team", "basketball team", "volleyball team", "soccer team", "tennis team", "track team", "art club", "computer club", "drama club", "dance club", "kendo club", "newspaper club", "science club", "brass band", "chorus", "table tennis team"] }, g14: { label_jp: "中学校の教科", label_en: "Subject", icon: "cat_subject.jpg", group: "grp-4", items: ["Japanese", "English", "math", "science", "social studies", "music", "P.E.=PE", "calligraphy", "arts and crafts", "home economics", "moral education"] }, g15: { label_jp: "あこがれの職業", label_en: "Job", icon: "cat_job.jpg", group: "grp-4", items: ["actor", "voice actor", "artist", "manga artist", "baseball player", "soccer player", "teacher", "nursery teacher", "journalist", "chef", "farmer", "florist", "hair stylist", "designer", "robot creator", "pharmacist", "vet", "dentist", "nurse", "doctor", "astronaut", "firefighter", "zookeeper"] }, g16: { label_jp: "学校の行事", label_en: "School Events", icon: "cat_school_events.jpg", group: "grp-1", items: ["entrance ceremony", "art festival", "drama festival", "music festival", "sports day", "volunteer day", "camping trip", "field trip", "school trip", "swimming meet", "graduation ceremony"] }, g05: { label_jp: "季節のイベント", label_en: "Seasonal Events", icon: "cat_events.jpg", group: "grp-1", items: ["hanami", "the Doll Festival", "Children's Day", "the Star Festival", "a summer festival", "a fireworks festival", "tsukimi", "momijigari", "shichi-go-san", "oshogatsu", "setsubun", "a snow festival", "Japanese food", "Japanese sweets", "matcha", "hot spring"] }, g08: { label_jp: "毎日の生活習慣", label_en: "Daily Routine", icon: "cat_routine.jpg", group: "grp-3", items: ["get up", "eat breakfast", "brush my teeth", "take out the garbage", "leave my house", "go to school", "eat lunch", "go home", "clean my room", "do my homework", "play with my friends", "watch TV", "walk the dog", "cook dinner", "set the table", "eat dinner", "clear the table", "wash the dishes", "clean the bath", "take a bath", "go to bed"] }, g07: { label_jp: "時間の表現と頻度", label_en: "Time, Frequency", icon: "cat_frequency.jpg", group: "grp-3", items: ["morning", "afternoon", "evening", "night", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "at 5:00=at 5_00", "at 10:30=at 10_30", "always", "usually", "sometimes", "never"] }, g06: { label_jp: "過去の動作", label_en: "Actions (Past)", icon: "cat_past.jpg", group: "grp-5", items: ["see", "saw", "eat", "ate", "go", "went", "enjoy", "enjoyed", "visit", "visited", "make", "made", "talk", "talked", "sing", "sang", "cook", "cooked", "watch=watch_action", "watched", "play", "played", "practice", "practiced", "try", "tried", "wash", "washed", "walk", "walked"] }, g06b: { label_jp: "いろいろな動作", label_en: "Actions (Verbs)", icon: "cat_actions_g6.jpg", group: "grp-5", items: ["like", "love", "have", "want", "buy", "clean", "climb", "dance", "draw", "drink", "fly", "help", "jump", "listen", "read", "run", "stand up", "sit down", "speak", "study", "swim", "walk", "write"] }, g02: { label_jp: "得意なこと", label_en: "Things you are good at", icon: "cat_skills.jpg", group: "grp-1", items: ["singing", "cooking", "swimming", "running", "dancing", "fishing", "sports", "kendama", "sewing", "jumping rope", "riding a unicycle", "drawing pictures", "making sweets", "playing the piano", "playing the recorder", "playing video games"] }, g11: { label_jp: "いろいろな生き物", label_en: "Living Things", icon: "cat_living.jpg", group: "grp-2", items: ["bear", "cat", "chimpanzee", "cow", "dog", "elephant", "giraffe", "gorilla", "hamster", "hippo", "horse", "kangaroo", "koala", "lion", "monkey", "mouse", "orangutan", "panda", "pig", "polar bear", "rabbit", "red panda", "tiger", "zebra", "bird", "eagle", "owl", "penguin", "caterpillar", "grasshopper", "frog", "dolphin", "dugong", "fish", "jellyfish", "sea turtle", "seal", "shark", "whale"] }, g10: { label_jp: "世界の自然環境", label_en: "Nature", icon: "cat_nature_g6.jpg", group: "grp-2", items: ["sea", "beach", "mountain", "forest", "rain forest", "desert", "savanna", "lake", "pond", "river", "waterfall", "hot spring", "sky", "sun", "stars", "tree", "nuts", "leaves", "grass", "flower", "fruits", "bugs", "seaweed", "water"] }, g12: { label_jp: "体と特徴", label_en: "Body", icon: "cat_body.jpg", group: "grp-4", items: ["head", "neck", "shoulder", "hand", "leg", "eye", "nose", "mouth", "ear", "tail", "fur", "wing", "feather", "shell", "horn"] }, g09: { label_jp: "町にある建物", label_en: "Town", icon: "cat_town_g6.jpg", group: "grp-4", items: ["house", "school", "bookstore", "station", "library", "hospital", "fire station", "police station", "supermarket", "flower shop", "shrine", "temple", "restaurant", "park", "stadium", "gym", "zoo", "aquarium", "museum", "castle", "junior high school", "swimming pool", "department store", "amusement park"] }, g03: { label_jp: "四季の季節", label_en: "Season", icon: "cat_season.jpg", group: "grp-2", items: ["spring", "summer", "fall", "winter"] }, g04: { label_jp: "月（1月〜12月）", label_en: "Month, Date", icon: "cat_months.jpg", group: "grp-1", items: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] }, g19: { label_jp: "大きな数字", label_en: "Number", icon: "cat_numbers.jpg", group: "grp-5", items: ["zero", "one", "two", "twenty", "twenty-one", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "one hundred", "one hundred and one", "two hundred"] }, g17: { label_jp: "様子を表す言葉", label_en: "State", icon: "cat_state.jpg", group: "grp-1", items: ["big", "small", "old", "new", "long", "short", "cool=cool_nice", "beautiful", "cute", "popular", "fresh"] }, g18: { label_jp: "思い出の感想", label_en: "Impressions", icon: "cat_impressions.jpg", group: "grp-1", items: ["nice", "good", "great", "wonderful", "fun", "exciting", "interesting"] } };
+    const grade3Data = {
+        g3_u01: { label_jp: "あいさつ", label_en: "Greetings", icon: "g3_unit1.jpg", group: "grp-1",
+            items: ["Hello", "Hi", "Good morning", "Good afternoon", "Good evening", "Goodbye", "See you", "I am", "name"] },
+        g3_u02: { label_jp: "気持ち", label_en: "Feelings", icon: "g3_unit2.jpg", group: "grp-2",
+            items: ["happy", "good", "fine", "hungry", "sleepy", "tired", "sad", "thank you", "great"] },
+        g3_u03: { label_jp: "数・ジャンケン", label_en: "Numbers", icon: "g3_unit3.jpg", group: "grp-3",
+            items: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "rock", "scissors=scissors_janken", "paper"] },
+        g3_u04: { label_jp: "色", label_en: "Colors", icon: "g3_unit4.jpg", group: "grp-4",
+            items: ["blue", "red", "green", "yellow", "pink", "orange=orange_color", "purple", "white", "black", "brown", "gold", "silver", "rainbow"] },
+        g3_u05: { label_jp: "食べ物・スポーツ", label_en: "Food & Sports", icon: "g3_unit5.jpg", group: "grp-5",
+            items: ["soccer", "baseball", "basketball", "dodgeball", "swimming", "tennis", "apple", "orange=orange_fruit", "banana", "grape", "melon", "peach", "strawberry", "kiwi fruit", "ice cream", "steak", "sushi", "curry and rice", "hamburger", "pizza", "cake", "donut", "water", "sandwich", "chocolate"] },
+        g3_u06: { label_jp: "アルファベット(大文字)", label_en: "Alphabet (ABC)", icon: "g3_unit6.jpg", group: "grp-1",
+            items: ["A=a_capital", "B=b_capital", "C=c_capital", "D=d_capital", "E=e_capital", "F=f_capital", "G=g_capital", "H=h_capital", "I=i_capital", "J=j_capital", "K=k_capital", "L=l_capital", "M=m_capital", "N=n_capital", "O=o_capital", "P=p_capital", "Q=q_capital", "R=r_capital", "S=s_capital", "T=t_capital", "U=u_capital", "V=v_capital", "W=w_capital", "X=x_capital", "Y=y_capital", "Z=z_capital"] },
+        g3_u07: { label_jp: "形・プレゼント", label_en: "Shapes & Presents", icon: "g3_unit7.jpg", group: "grp-2",
+            items: ["circle", "triangle", "square", "rectangle", "star", "heart", "diamond", "card", "present"] },
+        g3_u08: { label_jp: "動物・体", label_en: "Animals & Body", icon: "g3_unit8.jpg", group: "grp-3",
+            items: ["dog", "cat", "elephant", "lion", "rabbit", "panda", "monkey", "koala", "snake", "cow", "pig", "tiger", "bear", "mouse", "bird", "horse", "big", "small", "long", "short", "ear", "eye", "nose", "mouth", "tail", "leg", "body", "gorilla", "fox"] },
+        g3_u09: { label_jp: "物語", label_en: "Story Characters", icon: "g3_unit9.jpg", group: "grp-4",
+            items: ["Momotaro", "dog", "monkey", "pheasant", "demon", "princess", "prince"] }
+    };
+    const grade4Data = {
+        g4_u01: { label_jp: "世界の国・あいさつ", label_en: "Countries & Greetings", icon: "g4_unit1.jpg", group: "grp-1",
+            items: ["Japan", "America", "Australia", "Brazil", "China", "Korea", "Russia", "India", "France", "Hello", "Konnichiwa", "Nihao", "Bonjour", "Namaste", "Sawasdee"] },
+        g4_u02: { label_jp: "天気・遊び", label_en: "Weather & Play", icon: "g4_unit2.jpg", group: "grp-2",
+            items: ["sunny", "cloudy", "rainy", "snowy", "play tag", "play cards", "play dodgeball", "jump rope", "windy"] },
+        g4_u03: { label_jp: "曜日", label_en: "Days of the Week", icon: "g4_unit3.jpg", group: "grp-3",
+            items: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "school", "fun", "study", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] },
+        g4_u04: { label_jp: "時間", label_en: "Time", icon: "g4_unit4.jpg", group: "grp-4",
+            items: ["one o'clock", "two o'clock", "three o'clock", "four o'clock", "five o'clock", "six o'clock", "seven o'clock", "eight o'clock", "nine o'clock", "ten o'clock", "eleven o'clock", "twelve o'clock", "AM", "PM", "breakfast time", "lunch time", "snack time", "dinner time", "bath time", "bed time", "wake up time"] },
+        g4_u05: { label_jp: "文房具", label_en: "Stationery", icon: "g4_unit5.jpg", group: "grp-5",
+            items: ["pen", "pencil", "red pencil", "eraser", "ruler", "pencil case", "magnet", "marker", "notebook", "staples", "glue", "scissors", "crayon", "tape"] },
+        g4_u06: { label_jp: "アルファベット(小文字)", label_en: "Alphabet (abc)", icon: "g4_unit6.jpg", group: "grp-1",
+            items: ["a=a_small", "b=b_small", "c=c_small", "d=d_small", "e=e_small", "f=f_small", "g=g_small", "h=h_small", "i=i_small", "j=j_small", "k=k_small", "l=l_small", "m=m_small", "n=n_small", "o=o_small", "p=p_small", "q=q_small", "r=r_small", "s=s_small", "t=t_small", "u=u_small", "v=v_small", "w=w_small", "x=x_small", "y=y_small", "z=z_small"] },
+        g4_u07: { label_jp: "ほしいもの", label_en: "Vegetables & Food", icon: "g4_unit7.jpg", group: "grp-2",
+            items: ["potato", "tomato", "onion", "carrot", "green pepper", "corn", "mushroom", "ham", "sausage", "cheese", "tuna", "bacon", "pineapple", "cherry"] },
+        g4_u08: { label_jp: "学校・道案内", label_en: "School & Directions", icon: "g4_unit8.jpg", group: "grp-3",
+            items: ["classroom", "library", "music room", "gym", "arts and crafts room", "science room", "computer room", "teachers' office", "school nurse's office", "school principal's office", "restroom", "entrance", "Go straight=go straight", "Turn right=turn right", "Turn left=turn left", "Stop=stop", "playground"] },
+        g4_u09: { label_jp: "一日の生活", label_en: "My Day", icon: "g4_unit9.jpg", group: "grp-4",
+            items: ["get up", "wash my face", "eat breakfast", "go to school", "study", "eat lunch", "go home", "eat dinner", "take a bath", "go to bed", "every day"] }
+    };
+    const grade5Data = {
+        c01: { label_jp: "今の気持ち", label_en: "Feelings", icon: "cat_feelings.jpg", group: "grp-1",
+            items: ["fine", "happy", "good", "great", "sleepy", "tired", "hungry", "thirsty", "sad", "angry", "excited", "nervous", "busy", "scared"] },
+        c18: { label_jp: "自分の性格", label_en: "Personality", icon: "cat_personality.jpg", group: "grp-1",
+            items: ["active", "brave", "cool=cool_nice", "famous", "friendly", "kind", "strong", "cheerful", "funny", "smart", "shy"] },
+        c14: { label_jp: "好きな教科", label_en: "Subject", icon: "cat_subject.jpg", group: "grp-4",
+            items: ["Japanese", "English", "math", "science", "social studies", "music", "P.E.=PE", "calligraphy", "arts and crafts", "home economics", "moral education", "the period for integrated study=integrated_study"] },
+        c15: { label_jp: "得意なこと・動作", label_en: "Abilities / Actions", icon: "cat_actions.jpg", group: "grp-5",
+            items: ["sing well", "cook", "swim", "run fast", "dance", "jump rope", "do kendama", "play soccer", "play basketball", "play baseball", "play volleyball", "play table tennis", "play dodgeball", "play badminton", "play the piano", "play the recorder", "play the guitar", "draw pictures", "ride a unicycle"] },
+        c17: { label_jp: "将来の仕事", label_en: "Job", icon: "cat_job.jpg", group: "grp-4",
+            items: ["actor", "comedian", "singer", "artist", "athlete", "baseball player", "tennis player", "figure skater", "chef", "baker", "farmer", "florist", "teacher", "journalist", "designer", "robot creator", "vet", "dentist", "nurse", "doctor", "astronaut", "firefighter", "zookeeper", "YouTuber", "game creator"] },
+        c13: { label_jp: "一週間の曜日", label_en: "Days", icon: "cat_days.jpg", group: "grp-1",
+            items: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] },
+        c11: { label_jp: "一年間の月", label_en: "Months", icon: "cat_months.jpg", group: "grp-1",
+            items: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] },
+        c25: { label_jp: "数字（0〜100）", label_en: "Number", icon: "cat_numbers.jpg", group: "grp-5",
+            items: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "one hundred"] },
+        c12: { label_jp: "持ち物・学用品", label_en: "Personal Items", icon: "cat_items.jpg", group: "grp-4",
+            items: ["pen", "pencil", "eraser", "pencil case", "computer", "tablet", "glue", "ruler", "scissors", "notebook", "card", "cup", "clock", "watch=watch_item", "ball", "racket", "bed", "desk", "chair", "cap", "hat", "shoes", "pants", "glasses", "bag", "T-shirt", "sweater", "smartphone", "calendar", "balloon", "P.E.=PE"] },
+        c03: { label_jp: "いろいろな色と形", label_en: "Color, Shape", icon: "cat_color.jpg", group: "grp-5",
+            items: ["red", "blue", "green", "yellow", "pink", "white", "orange=orange_color", "purple", "black", "brown", "gray", "circle", "triangle", "cross", "heart", "square", "rectangle", "star", "diamond"] },
+        c04: { label_jp: "スポーツの種類", label_en: "Sport", icon: "cat_sport.jpg", group: "grp-5",
+            items: ["baseball", "basketball", "dodgeball", "volleyball", "soccer", "swimming", "table tennis", "tennis", "badminton", "dancing", "skiing"] },
+        c05: { label_jp: "動物の名前", label_en: "Animal", icon: "cat_animal.jpg", group: "grp-2",
+            items: ["cat", "dog", "rabbit", "hamster", "tiger", "bear", "horse"] },
+        c06: { label_jp: "野菜と果物", label_en: "Fruit, Vegetable", icon: "cat_fruit.jpg", group: "grp-3",
+            items: ["apple", "banana", "strawberry", "grapes", "peach", "melon", "pineapple", "persimmon", "watermelon", "Japanese pear", "potato", "carrot", "onion", "cabbage", "tomato", "mushroom", "green pepper", "cucumber", "corn", "spinach", "eggplant", "orange=orange_fruit"] },
+        c08: { label_jp: "いろいろな料理", label_en: "Food", icon: "cat_food.jpg", group: "grp-3",
+            items: ["pizza", "steak", "hamburger", "spaghetti", "sandwich", "French fries", "omelet", "rice", "rice ball", "curry and rice", "rice cake", "fried rice", "fried chicken", "grilled fish", "miso soup", "noodles", "soup", "salad", "bread", "sausage", "ramen", "hot pot"] },
+        c07: { label_jp: "料理の材料", label_en: "Ingredients", icon: "cat_ingredients.jpg", group: "grp-3",
+            items: ["beef", "pork", "chicken", "egg", "octopus", "crab", "squid", "seaweed", "cheese", "bacon", "shrimp", "salmon"] },
+        c09: { label_jp: "飲み物とデザート", label_en: "Drink, Dessert", icon: "cat_drink.jpg", group: "grp-3",
+            items: ["milk", "orange juice", "soda", "tea", "green tea", "coffee", "water", "cake", "ice cream", "pudding", "yogurt"] },
+        c10: { label_jp: "食べ物の味", label_en: "Taste, Texture", icon: "cat_taste.jpg", group: "grp-3",
+            items: ["delicious", "sweet", "bitter", "sour", "salty", "spicy", "soft", "hard"] },
+        c19: { label_jp: "町の施設", label_en: "Town", icon: "cat_town.jpg", group: "grp-4",
+            items: ["house", "school", "bookstore", "station", "library", "post office", "fire station", "police station", "hospital", "city hall", "restaurant", "flower shop", "supermarket", "bus stop", "park", "stadium", "gym", "zoo", "aquarium", "museum", "temple", "shrine", "castle", "garden", "convenience store", "amusement park"] },
+        c21: { label_jp: "道案内と場所", label_en: "Directions", icon: "cat_directions.jpg", group: "grp-5",
+            items: ["on", "in", "under", "by", "go straight", "turn right", "turn left", "stop", "corner", "block"] },
+        c02: { label_jp: "今日の天気", label_en: "Weather", icon: "cat_weather.jpg", group: "grp-2",
+            items: ["sunny", "rainy", "cloudy", "snowy", "hot", "cold", "warm", "cool=cool_weather"] },
+        c20: { label_jp: "身近な自然", label_en: "Nature", icon: "cat_nature.jpg", group: "grp-2",
+            items: ["sea", "beach", "river", "mountain", "lake", "pond", "forest", "island", "waterfall", "tree", "flower", "cherry blossoms", "sun", "sunrise", "sunset", "rainbow", "stars", "hot spring", "autumn leaves"] },
+        c16: { label_jp: "家族や友達", label_en: "People", icon: "cat_people.jpg", group: "grp-4",
+            items: ["grandmother", "grandfather", "mother", "father", "brother", "sister", "me", "friend", "neighbor"] },
+        c23: { label_jp: "物の様子", label_en: "State", icon: "cat_state.jpg", group: "grp-1",
+            items: ["big", "small", "old", "new", "long", "short", "cool=cool_nice", "beautiful", "cute", "popular", "fresh"] },
+        c24: { label_jp: "感じたこと", label_en: "Impressions", icon: "cat_impressions.jpg", group: "grp-1",
+            items: ["nice", "good", "great", "wonderful", "fun", "exciting", "interesting"] }
+    };
+    const grade6Data = {
+        g01: { label_jp: "世界の国々", label_en: "Country", icon: "cat_country.jpg", group: "grp-5",
+            items: ["Australia", "Azerbaijan", "Brazil", "Canada", "Chile", "China", "Egypt", "Finland", "France", "Germany", "India", "Italy", "Japan", "Kenya", "Korea", "New Zealand", "Norway", "Peru", "Russia", "Saudi Arabia", "South Africa", "Thailand", "the Maldives", "the Philippines", "the U.K.=the_UK", "the U.S.=the_US"] },
+        g13: { label_jp: "中学校の部活動", label_en: "Club Activity", icon: "cat_club.jpg", group: "grp-4",
+            items: ["baseball team", "basketball team", "volleyball team", "soccer team", "tennis team", "track team", "art club", "computer club", "drama club", "dance club", "kendo club", "newspaper club", "science club", "brass band", "chorus", "table tennis team"] },
+        g14: { label_jp: "中学校の教科", label_en: "Subject", icon: "cat_subject.jpg", group: "grp-4",
+            items: ["Japanese", "English", "math", "science", "social studies", "music", "P.E.=PE", "calligraphy", "arts and crafts", "home economics", "moral education"] },
+        g15: { label_jp: "あこがれの職業", label_en: "Job", icon: "cat_job.jpg", group: "grp-4",
+            items: ["actor", "voice actor", "artist", "manga artist", "baseball player", "soccer player", "teacher", "nursery teacher", "journalist", "chef", "farmer", "florist", "hair stylist", "designer", "robot creator", "pharmacist", "vet", "dentist", "nurse", "doctor", "astronaut", "firefighter", "zookeeper"] },
+        g16: { label_jp: "学校の行事", label_en: "School Events", icon: "cat_school_events.jpg", group: "grp-1",
+            items: ["entrance ceremony", "art festival", "drama festival", "music festival", "sports day", "volunteer day", "camping trip", "field trip", "school trip", "swimming meet", "graduation ceremony"] },
+        g05: { label_jp: "季節のイベント", label_en: "Seasonal Events", icon: "cat_events.jpg", group: "grp-1",
+            items: ["hanami", "the Doll Festival", "Children's Day", "the Star Festival", "a summer festival", "a fireworks festival", "tsukimi", "momijigari", "shichi-go-san", "oshogatsu", "setsubun", "a snow festival", "Japanese food", "Japanese sweets", "matcha", "hot spring"] },
+        g08: { label_jp: "毎日の生活習慣", label_en: "Daily Routine", icon: "cat_routine.jpg", group: "grp-3",
+            items: ["get up", "eat breakfast", "brush my teeth", "take out the garbage", "leave my house", "go to school", "eat lunch", "go home", "clean my room", "do my homework", "play with my friends", "watch TV", "walk the dog", "cook dinner", "set the table", "eat dinner", "clear the table", "wash the dishes", "clean the bath", "take a bath", "go to bed"] },
+        g07: { label_jp: "時間の表現と頻度", label_en: "Time, Frequency", icon: "cat_frequency.jpg", group: "grp-3",
+            items: ["morning", "afternoon", "evening", "night", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "at 5:00=at 5_00", "at 10:30=at 10_30", "always", "usually", "sometimes", "never"] },
+        g06: { label_jp: "過去の動作", label_en: "Actions (Past)", icon: "cat_past.jpg", group: "grp-5",
+            items: ["see", "saw", "eat", "ate", "go", "went", "enjoy", "enjoyed", "visit", "visited", "make", "made", "talk", "talked", "sing", "sang", "cook", "cooked", "watch=watch_action", "watched", "play", "played", "practice", "practiced", "try", "tried", "wash", "washed", "walk", "walked"] },
+        g06b: { label_jp: "いろいろな動作", label_en: "Actions (Verbs)", icon: "cat_actions_g6.jpg", group: "grp-5",
+            items: ["like", "love", "have", "want", "buy", "clean", "climb", "dance", "draw", "drink", "fly", "help", "jump", "listen", "read", "run", "stand up", "sit down", "speak", "study", "swim", "walk", "write"] },
+        g02: { label_jp: "得意なこと", label_en: "Things you are good at", icon: "cat_skills.jpg", group: "grp-1",
+            items: ["singing", "cooking", "swimming", "running", "dancing", "fishing", "sports", "kendama", "sewing", "jumping rope", "riding a unicycle", "drawing pictures", "making sweets", "playing the piano", "playing the recorder", "playing video games"] },
+        g11: { label_jp: "いろいろな生き物", label_en: "Living Things", icon: "cat_living.jpg", group: "grp-2",
+            items: ["bear", "cat", "chimpanzee", "cow", "dog", "elephant", "giraffe", "gorilla", "hamster", "hippo", "horse", "kangaroo", "koala", "lion", "monkey", "mouse", "orangutan", "panda", "pig", "polar bear", "rabbit", "red panda", "tiger", "zebra", "bird", "eagle", "owl", "penguin", "caterpillar", "grasshopper", "frog", "dolphin", "dugong", "fish", "jellyfish", "sea turtle", "seal", "shark", "whale"] },
+        g10: { label_jp: "世界の自然環境", label_en: "Nature", icon: "cat_nature_g6.jpg", group: "grp-2",
+            items: ["sea", "beach", "mountain", "forest", "rain forest", "desert", "savanna", "lake", "pond", "river", "waterfall", "hot spring", "sky", "sun", "stars", "tree", "nuts", "leaves", "grass", "flower", "fruits", "bugs", "seaweed", "water"] },
+        g12: { label_jp: "体と特徴", label_en: "Body", icon: "cat_body.jpg", group: "grp-4",
+            items: ["head", "neck", "shoulder", "hand", "leg", "eye", "nose", "mouth", "ear", "tail", "fur", "wing", "feather", "shell", "horn"] },
+        g09: { label_jp: "町にある建物", label_en: "Town", icon: "cat_town_g6.jpg", group: "grp-4",
+            items: ["house", "school", "bookstore", "station", "library", "hospital", "fire station", "police station", "supermarket", "flower shop", "shrine", "temple", "restaurant", "park", "stadium", "gym", "zoo", "aquarium", "museum", "castle", "junior high school", "swimming pool", "department store", "amusement park"] },
+        g03: { label_jp: "四季の季節", label_en: "Season", icon: "cat_season.jpg", group: "grp-2",
+            items: ["spring", "summer", "fall", "winter"] },
+        g04: { label_jp: "月（1月〜12月）", label_en: "Month, Date", icon: "cat_months.jpg", group: "grp-1",
+            items: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] },
+        g19: { label_jp: "大きな数字", label_en: "Number", icon: "cat_numbers.jpg", group: "grp-5",
+            items: ["zero", "one", "two", "twenty", "twenty-one", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "one hundred", "one hundred and one", "two hundred"] },
+        g17: { label_jp: "様子を表す言葉", label_en: "State", icon: "cat_state.jpg", group: "grp-1",
+            items: ["big", "small", "old", "new", "long", "short", "cool=cool_nice", "beautiful", "cute", "popular", "fresh"] },
+        g18: { label_jp: "思い出の感想", label_en: "Impressions", icon: "cat_impressions.jpg", group: "grp-1",
+            items: ["nice", "good", "great", "wonderful", "fun", "exciting", "interesting"] }
+    };
 
     const allData = { grade3: grade3Data, grade4: grade4Data, grade5: grade5Data, grade6: grade6Data };
 
@@ -1266,8 +1394,14 @@
         }
     }
 
+    // 学年えらび いがいの 画面(ビュー)。goTop / goHome で まとめて かくす
+    const SCREEN_VIEWS = ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'home-view',
+        'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view',
+        'speech-present-view', 'print-view', 'search-view', 'sets-view'];
+    function hideViews(ids) { ids.forEach(id => document.getElementById(id).classList.add('hidden')); }
+
     function goTop() {
-        ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'home-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view', 'print-view', 'search-view', 'sets-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        hideViews(SCREEN_VIEWS);
         document.getElementById('grade-select-view').classList.remove('hidden');
         updateNavButtons();
         if(timer) clearInterval(timer);
@@ -1316,7 +1450,7 @@
 
     function isSetDictionary(){ const k = Object.keys(dictionary || {})[0]; return !!(k && k.indexOf('set_') === 0); }
     function goHome() {
-        ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        hideViews(SCREEN_VIEWS.filter(id => id !== 'home-view'));
         document.getElementById('home-view').classList.remove('hidden');
         updateNavButtons();
         if(timer) clearInterval(timer);
@@ -1437,10 +1571,41 @@
     }
 
     function printCurrentCategory(){ if(selectedCatKey && dictionary[selectedCatKey]) openPrintView(dictionary[selectedCatKey].items.slice(), dictionary[selectedCatKey].label_en); }
-    function startStudy(key){ startAppView(); document.getElementById('print-cat-btn').classList.remove('hidden'); const data=dictionary[key]; document.getElementById('view-title').innerText=data.label_en; const area=document.getElementById('card-area'); data.items.forEach(itemStr=>{ area.appendChild(buildWordCard(itemStr, {mic:true, heart:true, slow:true, speakOnTap:true})); }); }
-    function toggleHeart(e, itemStr, el){ e.stopPropagation(); if(isInBank(itemStr)){ removeFromBank(itemStr); el.classList.remove('saved'); }else{ addToBank(itemStr); el.classList.add('saved'); } }
-    function showBankList(action){ mode='bank_'+action; startAppView(); document.getElementById('view-title').innerText=action==='check'?"Check Word Bank":"Organize Bank"; const bank=getBank(); if(bank.length===0){ document.getElementById('card-area').innerHTML="<div class='empty-msg'>Empty<br><span style='font-size:1rem'>中身はなにもありません</span></div>"; return; } const area=document.getElementById('card-area'); bank.forEach(itemStr=>{ const opts=action==='organize'?{remove:true}:{mic:true, slow:true, speakOnTap:true}; area.appendChild(buildWordCard(itemStr, opts)); }); }
-    function removeItemFromBank(e, itemStr, cardEl){ e.stopPropagation(); removeFromBank(itemStr); cardEl.style.opacity='0'; setTimeout(()=>{ cardEl.remove(); if(getBank().length===0){ document.getElementById('card-area').innerHTML="<div class='empty-msg'>Empty<br><span style='font-size:1rem'>中身はなにもありません</span></div>"; } }, 300); }
+    function startStudy(key){
+        startAppView();
+        document.getElementById('print-cat-btn').classList.remove('hidden');
+        const data = dictionary[key];
+        document.getElementById('view-title').innerText = data.label_en;
+        const area = document.getElementById('card-area');
+        data.items.forEach(itemStr => {
+            area.appendChild(buildWordCard(itemStr, { mic:true, heart:true, slow:true, speakOnTap:true }));
+        });
+    }
+    function toggleHeart(e, itemStr, el){
+        e.stopPropagation();
+        if(isInBank(itemStr)){ removeFromBank(itemStr); el.classList.remove('saved'); }
+        else { addToBank(itemStr); el.classList.add('saved'); }
+    }
+    const BANK_EMPTY_HTML = "<div class='empty-msg'>Empty<br><span style='font-size:1rem'>中身はなにもありません</span></div>";
+    function showBankList(action){
+        mode = 'bank_' + action;
+        startAppView();
+        document.getElementById('view-title').innerText = action === 'check' ? "Check Word Bank" : "Organize Bank";
+        const bank = getBank();
+        const area = document.getElementById('card-area');
+        if(bank.length === 0){ area.innerHTML = BANK_EMPTY_HTML; return; }
+        const opts = action === 'organize' ? { remove:true } : { mic:true, slow:true, speakOnTap:true };
+        bank.forEach(itemStr => area.appendChild(buildWordCard(itemStr, opts)));
+    }
+    function removeItemFromBank(e, itemStr, cardEl){
+        e.stopPropagation();
+        removeFromBank(itemStr);
+        cardEl.style.opacity = '0';
+        setTimeout(() => {
+            cardEl.remove();
+            if(getBank().length === 0) document.getElementById('card-area').innerHTML = BANK_EMPTY_HTML;
+        }, 300);
+    }
     
     function openSpeakingModal(itemStr){ 
         const item=parseItem(itemStr); currentSpeakingWord=item.word; document.getElementById('speak-img').src=item.img; recordedAudioUrl=null; 
@@ -1540,9 +1705,47 @@
         showFlashcard();
     }
 
-    function showQuizLevelSelection(key){ selectedCatKey=key; document.getElementById('home-view').classList.add('hidden'); document.getElementById('app-view').classList.remove('hidden'); document.getElementById('header-area').classList.add('hidden'); document.getElementById('card-area').innerHTML=''; document.getElementById('replay-btn').classList.add('hidden'); document.getElementById('quiz-level-select').classList.remove('hidden'); updateNavButtons(); window.scrollTo(0,0); }
-    function startQuizGame(level){ quizDifficulty=level; document.getElementById('quiz-level-select').classList.add('hidden'); startAppView(); document.getElementById('replay-btn').classList.remove('hidden'); document.getElementById('replay-btn').classList.add('large-replay'); if(selectedCatKey){ targetItems=dedupeByWord(dictionary[selectedCatKey].items.map(parseItem)); }else{ targetItems=dedupeByWord(Object.values(dictionary).flatMap(d=>d.items).map(parseItem)); } quizScore=0; quizQNum=0; quizDeck=[]; currentTarget=null; quizTotal=Math.min(10, Math.max(targetItems.length, 5)); quizLocked=false; nextQuizQuestion(); }
-    function nextQuizQuestion(){ if(quizQNum>=quizTotal){ showQuizResult(); return; } quizQNum++; quizMissedThis=false; quizLocked=false; document.getElementById('view-title').innerText=`Q${quizQNum} / ${quizTotal}  きいてえらぼう！`; currentTarget=nextQuizTarget(); let choices=[currentTarget]; let sourcePool=targetItems; let others=sourcePool.filter(w=>w.word!==currentTarget.word); if(others.length<quizDifficulty-1){ let allOtherWords=dedupeByWord(Object.values(dictionary).flatMap(d=>d.items).map(parseItem)).filter(w=>w.word!==currentTarget.word&&!others.some(o=>o.word===w.word)); others=[...others,...allOtherWords]; } others.sort(()=>Math.random()-0.5); choices=[...choices,...others.slice(0,quizDifficulty-1)]; choices.sort(()=>Math.random()-0.5); const grid=document.getElementById('card-area');
+    function showQuizLevelSelection(key){
+        selectedCatKey = key;
+        document.getElementById('home-view').classList.add('hidden');
+        document.getElementById('app-view').classList.remove('hidden');
+        document.getElementById('header-area').classList.add('hidden');
+        document.getElementById('card-area').innerHTML = '';
+        document.getElementById('replay-btn').classList.add('hidden');
+        document.getElementById('quiz-level-select').classList.remove('hidden');
+        updateNavButtons();
+        window.scrollTo(0, 0);
+    }
+    function allDictionaryItems(){ return dedupeByWord(Object.values(dictionary).flatMap(d => d.items).map(parseItem)); }
+    function startQuizGame(level){
+        quizDifficulty = level;
+        document.getElementById('quiz-level-select').classList.add('hidden');
+        startAppView();
+        document.getElementById('replay-btn').classList.remove('hidden');
+        document.getElementById('replay-btn').classList.add('large-replay');
+        targetItems = selectedCatKey ? dedupeByWord(dictionary[selectedCatKey].items.map(parseItem)) : allDictionaryItems();
+        quizScore = 0; quizQNum = 0; quizDeck = []; currentTarget = null;
+        quizTotal = Math.min(10, Math.max(targetItems.length, 5));
+        quizLocked = false;
+        nextQuizQuestion();
+    }
+    function nextQuizQuestion(){
+        if(quizQNum >= quizTotal){ showQuizResult(); return; }
+        quizQNum++;
+        quizMissedThis = false;
+        quizLocked = false;
+        document.getElementById('view-title').innerText = `Q${quizQNum} / ${quizTotal}  きいてえらぼう！`;
+        currentTarget = nextQuizTarget();
+        // こたえ 1まい + ほかの カード(カテゴリーで たりなければ 学年ぜんぶから)
+        let others = targetItems.filter(w => w.word !== currentTarget.word);
+        if(others.length < quizDifficulty - 1){
+            const more = allDictionaryItems().filter(w => w.word !== currentTarget.word && !others.some(o => o.word === w.word));
+            others = [...others, ...more];
+        }
+        others.sort(() => Math.random() - 0.5);
+        const choices = [currentTarget, ...others.slice(0, quizDifficulty - 1)];
+        choices.sort(() => Math.random() - 0.5);
+        const grid = document.getElementById('card-area');
         grid.className=`quiz-stage quiz-${quizDifficulty}`;
         grid.innerHTML='';
         choices.forEach(item=>{
@@ -1583,52 +1786,486 @@
         </div>`;
     }
     
-    function startGame(type, players){ if(type==='spelling'){startSpelling();return;} startAppView(); let rawItems=selectedCatKey===null?Object.values(dictionary).flatMap(d=>d.items):dictionary[selectedCatKey].items; let items=dedupeByWord(rawItems.map(parseItem)); if(type==='karuta')initKaruta(items); else initMemory(items, players); }
-    
-    function initKaruta(items){ document.getElementById('view-title').innerText="Speed Karuta"; document.getElementById('karuta-bar').classList.remove('hidden'); document.getElementById('replay-btn').classList.remove('hidden'); targetItems=items.sort(()=>Math.random()-0.5).slice(0,24); const grid=document.getElementById('card-area'); targetItems.forEach((item,idx)=>{ const card=document.createElement('div'); card.className='card-common game-card'; card.id=`k-${idx}`; card.innerHTML=`<img src="${item.img}" class="card-img" onerror="this.style.display='none'">`; card.onclick=()=>checkKaruta(item,idx); grid.appendChild(card); }); startTime=Date.now(); currentKarutaTime = 0; document.getElementById('k-left').innerText=targetItems.length; timer=setInterval(()=>{currentKarutaTime = (Date.now()-startTime)/1000; document.getElementById('k-timer').innerText = currentKarutaTime.toFixed(1)+'s';},100); speak("Ready? Go!"); setTimeout(nextKarutaTurn,1000); }
-    function nextKarutaTurn(){ if(document.getElementById('app-view').classList.contains('hidden')||!document.getElementById('k-0'))return; const rem=targetItems.filter((_,i)=>!document.getElementById(`k-${i}`).classList.contains('taken')); if(rem.length===0){ clearInterval(timer); finishKarutaGame(currentKarutaTime); return; } currentTarget=rem[Math.floor(Math.random()*rem.length)]; speak(currentTarget.word); }
-    function finishKarutaGame(timeVal){ speak("Finish!"); document.getElementById('app-view').classList.add('hidden'); document.getElementById('karuta-result-view').classList.remove('hidden'); const catName=selectedCatKey?dictionary[selectedCatKey].label_en:"All Random"; document.getElementById('res-cat-name').innerText=catName; document.getElementById('res-time-val').innerText=timeVal.toFixed(1) + 's'; const dateStr=new Date().toLocaleDateString(); let scores=JSON.parse(localStorage.getItem('karutaScores')||'[]'); const newScore={date:dateStr,cat:catName,time:timeVal}; scores.push(newScore); scores.sort((a,b)=>a.time-b.time); scores=scores.slice(0,5); localStorage.setItem('karutaScores',JSON.stringify(scores)); const tbody=document.getElementById('ranking-body'); tbody.innerHTML=''; scores.forEach((s,i)=>{ const isNew = (Math.abs(s.time - timeVal) < 0.05 && s.date === dateStr && s.cat === catName); const rankIcon=i===0?'🥇':(i===1?'🥈':(i===2?'🥉':i+1)); const row=`<tr><td class="rank-${i+1}">${rankIcon}</td><td style="font-size:0.8rem; color:#888;">${s.date}</td><td style="font-size:0.9rem;">${s.cat}</td><td>${s.time.toFixed(1)}s ${isNew?'<span class="new-record">New!</span>':''}</td></tr>`; tbody.innerHTML+=row; }); }
-    function checkKaruta(item, idx){ if(!currentTarget)return; const el=document.getElementById(`k-${idx}`); if(el.classList.contains('taken'))return; if(item.word===currentTarget.word){ el.classList.add('taken'); el.innerHTML="✨"; speak("Yes!"); document.getElementById('k-left').innerText=document.querySelectorAll('.game-card:not(.taken)').length; setTimeout(nextKarutaTurn,600); } }
-    
-    // --- Memory Game Fix (Fit to Screen) ---
-    function initMemory(items, players){ document.getElementById('view-title').innerText="Memory Game"; document.getElementById('memory-bar').classList.remove('hidden'); document.getElementById('card-area').className='memory-container'; memoryPlayers=players; memoryTurn=0; memoryScores=new Array(players).fill(0); flippedCards=[]; isProcessing=false; updateScoreboard(); const maxPairs=15; const selection=items.sort(()=>Math.random()-0.5).slice(0,maxPairs); let deck=[...selection,...selection].sort(()=>Math.random()-0.5); const grid=document.getElementById('card-area'); grid.innerHTML=''; deck.forEach((item,idx)=>{ const card=document.createElement('div'); card.className='memory-card'; card.dataset.word=item.word; card.innerHTML=`<div class="card-face card-front"><img src="${item.img}"></div><div class="card-face card-back"></div>`; card.onclick=()=>handleMemoryClick(card,item.word); grid.appendChild(card); }); }
-    function updateScoreboard(){ const board=document.getElementById('memory-bar'); board.innerHTML=''; for(let i=0;i<memoryPlayers;i++){ const div=document.createElement('div'); div.className=`player-score ${i===memoryTurn?'active':''}`; div.innerText=`${playerIcons[i]} : ${memoryScores[i]}`; board.appendChild(div); } }
-    function handleMemoryClick(card, word){ if(isProcessing||card.classList.contains('flipped')||card.classList.contains('matched')||flippedCards.length>=2)return; speak(word); card.classList.add('flipped'); flippedCards.push({el:card,word:word}); if(flippedCards.length===2){isProcessing=true;setTimeout(checkMemoryMatch,2200);} }
-    function checkMemoryMatch(){ const [c1,c2]=flippedCards; if(c1.word===c2.word){ speak("Yes!"); c1.el.classList.add('matched'); c2.el.classList.add('matched'); memoryScores[memoryTurn]++; if(memoryScores.reduce((a,b)=>a+b,0)===document.querySelectorAll('.memory-card').length/2)finishMemoryGame(); updateScoreboard(); flippedCards=[]; isProcessing=false; }else{ speak("No..."); setTimeout(()=>{ c1.el.classList.remove('flipped'); c2.el.classList.remove('flipped'); memoryTurn=(memoryTurn+1)%memoryPlayers; updateScoreboard(); flippedCards=[]; isProcessing=false; },1000); } }
-    function finishMemoryGame(){ let max=-1,winners=[]; memoryScores.forEach((s,i)=>{if(s>max){max=s;winners=[i];}else if(s===max)winners.push(i);}); showOverlay("🏆",winners.length===1?`${playerIcons[winners[0]]} Wins!`:"Draw!"); speak("Finish!"); updateScoreboard(); }
-    
-    function startSpelling(){ document.getElementById('game-setup-view').classList.add('hidden'); document.getElementById('spelling-view').classList.remove('hidden'); updateNavButtons(); let rawItems=selectedCatKey===null?Object.values(dictionary).flatMap(d=>d.items):dictionary[selectedCatKey].items; let shuffled=dedupeByWord(rawItems.map(parseItem)).sort(()=>Math.random()-0.5); spellingTotal=Math.min(10,shuffled.length); targetItems=shuffled.slice(0,spellingTotal); spellingCurrent=0; nextSpellingTurn(); }
-    function nextSpellingTurn(){ if(targetItems.length===0){ showOverlay("🏆","ぜんぶクリア！ Good Job!"); speak("Congratulations! You did it!"); setTimeout(()=>{ if(!document.getElementById('spelling-view').classList.contains('hidden')){ document.getElementById('spelling-view').classList.add('hidden'); document.getElementById('game-setup-view').classList.remove('hidden'); document.getElementById('game-type-select').classList.remove('hidden'); document.getElementById('player-select').classList.add('hidden'); document.getElementById('bingo-size-select').classList.add('hidden'); updateNavButtons(); } },2200); return;} spellingCurrent++; document.getElementById('spell-counter').innerText=`${spellingCurrent} / ${spellingTotal}`; const item=targetItems.pop(); spellingWord=item.word; isHintUsed=false; document.getElementById('spell-img').src=item.img; document.getElementById('spell-hint-overlay').classList.remove('hidden'); const checkWord=item.word.replace(/\s+/g,'').toLowerCase(); spellingChars=checkWord.split('').sort(()=>Math.random()-0.5); filledSlots=new Array(checkWord.length).fill(null); renderSpellingSlots(checkWord.length); renderSpellingPool(); speak(spellingWord); }
-    function renderSpellingSlots(len){ const slotsArea=document.getElementById('spell-slots'); slotsArea.innerHTML=''; for(let i=0;i<len;i++){ const slot=document.createElement('div'); slot.className='spell-slot'; slot.dataset.idx=i; slot.onclick=()=>returnCharToPool(i); if(filledSlots[i]){slot.innerText=filledSlots[i].char;} slotsArea.appendChild(slot); } }
-    function renderSpellingPool(){ const poolArea=document.getElementById('spell-pool'); poolArea.innerHTML=''; spellingChars.forEach((char,idx)=>{ const btn=document.createElement('div'); btn.className='spell-char'; btn.innerText=char; btn.dataset.poolIdx=idx; if(filledSlots.some(s=>s&&s.poolIdx===idx)){btn.classList.add('used');} btn.onclick=()=>moveCharToSlot(char,idx,btn); poolArea.appendChild(btn); }); }
-    function resetSpelling(){ filledSlots=new Array(filledSlots.length).fill(null); renderSpellingSlots(filledSlots.length); renderSpellingPool(); }
-    function revealHint(){ document.getElementById('spell-hint-overlay').classList.add('hidden'); isHintUsed=true; }
-    function playSpellingAudio(slow){ if(spellingWord)speak(spellingWord, slow?0.55:1.0); }
-    function moveCharToSlot(char,poolIdx,btnEl){ const emptyIdx=filledSlots.indexOf(null); if(emptyIdx===-1)return; filledSlots[emptyIdx]={char:char,poolIdx:poolIdx}; btnEl.classList.add('used'); document.getElementById('spell-slots').children[emptyIdx].innerText=char; checkSpellingWin(); }
-    function returnCharToPool(slotIdx){ const data=filledSlots[slotIdx]; if(!data)return; const poolBtns=document.querySelectorAll('.spell-char'); poolBtns.forEach(btn=>{if(parseInt(btn.dataset.poolIdx)===data.poolIdx){btn.classList.remove('used');}}); filledSlots[slotIdx]=null; document.getElementById('spell-slots').children[slotIdx].innerText=''; }
-    function checkSpellingWin(){ if(filledSlots.includes(null))return; const currentStr=filledSlots.map(d=>d.char).join(''); const correctStr=spellingWord.replace(/\s+/g,'').toLowerCase(); if(currentStr===correctStr){ speak("Yes!"); const msg=isHintUsed?"Good! 👍":"Perfect!! 🌈"; showOverlay("⭕",msg); setTimeout(nextSpellingTurn,2000); }else{ speak("No..."); const slots=document.getElementById('spell-slots'); slots.animate([{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'translateX(0)'}],200); } }
-    document.addEventListener('keydown',(e)=>{ if(document.getElementById('spelling-view').classList.contains('hidden'))return; if(e.key==='Backspace'){ const lastFilledIdx=filledSlots.map(s=>s!==null).lastIndexOf(true); if(lastFilledIdx!==-1)returnCharToPool(lastFilledIdx); return; } if(e.key.length!==1)return; const char=e.key.toLowerCase(); const poolBtns=document.querySelectorAll('.spell-char:not(.used)'); for(let btn of poolBtns){ if(btn.innerText.toLowerCase()===char){btn.click();break;} } });
+    // いま えらんでいる カテゴリーの ことば(null なら ぜんぶ = ぜんぶランダム)
+    function currentItemStrs(){
+        return selectedCatKey === null
+            ? Object.values(dictionary).flatMap(d => d.items)
+            : dictionary[selectedCatKey].items;
+    }
+
+    function startGame(type, players){
+        if(type === 'spelling'){ startSpelling(); return; }
+        startAppView();
+        const items = dedupeByWord(currentItemStrs().map(parseItem));
+        if(type === 'karuta') initKaruta(items);
+        else initMemory(items, players);
+    }
+
+    // --- かるた ---
+    function initKaruta(items){
+        document.getElementById('view-title').innerText = "Speed Karuta";
+        document.getElementById('karuta-bar').classList.remove('hidden');
+        document.getElementById('replay-btn').classList.remove('hidden');
+        targetItems = items.sort(() => Math.random() - 0.5).slice(0, 24);
+        const grid = document.getElementById('card-area');
+        targetItems.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'card-common game-card';
+            card.id = `k-${idx}`;
+            card.innerHTML = `<img src="${item.img}" class="card-img" onerror="this.style.display='none'">`;
+            card.onclick = () => checkKaruta(item, idx);
+            grid.appendChild(card);
+        });
+        startTime = Date.now();
+        currentKarutaTime = 0;
+        document.getElementById('k-left').innerText = targetItems.length;
+        timer = setInterval(() => {
+            currentKarutaTime = (Date.now() - startTime) / 1000;
+            document.getElementById('k-timer').innerText = currentKarutaTime.toFixed(1) + 's';
+        }, 100);
+        speak("Ready? Go!");
+        setTimeout(nextKarutaTurn, 1000);
+    }
+    function nextKarutaTurn(){
+        if(document.getElementById('app-view').classList.contains('hidden') || !document.getElementById('k-0')) return;
+        const rem = targetItems.filter((_, i) => !document.getElementById(`k-${i}`).classList.contains('taken'));
+        if(rem.length === 0){
+            clearInterval(timer);
+            finishKarutaGame(currentKarutaTime);
+            return;
+        }
+        currentTarget = rem[Math.floor(Math.random() * rem.length)];
+        speak(currentTarget.word);
+    }
+    const KARUTA_SCORES_KEY = 'karutaScores';
+    function finishKarutaGame(timeVal){
+        speak("Finish!");
+        document.getElementById('app-view').classList.add('hidden');
+        document.getElementById('karuta-result-view').classList.remove('hidden');
+        const catName = selectedCatKey ? dictionary[selectedCatKey].label_en : "All Random";
+        document.getElementById('res-cat-name').innerText = catName;
+        document.getElementById('res-time-val').innerText = timeVal.toFixed(1) + 's';
+        // ランキング(はやい じゅんに 5つまで。この端末だけ)
+        const dateStr = new Date().toLocaleDateString();
+        let scores = JSON.parse(localStorage.getItem(KARUTA_SCORES_KEY) || '[]');
+        scores.push({ date:dateStr, cat:catName, time:timeVal });
+        scores.sort((a, b) => a.time - b.time);
+        scores = scores.slice(0, 5);
+        localStorage.setItem(KARUTA_SCORES_KEY, JSON.stringify(scores));
+        const tbody = document.getElementById('ranking-body');
+        tbody.innerHTML = '';
+        scores.forEach((s, i) => {
+            const isNew = (Math.abs(s.time - timeVal) < 0.05 && s.date === dateStr && s.cat === catName);
+            const rankIcon = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : i + 1));
+            tbody.innerHTML += `<tr><td class="rank-${i+1}">${rankIcon}</td><td style="font-size:0.8rem; color:#888;">${s.date}</td><td style="font-size:0.9rem;">${s.cat}</td><td>${s.time.toFixed(1)}s ${isNew ? '<span class="new-record">New!</span>' : ''}</td></tr>`;
+        });
+    }
+    function checkKaruta(item, idx){
+        if(!currentTarget) return;
+        const el = document.getElementById(`k-${idx}`);
+        if(el.classList.contains('taken')) return;
+        if(item.word !== currentTarget.word) return;
+        el.classList.add('taken');
+        el.innerHTML = "✨";
+        speak("Yes!");
+        document.getElementById('k-left').innerText = document.querySelectorAll('.game-card:not(.taken)').length;
+        setTimeout(nextKarutaTurn, 600);
+    }
+
+    // --- 神経衰弱(画面に おさまる 6×5)---
+    function initMemory(items, players){
+        document.getElementById('view-title').innerText = "Memory Game";
+        document.getElementById('memory-bar').classList.remove('hidden');
+        document.getElementById('card-area').className = 'memory-container';
+        memoryPlayers = players;
+        memoryTurn = 0;
+        memoryScores = new Array(players).fill(0);
+        flippedCards = [];
+        isProcessing = false;
+        updateScoreboard();
+        const maxPairs = 15;
+        const selection = items.sort(() => Math.random() - 0.5).slice(0, maxPairs);
+        const deck = [...selection, ...selection].sort(() => Math.random() - 0.5);
+        const grid = document.getElementById('card-area');
+        grid.innerHTML = '';
+        deck.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'memory-card';
+            card.dataset.word = item.word;
+            card.innerHTML = `<div class="card-face card-front"><img src="${item.img}"></div><div class="card-face card-back"></div>`;
+            card.onclick = () => handleMemoryClick(card, item.word);
+            grid.appendChild(card);
+        });
+    }
+    function updateScoreboard(){
+        const board = document.getElementById('memory-bar');
+        board.innerHTML = '';
+        for(let i = 0; i < memoryPlayers; i++){
+            const div = document.createElement('div');
+            div.className = `player-score ${i === memoryTurn ? 'active' : ''}`;
+            div.innerText = `${playerIcons[i]} : ${memoryScores[i]}`;
+            board.appendChild(div);
+        }
+    }
+    function handleMemoryClick(card, word){
+        if(isProcessing || card.classList.contains('flipped') || card.classList.contains('matched') || flippedCards.length >= 2) return;
+        speak(word);
+        card.classList.add('flipped');
+        flippedCards.push({ el:card, word:word });
+        if(flippedCards.length === 2){
+            isProcessing = true;
+            setTimeout(checkMemoryMatch, 2200);
+        }
+    }
+    function checkMemoryMatch(){
+        const [c1, c2] = flippedCards;
+        if(c1.word === c2.word){
+            speak("Yes!");
+            c1.el.classList.add('matched');
+            c2.el.classList.add('matched');
+            memoryScores[memoryTurn]++;
+            const found = memoryScores.reduce((a, b) => a + b, 0);
+            if(found === document.querySelectorAll('.memory-card').length / 2) finishMemoryGame();
+            updateScoreboard();
+            flippedCards = [];
+            isProcessing = false;
+        } else {
+            speak("No...");
+            setTimeout(() => {
+                c1.el.classList.remove('flipped');
+                c2.el.classList.remove('flipped');
+                memoryTurn = (memoryTurn + 1) % memoryPlayers;
+                updateScoreboard();
+                flippedCards = [];
+                isProcessing = false;
+            }, 1000);
+        }
+    }
+    function finishMemoryGame(){
+        let max = -1, winners = [];
+        memoryScores.forEach((s, i) => {
+            if(s > max){ max = s; winners = [i]; }
+            else if(s === max) winners.push(i);
+        });
+        showOverlay("🏆", winners.length === 1 ? `${playerIcons[winners[0]]} Wins!` : "Draw!");
+        speak("Finish!");
+        updateScoreboard();
+    }
+
+    // --- スペリング ---
+    function startSpelling(){
+        document.getElementById('game-setup-view').classList.add('hidden');
+        document.getElementById('spelling-view').classList.remove('hidden');
+        updateNavButtons();
+        const mixed = dedupeByWord(currentItemStrs().map(parseItem)).sort(() => Math.random() - 0.5);
+        spellingTotal = Math.min(10, mixed.length);
+        targetItems = mixed.slice(0, spellingTotal);
+        spellingCurrent = 0;
+        nextSpellingTurn();
+    }
+    function spellingKey(word){ return word.replace(/\s+/g, '').toLowerCase(); }
+    function nextSpellingTurn(){
+        if(targetItems.length === 0){
+            showOverlay("🏆", "ぜんぶクリア！ Good Job!");
+            speak("Congratulations! You did it!");
+            setTimeout(() => {
+                if(document.getElementById('spelling-view').classList.contains('hidden')) return;
+                document.getElementById('spelling-view').classList.add('hidden');
+                document.getElementById('game-setup-view').classList.remove('hidden');
+                document.getElementById('game-type-select').classList.remove('hidden');
+                document.getElementById('player-select').classList.add('hidden');
+                document.getElementById('bingo-size-select').classList.add('hidden');
+                updateNavButtons();
+            }, 2200);
+            return;
+        }
+        spellingCurrent++;
+        document.getElementById('spell-counter').innerText = `${spellingCurrent} / ${spellingTotal}`;
+        const item = targetItems.pop();
+        spellingWord = item.word;
+        isHintUsed = false;
+        document.getElementById('spell-img').src = item.img;
+        document.getElementById('spell-hint-overlay').classList.remove('hidden');
+        const checkWord = spellingKey(item.word);
+        spellingChars = checkWord.split('').sort(() => Math.random() - 0.5);
+        filledSlots = new Array(checkWord.length).fill(null);
+        renderSpellingSlots(checkWord.length);
+        renderSpellingPool();
+        speak(spellingWord);
+    }
+    function renderSpellingSlots(len){
+        const slotsArea = document.getElementById('spell-slots');
+        slotsArea.innerHTML = '';
+        for(let i = 0; i < len; i++){
+            const slot = document.createElement('div');
+            slot.className = 'spell-slot';
+            slot.dataset.idx = i;
+            slot.onclick = () => returnCharToPool(i);
+            if(filledSlots[i]) slot.innerText = filledSlots[i].char;
+            slotsArea.appendChild(slot);
+        }
+    }
+    function renderSpellingPool(){
+        const poolArea = document.getElementById('spell-pool');
+        poolArea.innerHTML = '';
+        spellingChars.forEach((char, idx) => {
+            const btn = document.createElement('div');
+            btn.className = 'spell-char';
+            btn.innerText = char;
+            btn.dataset.poolIdx = idx;
+            if(filledSlots.some(s => s && s.poolIdx === idx)) btn.classList.add('used');
+            btn.onclick = () => moveCharToSlot(char, idx, btn);
+            poolArea.appendChild(btn);
+        });
+    }
+    function resetSpelling(){
+        filledSlots = new Array(filledSlots.length).fill(null);
+        renderSpellingSlots(filledSlots.length);
+        renderSpellingPool();
+    }
+    function revealHint(){ document.getElementById('spell-hint-overlay').classList.add('hidden'); isHintUsed = true; }
+    function playSpellingAudio(slow){ if(spellingWord) speak(spellingWord, slow ? 0.55 : 1.0); }
+    function moveCharToSlot(char, poolIdx, btnEl){
+        const emptyIdx = filledSlots.indexOf(null);
+        if(emptyIdx === -1) return;
+        filledSlots[emptyIdx] = { char:char, poolIdx:poolIdx };
+        btnEl.classList.add('used');
+        document.getElementById('spell-slots').children[emptyIdx].innerText = char;
+        checkSpellingWin();
+    }
+    function returnCharToPool(slotIdx){
+        const data = filledSlots[slotIdx];
+        if(!data) return;
+        document.querySelectorAll('.spell-char').forEach(btn => {
+            if(parseInt(btn.dataset.poolIdx) === data.poolIdx) btn.classList.remove('used');
+        });
+        filledSlots[slotIdx] = null;
+        document.getElementById('spell-slots').children[slotIdx].innerText = '';
+    }
+    function checkSpellingWin(){
+        if(filledSlots.includes(null)) return;
+        const currentStr = filledSlots.map(d => d.char).join('');
+        if(currentStr === spellingKey(spellingWord)){
+            speak("Yes!");
+            showOverlay("⭕", isHintUsed ? "Good! 👍" : "Perfect!! 🌈");
+            setTimeout(nextSpellingTurn, 2000);
+        } else {
+            speak("No...");
+            const slots = document.getElementById('spell-slots');
+            slots.animate([{ transform:'translateX(-10px)' }, { transform:'translateX(10px)' }, { transform:'translateX(0)' }], 200);
+        }
+    }
+    // キーボードでも 入力できる(Backspace で 1文字 もどす)
+    document.addEventListener('keydown', (e) => {
+        if(document.getElementById('spelling-view').classList.contains('hidden')) return;
+        if(e.key === 'Backspace'){
+            const lastFilledIdx = filledSlots.map(s => s !== null).lastIndexOf(true);
+            if(lastFilledIdx !== -1) returnCharToPool(lastFilledIdx);
+            return;
+        }
+        if(e.key.length !== 1) return;
+        const char = e.key.toLowerCase();
+        for(const btn of document.querySelectorAll('.spell-char:not(.used)')){
+            if(btn.innerText.toLowerCase() === char){ btn.click(); break; }
+        }
+    });
 
     // --- BINGO ---
-    function startBingoSetup(size) { bingoSize=size; isBingoPlaying=false; completedLines=0; selectedPoolItem=null; bingoSetupGrid=new Array(bingoSize*bingoSize).fill(null); document.getElementById('game-setup-view').classList.add('hidden'); document.getElementById('bingo-view').classList.remove('hidden'); document.getElementById('bingo-right-pane').classList.remove('hidden'); document.getElementById('bingo-title').innerText="BINGO Setup"; document.getElementById('bingo-guide').innerText="カードを えらんで マスを タップ(またはドラッグ)してね！\nDrag & Drop items to the grid!"; document.getElementById('btn-bingo-start').disabled=true; document.getElementById('btn-bingo-start').classList.remove('hidden'); document.getElementById('btn-bingo-save').classList.add('hidden'); updateNavButtons(); renderBingoSetupGrid(); renderBingoPool(); }
-    function renderBingoSetupGrid() { const grid=document.getElementById('bingo-grid'); grid.innerHTML=''; grid.style.gridTemplateColumns=`repeat(${bingoSize}, 1fr)`; grid.style.gridTemplateRows=`repeat(${bingoSize}, 1fr)`; for(let i=0; i<bingoSize*bingoSize; i++) { const cell=document.createElement('div'); cell.className='bingo-cell'; cell.dataset.idx=i; cell.ondragover=(e)=>e.preventDefault(); cell.ondrop=(e)=>{e.preventDefault(); let itemData=null; try{ itemData=JSON.parse(e.dataTransfer.getData("text")); }catch(err){} if(itemData && itemData.word) placeBingoItem(i,itemData);}; cell.onclick=()=>{ if(!isBingoPlaying){ if(selectedPoolItem){ placeBingoItem(i,selectedPoolItem); selectedPoolItem=null; document.querySelectorAll('.pool-card').forEach(c=>c.classList.remove('selected-tap')); }else if(bingoSetupGrid[i]){ removeBingoItem(i); } } }; if(bingoSetupGrid[i]){ if(bingoSetupGrid[i].isStar){cell.innerHTML=`<div style="font-size:3rem; color:#f1c40f;">★</div>`;}else{cell.innerHTML=`<img src="${bingoSetupGrid[i].img}" onerror="this.style.display='none'">`;} }else{ cell.innerHTML=`<span style="color:#ddd; font-size:2rem;">+</span>`; } grid.appendChild(cell); } const filledCount=bingoSetupGrid.filter(x=>x!==null).length; document.getElementById('btn-bingo-start').disabled=(filledCount<bingoSize*bingoSize); sizeBingoGrid(); }
+    // じゅんび: カードを えらんで マスへ(タップ or ドラッグ)→ かんせい → あそぶ: 2回タップで ○
+    const BINGO_STAR_HTML = `<div style="font-size:3rem; color:#f1c40f;">★</div>`;
+    const bingoImgHTML = item => `<img src="${item.img}" onerror="this.style.display='none'">`;
+    const sameBingoItem = (a, b) => !!(a && b && (a.isStar ? (b.isStar && a.id === b.id) : (!b.isStar && a.word === b.word)));
+
+    function startBingoSetup(size){
+        bingoSize = size;
+        isBingoPlaying = false;
+        completedLines = 0;
+        selectedPoolItem = null;
+        bingoSetupGrid = new Array(bingoSize * bingoSize).fill(null);
+        document.getElementById('game-setup-view').classList.add('hidden');
+        document.getElementById('bingo-view').classList.remove('hidden');
+        document.getElementById('bingo-right-pane').classList.remove('hidden');
+        document.getElementById('bingo-title').innerText = "BINGO Setup";
+        document.getElementById('bingo-guide').innerText = "カードを えらんで マスを タップ(またはドラッグ)してね！\nDrag & Drop items to the grid!";
+        document.getElementById('btn-bingo-start').disabled = true;
+        document.getElementById('btn-bingo-start').classList.remove('hidden');
+        document.getElementById('btn-bingo-save').classList.add('hidden');
+        updateNavButtons();
+        renderBingoSetupGrid();
+        renderBingoPool();
+    }
+    function prepareBingoGrid(){
+        const grid = document.getElementById('bingo-grid');
+        grid.innerHTML = '';
+        grid.style.gridTemplateColumns = `repeat(${bingoSize}, 1fr)`;
+        grid.style.gridTemplateRows = `repeat(${bingoSize}, 1fr)`;
+        return grid;
+    }
+    function renderBingoSetupGrid(){
+        const grid = prepareBingoGrid();
+        for(let i = 0; i < bingoSize * bingoSize; i++){
+            const cell = document.createElement('div');
+            cell.className = 'bingo-cell';
+            cell.dataset.idx = i;
+            cell.ondragover = (e) => e.preventDefault();
+            cell.ondrop = (e) => {
+                e.preventDefault();
+                // カード以外(文字など)が おとされたら むしする
+                let itemData = null;
+                try{ itemData = JSON.parse(e.dataTransfer.getData("text")); }catch(err){}
+                if(itemData && itemData.word) placeBingoItem(i, itemData);
+            };
+            cell.onclick = () => {
+                if(isBingoPlaying) return;
+                if(selectedPoolItem){
+                    placeBingoItem(i, selectedPoolItem);
+                    selectedPoolItem = null;
+                    document.querySelectorAll('.pool-card').forEach(c => c.classList.remove('selected-tap'));
+                } else if(bingoSetupGrid[i]){
+                    removeBingoItem(i);
+                }
+            };
+            const item = bingoSetupGrid[i];
+            if(item) cell.innerHTML = item.isStar ? BINGO_STAR_HTML : bingoImgHTML(item);
+            else cell.innerHTML = `<span style="color:#ddd; font-size:2rem;">+</span>`;
+            grid.appendChild(cell);
+        }
+        const filledCount = bingoSetupGrid.filter(x => x !== null).length;
+        document.getElementById('btn-bingo-start').disabled = (filledCount < bingoSize * bingoSize);
+        sizeBingoGrid();
+    }
     // マスの 大きさを わくに あわせて きめる(からっぽの マスでも 小さく ならないように)
-    function sizeBingoGrid() {
+    function sizeBingoGrid(){
         const pane = document.getElementById('bingo-capture-area');
         const grid = document.getElementById('bingo-grid');
-        if (!pane || !grid || document.getElementById('bingo-view').classList.contains('hidden')) return;
+        if(!pane || !grid || document.getElementById('bingo-view').classList.contains('hidden')) return;
         grid.style.width = grid.style.height = '0px';
         const s = Math.max(120, Math.floor(Math.min(pane.clientWidth, pane.clientHeight) - 24));
         grid.style.width = grid.style.height = s + 'px';
     }
     window.addEventListener('resize', sizeBingoGrid);
-    function renderBingoPool() { let rawItems=selectedCatKey===null?Object.values(dictionary).flatMap(d=>d.items):dictionary[selectedCatKey].items; let pool=[...new Set(rawItems)].map(parseItem); const totalSlots=bingoSize*bingoSize; if(pool.length<totalSlots){ const starCount=totalSlots-pool.length; for(let i=0;i<starCount;i++){ pool.push({word:"Free Space", img:null, isStar:true, id:`star_${i}`}); } } const poolArea=document.getElementById('bingo-pool'); poolArea.innerHTML=''; pool.forEach(item=>{ const div=document.createElement('div'); div.className='pool-card'; div.draggable=true; if(item.isStar){div.innerHTML=`<div style="font-size:2rem; color:#f1c40f;">★</div>`;}else{div.innerHTML=`<img src="${item.img}" onerror="this.style.display='none'">`;} let isUsed=false; if(item.isStar){isUsed=bingoSetupGrid.some(x=>x&&x.id===item.id);}else{isUsed=bingoSetupGrid.some(x=>x&&x.word===item.word);} if(isUsed){div.classList.add('used'); div.draggable=false;} div.ondragstart=(e)=>{e.dataTransfer.setData("text",JSON.stringify(item));}; div.onclick=()=>{ if(div.classList.contains('used'))return; speak(item.word); if(selectedPoolItem && ((item.isStar&&selectedPoolItem.id===item.id)||(!item.isStar&&selectedPoolItem.word===item.word))){ selectedPoolItem=null; div.classList.remove('selected-tap'); }else{ document.querySelectorAll('.pool-card').forEach(c=>c.classList.remove('selected-tap')); selectedPoolItem=item; div.classList.add('selected-tap'); } }; poolArea.appendChild(div); }); }
-    function placeBingoItem(idx,item) { if(isBingoPlaying)return; let existingIdx=-1; if(item.isStar){existingIdx=bingoSetupGrid.findIndex(x=>x&&x.id===item.id);}else{existingIdx=bingoSetupGrid.findIndex(x=>x&&x.word===item.word);} if(existingIdx!==-1&&existingIdx!==idx){bingoSetupGrid[existingIdx]=null;} bingoSetupGrid[idx]=item; speak(item.word); renderBingoSetupGrid(); renderBingoPool(); }
-    function removeBingoItem(idx) { bingoSetupGrid[idx]=null; renderBingoSetupGrid(); renderBingoPool(); }
-    function playBingoGame() { isBingoPlaying=true; document.getElementById('bingo-right-pane').classList.add('hidden'); document.getElementById('btn-bingo-start').classList.add('hidden'); document.getElementById('btn-bingo-save').classList.remove('hidden'); document.getElementById('bingo-title').innerText="BINGO Game!"; document.getElementById('bingo-guide').innerText="単語を2回タップして、○をつけよう！\nDouble tap to stamp!"; const grid=document.getElementById('bingo-grid'); grid.innerHTML=''; grid.style.gridTemplateColumns=`repeat(${bingoSize}, 1fr)`; grid.style.gridTemplateRows=`repeat(${bingoSize}, 1fr)`; sizeBingoGrid(); bingoSetupGrid.forEach((item,i)=>{ const cell=document.createElement('div'); cell.className='bingo-cell'; if(item.isStar){cell.innerHTML=`<div style="font-size:3rem; color:#f1c40f;">★</div>`; cell.classList.add('stamped');}else{cell.innerHTML=`<img src="${item.img}" onerror="this.style.display='none'">`;} let lastTap=0; cell.onclick=(e)=>{ const currentTime=new Date().getTime(); const tapLength=currentTime-lastTap; if(tapLength<300&&tapLength>0){ cell.classList.toggle('stamped'); if(cell.classList.contains('stamped'))speak(item.word); checkBingoWinLogic(); e.preventDefault(); }else{ speak(item.word); } lastTap=currentTime; }; grid.appendChild(cell); }); }
-    function checkBingoWinLogic() { const cells=Array.from(document.querySelectorAll('.bingo-cell')); const isStamped=i=>cells[i]&&cells[i].classList.contains('stamped'); const s=bingoSize; let lines=0; for(let i=0;i<s;i++){let win=true;for(let j=0;j<s;j++)if(!isStamped(i*s+j))win=false;if(win)lines++;} for(let i=0;i<s;i++){let win=true;for(let j=0;j<s;j++)if(!isStamped(i+j*s))win=false;if(win)lines++;} let d1=true,d2=true; for(let i=0;i<s;i++){if(!isStamped(i*s+i))d1=false;if(!isStamped(i*s+(s-1-i)))d2=false;} if(d1)lines++;if(d2)lines++; if(lines>completedLines){const diff=lines-completedLines;if(diff>0){if(lines===1)showOverlay("🎉","BINGO!");else showOverlay("🔥",`${lines} LINES!`);speak(lines===1?"Bingo!":"Great!");}completedLines=lines;} }
+    function renderBingoPool(){
+        const pool = [...new Set(currentItemStrs())].map(parseItem);
+        // ことばが たりないときは ★(Free Space)で うめる
+        const totalSlots = bingoSize * bingoSize;
+        for(let i = 0; pool.length < totalSlots; i++){
+            pool.push({ word:"Free Space", img:null, isStar:true, id:`star_${i}` });
+        }
+        const poolArea = document.getElementById('bingo-pool');
+        poolArea.innerHTML = '';
+        pool.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'pool-card';
+            div.draggable = true;
+            div.innerHTML = item.isStar ? `<div style="font-size:2rem; color:#f1c40f;">★</div>` : bingoImgHTML(item);
+            if(bingoSetupGrid.some(x => sameBingoItem(item, x))){
+                div.classList.add('used');
+                div.draggable = false;
+            }
+            div.ondragstart = (e) => { e.dataTransfer.setData("text", JSON.stringify(item)); };
+            div.onclick = () => {
+                if(div.classList.contains('used')) return;
+                speak(item.word);
+                if(sameBingoItem(item, selectedPoolItem)){
+                    selectedPoolItem = null;
+                    div.classList.remove('selected-tap');
+                } else {
+                    document.querySelectorAll('.pool-card').forEach(c => c.classList.remove('selected-tap'));
+                    selectedPoolItem = item;
+                    div.classList.add('selected-tap');
+                }
+            };
+            poolArea.appendChild(div);
+        });
+    }
+    function placeBingoItem(idx, item){
+        if(isBingoPlaying) return;
+        // おなじ カードが ほかの マスに あれば そこから うごかす
+        const existingIdx = bingoSetupGrid.findIndex(x => sameBingoItem(item, x));
+        if(existingIdx !== -1 && existingIdx !== idx) bingoSetupGrid[existingIdx] = null;
+        bingoSetupGrid[idx] = item;
+        speak(item.word);
+        renderBingoSetupGrid();
+        renderBingoPool();
+    }
+    function removeBingoItem(idx){
+        bingoSetupGrid[idx] = null;
+        renderBingoSetupGrid();
+        renderBingoPool();
+    }
+    function playBingoGame(){
+        isBingoPlaying = true;
+        document.getElementById('bingo-right-pane').classList.add('hidden');
+        document.getElementById('btn-bingo-start').classList.add('hidden');
+        document.getElementById('btn-bingo-save').classList.remove('hidden');
+        document.getElementById('bingo-title').innerText = "BINGO Game!";
+        document.getElementById('bingo-guide').innerText = "単語を2回タップして、○をつけよう！\nDouble tap to stamp!";
+        const grid = prepareBingoGrid();
+        sizeBingoGrid();
+        bingoSetupGrid.forEach(item => {
+            const cell = document.createElement('div');
+            cell.className = 'bingo-cell';
+            if(item.isStar){
+                cell.innerHTML = BINGO_STAR_HTML;
+                cell.classList.add('stamped');
+            } else {
+                cell.innerHTML = bingoImgHTML(item);
+            }
+            let lastTap = 0;
+            cell.onclick = (e) => {
+                const currentTime = new Date().getTime();
+                const tapLength = currentTime - lastTap;
+                if(tapLength < 300 && tapLength > 0){
+                    // 2回タップ: ○を つける / はずす
+                    cell.classList.toggle('stamped');
+                    if(cell.classList.contains('stamped')) speak(item.word);
+                    checkBingoWinLogic();
+                    e.preventDefault();
+                } else {
+                    speak(item.word);
+                }
+                lastTap = currentTime;
+            };
+            grid.appendChild(cell);
+        });
+    }
+    // たて・よこ・ななめ の そろった 本数を かぞえて、ふえたら しらせる
+    function countBingoLines(isStamped, s){
+        let lines = 0;
+        for(let i = 0; i < s; i++){
+            let row = true, col = true;
+            for(let j = 0; j < s; j++){
+                if(!isStamped(i * s + j)) row = false;
+                if(!isStamped(i + j * s)) col = false;
+            }
+            if(row) lines++;
+            if(col) lines++;
+        }
+        let d1 = true, d2 = true;
+        for(let i = 0; i < s; i++){
+            if(!isStamped(i * s + i)) d1 = false;
+            if(!isStamped(i * s + (s - 1 - i))) d2 = false;
+        }
+        return lines + (d1 ? 1 : 0) + (d2 ? 1 : 0);
+    }
+    function checkBingoWinLogic(){
+        const cells = Array.from(document.querySelectorAll('.bingo-cell'));
+        const lines = countBingoLines(i => cells[i] && cells[i].classList.contains('stamped'), bingoSize);
+        if(lines > completedLines){
+            if(lines === 1) showOverlay("🎉", "BINGO!");
+            else showOverlay("🔥", `${lines} LINES!`);
+            speak(lines === 1 ? "Bingo!" : "Great!");
+        }
+        if(lines > completedLines) completedLines = lines;
+    }
 
-    function showOverlay(icon, text) { const ol=document.getElementById('overlay'); document.getElementById('overlay-mark').innerText=icon; document.getElementById('overlay-msg').innerText=text; ol.style.opacity=1; setTimeout(()=>ol.style.opacity=0,2000); }
+    function showOverlay(icon, text){
+        const ol = document.getElementById('overlay');
+        document.getElementById('overlay-mark').innerText = icon;
+        document.getElementById('overlay-msg').innerText = text;
+        ol.style.opacity = 1;
+        setTimeout(() => ol.style.opacity = 0, 2000);
+    }
 
     // --- SPEECH BUILDER (発表づくり) ---
     const SPEECH_KEY = 'mySpeech';
