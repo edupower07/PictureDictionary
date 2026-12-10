@@ -133,3 +133,12 @@ def test_sets_phone(phone):
     phone.page.locator("#sets-list .set-card").first.click()
     phone.page.wait_for_timeout(200)
     assert phone.h_overflow() <= 0
+
+
+def test_import_set_from_pasted_url(app):
+    app.open("index.html#sets")
+    url = app.base_url + "/index.html#set=" + "%E3%81%8F%E3%81%A0%E3%82%82%E3%81%AE/apple,banana,melon"
+    app.prompt_answer = url
+    app.page.locator("text=URL・コードから よみこむ").click()
+    assert app.js("setsShared.items") == ["apple", "banana", "melon"]
+    assert "くだもの" in app.page.inner_text("#sets-detail")

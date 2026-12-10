@@ -965,7 +965,10 @@
         <div id="sets-detail"></div>
         <div class="sets-head">
             <div class="pv-row" id="sets-tabs" style="margin:0;"></div>
-            <button class="set-btn main" onclick="openSetEditor(null)">➕ セットを つくる</button>
+            <span style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="set-btn" onclick="importSetCode()">📥 URL・コードから よみこむ</button>
+                <button class="set-btn main" onclick="openSetEditor(null)">➕ セットを つくる</button>
+            </span>
         </div>
         <div id="sets-list" class="set-grid"></div>
     </div>
@@ -3504,8 +3507,22 @@
             else { try{ document.execCommand('copy'); done(); }catch(e){} }
         };
         row.append(inp, copy);
-        row.appendChild(el('div','pv-note','このURLを ひらくと、同じ セットが 見られます（ことばの なまえだけが 入っています）'));
+        const onGAS = location.hostname.endsWith('googleusercontent.com');
+        row.appendChild(el('div','pv-note', onGAS
+            ? 'Google Apps Script 版では このURLは そのまま ひらけません。「📥 URL・コードから よみこむ」に はりつけて つかってください'
+            : 'このURLを ひらくと、同じ セットが 見られます（ことばの なまえだけが 入っています）。「📥 URL・コードから よみこむ」に はりつけても よみこめます'));
         box.appendChild(row);
+    }
+    // 共有URL(または その #set= の あと)を はりつけて よみこむ。GAS 版のように URL の # が とどかない ときに つかう
+    function importSetCode(){
+        const text = (prompt('共有URL か コードを はりつけてね') || '').trim();
+        if(!text) return;
+        const at = text.indexOf('set=');
+        const shared = parseSharedSet(at >= 0 ? text.slice(at) : 'set=' + text);
+        if(!shared){ alert('よみこめませんでした。URL を さいごまで コピーしたか たしかめてね'); return; }
+        setsShared = shared; setsOpenId = 'shared'; setEditor = null;
+        renderSetDetail();
+        window.scrollTo(0,0);
     }
     function newSetId(){ return 'my' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
     function saveSetCopy(s, name){
