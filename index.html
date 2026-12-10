@@ -261,6 +261,14 @@
         .bingo-cell.drag-over { background: #dff9fb; border-color: var(--primary); }
         .bingo-cell.stamped::after { content: ""; position: absolute; width: 70%; height: 70%; border: 5px solid rgba(255, 50, 50, 0.8); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); animation: stampAnim 0.2s ease-out; pointer-events: none; }
         .bingo-right-pane { flex: 1; background: rgba(255,255,255,0.6); border-radius: 15px; padding: 10px; overflow-y: auto; border-left: 2px dashed #ccc; display: flex; flex-direction: column; }
+        .bingo-left-pane, .bingo-right-pane { min-width: 0; min-height: 0; }
+        /* スマホ・タブレット縦: マスを上、カードを下に ならべて マスを 大きく */
+        @media (max-width: 600px) {
+            .bingo-main-area { flex-direction: column; }
+            .bingo-left-pane { flex: 1.3; }
+            .bingo-right-pane { border-left: none; border-top: 2px dashed #ccc; }
+            .pool-card { width: 60px; height: 60px; }
+        }
         .bingo-right-pane h3 { margin: 0 0 5px 0; font-size: 1rem; color: #636e72; }
         #bingo-pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-content: flex-start; }
         .pool-card { width: 70px; height: 70px; background: white; border-radius: 8px; border: 2px solid #ddd; display: flex; justify-content: center; align-items: center; cursor: grab; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: 0.2s; }
@@ -511,6 +519,28 @@
         .present-stage { max-width: 640px; margin: 0 auto; background: white; border-radius: 30px; border: 5px solid var(--flash-border); box-shadow: var(--shadow-hover); padding: 20px; }
         .present-counter { display: inline-block; background: #636e72; color: white; font-family: monospace; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-bottom: 10px; }
         .present-img { width: 80%; max-width: 380px; aspect-ratio: 4/3; object-fit: contain; margin: 0 auto; display: block; }
+        /* ことばが 2つ・3つの 文は 絵も ならべる */
+        .present-imgs { display: flex; justify-content: center; gap: 8px; flex-wrap: nowrap; }
+        .present-imgs .present-img { margin: 0; min-width: 0; flex: 0 1 auto; }
+        .present-imgs.n2 .present-img { width: 48%; }
+        .present-imgs.n3 .present-img { width: 32%; }
+        .present-imgs .img-fallback { width: 60%; aspect-ratio: 4/3; height: auto; font-size: 1.4rem; }
+        .present-stage { position: relative; touch-action: pan-y; }
+        .present-big-btn { position: absolute; top: 12px; right: 14px; border: 2px solid #dfe6e9; background: white; border-radius: 14px; padding: 4px 10px; font-weight: 800; cursor: pointer; color: #636e72; font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 0.85rem; }
+        /* 大きく(電子黒板・プロジェクター用)*/
+        #speech-present-view.big { position: fixed; inset: 0; z-index: 1500; background: white; overflow-y: auto; padding: 12px; }
+        #speech-present-view.big .present-stage { max-width: none; min-height: calc(100vh - 24px); border-width: 6px; display: flex; flex-direction: column; justify-content: center; }
+        #speech-present-view.big .present-img { max-width: none; width: auto; height: 42vh; }
+        #speech-present-view.big .present-imgs.n2 .present-img, #speech-present-view.big .present-imgs.n3 .present-img { width: auto; max-width: 32%; }
+        #speech-present-view.big .present-imgs.n2 .present-img { max-width: 48%; }
+        #speech-present-view.big .present-text { font-size: clamp(2rem, 5.5vw, 5rem); }
+        #speech-present-view.big .present-counter { font-size: 1.3rem; align-self: center; }
+        #speech-present-view.big .present-hint, #speech-present-view.big .present-auto-row, #speech-present-view.big > div:last-child { display: none; }
+        .speech-mini-btn.dup { background: #eef4ff; color: #3867d6; }
+        .speech-mini-btn.cmp { background: #fff3e0; color: #e67e22; }
+        .speech-undo { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; background: #2d3436; color: white; border-radius: 14px; padding: 8px 14px; margin: 0 auto 12px; max-width: 640px; font-weight: bold; font-size: 0.9rem; }
+        .speech-undo button { border: none; background: var(--accent-yellow); color: #6b4e00; border-radius: 12px; padding: 6px 14px; font-weight: 800; cursor: pointer; font-family: 'M PLUS Rounded 1c', sans-serif; }
+        .present-rec-btn.timer::after { content: attr(data-sec); margin-left: 6px; font-family: monospace; }
         .present-text { font-size: 1.8rem; font-weight: 800; color: var(--text-color); margin: 15px 0; line-height: 1.3; min-height: 2.6em; display: flex; align-items: center; justify-content: center; }
         .present-nav { display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 15px; }
         .present-arrow { width: 64px; height: 64px; border-radius: 50%; border: none; background: var(--accent-purple); color: white; font-size: 1.8rem; cursor: pointer; box-shadow: var(--shadow); transition: 0.15s; }
@@ -518,6 +548,148 @@
         .present-arrow:disabled { background: #dfe6e9; color: #b2bec3; cursor: default; box-shadow: none; }
         .present-speak { width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--accent-yellow); background: white; font-size: 2.4rem; cursor: pointer; box-shadow: var(--shadow); }
         .present-speak:active { transform: scale(0.95); background: #fffbe7; }
+
+        /* --- 🖨 いんさつ（先生用）--- */
+        .tool-entry-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 500px; margin: 15px auto 0; }
+        .tool-entry-btn { flex: 1 1 140px; border: 3px solid white; border-radius: 18px; padding: 10px 12px; background: white; box-shadow: var(--shadow); cursor: pointer; font-weight: 800; color: var(--text-color); font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.2s; }
+        .tool-entry-btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+        .tool-entry-btn small { display: block; font-size: 0.7rem; color: #888; font-weight: bold; }
+        .tool-entry-btn .ico { font-size: 1.5rem; }
+        #print-view { max-width: 1100px; margin: 0 auto; }
+        .pv-panel { background: white; border-radius: 18px; box-shadow: var(--shadow); padding: 12px 14px; margin-bottom: 14px; }
+        .pv-step { font-weight: 800; color: #636e72; margin: 4px 0 8px; font-size: 1rem; }
+        .pv-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+        .pv-label { font-size: 0.85rem; font-weight: 800; color: #888; margin-right: 4px; }
+        .pv-chip { border: 2px solid #dfe6e9; background: white; border-radius: 30px; padding: 5px 12px; font-weight: 800; cursor: pointer; color: #636e72; font-size: 0.85rem; font-family: 'M PLUS Rounded 1c', sans-serif; }
+        .pv-chip.active { background: var(--primary); border-color: var(--primary); color: white; }
+        .pv-chip.part { border-color: var(--primary); color: #00838f; }
+        .pv-chip:disabled { opacity: 0.35; cursor: default; }
+        .pv-kind { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+        @media (max-width: 600px) { .pv-kind { grid-template-columns: 1fr 1fr; } }
+        .pv-kind button { border: 3px solid #dfe6e9; background: white; border-radius: 14px; padding: 8px 4px; font-weight: 800; cursor: pointer; font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 0.95rem; color: var(--text-color); }
+        .pv-kind button small { display: block; font-size: 0.7rem; color: #888; }
+        .pv-kind button.active { border-color: var(--accent-purple); background: #f3f1ff; }
+        .pv-sel { display: flex; flex-wrap: wrap; gap: 4px; max-height: 150px; overflow-y: auto; padding: 4px; background: #f7f9fa; border-radius: 10px; }
+        .pv-sel-item { position: relative; width: 64px; height: 46px; background: white; border-radius: 6px; border: 2px solid #eee; cursor: pointer; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .pv-sel-item img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+        .pv-sel-item .img-fallback { width: 100%; height: 100%; font-size: 0.6rem; padding: 2px; }
+        .pv-sel-item::after { content: '✕'; position: absolute; top: 0; right: 0; background: rgba(214,48,49,0.85); color: white; font-size: 0.6rem; width: 14px; height: 14px; line-height: 14px; text-align: center; border-bottom-left-radius: 6px; }
+        .pv-count { font-weight: 800; color: var(--accent-purple); }
+        .pv-note { font-size: 0.8rem; color: #b36b00; font-weight: bold; }
+        .pv-input { border: 2px solid #dfe6e9; border-radius: 10px; padding: 6px 10px; font-size: 0.95rem; font-family: 'M PLUS Rounded 1c', sans-serif; min-width: 0; flex: 1 1 180px; -webkit-user-select: text; user-select: text; }
+        .pv-num { width: 70px; flex: 0 0 auto; }
+        .pv-actions { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; position: sticky; bottom: 0; background: rgba(255,255,255,0.96); padding: 10px; border-radius: 16px; box-shadow: 0 -4px 15px rgba(0,0,0,0.08); z-index: 20; margin-bottom: 14px; }
+        .pv-print-btn { border: none; border-radius: 18px; padding: 12px 26px; font-weight: 800; font-size: 1.1rem; cursor: pointer; background: var(--accent-purple); color: white; box-shadow: var(--shadow); font-family: 'M PLUS Rounded 1c', sans-serif; }
+        .pv-print-btn:disabled { background: #dfe6e9; color: #b2bec3; cursor: not-allowed; }
+        #print-pages { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 10px 0 40px; overflow-x: hidden; }
+
+        /* いんさつする紙（画面では見本として ちいさく ならべる）*/
+        .pp-page { width: 210mm; height: 297mm; padding: 10mm; box-sizing: border-box; background: white; position: relative; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.18); color: #222; font-family: 'M PLUS Rounded 1c', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .pp-page.land { width: 297mm; height: 210mm; }
+        .pp-grid { display: grid; position: absolute; left: 10mm; top: 10mm; }
+        .pp-cell { border: 0.3mm dashed #b2bec3; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; box-sizing: border-box; position: relative; }
+        .pp-pic { overflow: hidden; display: flex; align-items: flex-start; justify-content: center; flex-shrink: 0; }
+        .pp-pic img { width: 100%; height: auto; display: block; }
+        .pp-pic.full img { height: 100%; object-fit: contain; }
+        .pp-pic .img-fallback { width: 100%; height: 100%; font-size: 6mm; background: none; }
+        .pp-head { display: flex; align-items: flex-end; gap: 6mm; border-bottom: 0.5mm solid #636e72; padding-bottom: 2mm; margin-bottom: 4mm; }
+        .pp-title { font-size: 7mm; font-weight: 800; flex: 1; min-width: 0; font-family: 'Fredoka One', 'M PLUS Rounded 1c', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pp-name { font-size: 4mm; font-weight: 800; white-space: nowrap; }
+        .pp-name span { display: inline-block; border-bottom: 0.3mm solid #222; min-width: 12mm; }
+        .pp-name span.long { min-width: 45mm; }
+        .pp-foot { position: absolute; right: 10mm; bottom: 4mm; font-size: 2.8mm; color: #aaa; }
+        /* かるた */
+        .pp-karuta { border: 0.8mm solid #6c5ce7; border-radius: 3mm; }
+        .pp-mark { position: absolute; left: 2mm; top: 2mm; width: 11mm; height: 11mm; border-radius: 50%; border: 0.6mm solid #6c5ce7; color: #6c5ce7; display: flex; align-items: center; justify-content: center; font-size: 7mm; font-weight: 800; font-family: Arial, sans-serif; background: white; z-index: 2; }
+        .pp-yomi { font-weight: 800; text-align: center; line-height: 1.1; font-family: Arial, 'M PLUS Rounded 1c', sans-serif; padding: 0 2mm; word-break: break-word; }
+        .pp-yomi-row { display: flex; align-items: center; gap: 3mm; width: 100%; padding: 0 3mm; box-sizing: border-box; }
+        .pp-yomi-row .pp-yomi { flex: 1; text-align: left; }
+        /* ビンゴ */
+        .pp-bingo { display: flex; flex-direction: column; align-items: center; }
+        .pp-bingo-title { font-family: 'Fredoka One', Arial, sans-serif; color: #e84393; letter-spacing: 2mm; font-weight: 800; }
+        .pp-bingo-grid { display: grid; border: 0.8mm solid #2d3436; }
+        .pp-bingo-grid > div { border: 0.4mm solid #636e72; display: flex; align-items: center; justify-content: center; overflow: hidden; box-sizing: border-box; }
+        .pp-free { font-family: 'Fredoka One', Arial, sans-serif; color: #f1c40f; font-weight: 800; text-align: center; line-height: 1; }
+        .pp-free small { display: block; color: #636e72; }
+        .pp-bingo-no { position: absolute; right: 0; top: 0; font-size: 3mm; color: #aaa; }
+        .pp-call { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+        .pp-call > div { display: flex; align-items: center; gap: 2mm; border: 0.3mm solid #dfe6e9; border-radius: 2mm; padding: 1mm 2mm; font-size: 3.6mm; font-weight: 800; font-family: Arial, sans-serif; overflow: hidden; }
+        .pp-call .box { width: 4mm; height: 4mm; border: 0.4mm solid #636e72; flex-shrink: 0; }
+        /* 単語リスト */
+        .pp-list-row { display: flex; align-items: center; gap: 3mm; border-bottom: 0.3mm dashed #dfe6e9; box-sizing: border-box; }
+        .pp-list-row svg { display: block; flex-shrink: 0; }
+        .pp-num { width: 6mm; text-align: right; font-size: 3.5mm; color: #888; font-weight: 800; flex-shrink: 0; }
+
+
+        /* --- 🔎 さがす --- */
+        #search-view { max-width: 1000px; margin: 0 auto; }
+        .search-box { position: sticky; top: 60px; z-index: 30; background: rgba(240,244,248,0.96); padding: 8px 0; display: flex; gap: 8px; align-items: center; }
+        #search-input { flex: 1; min-width: 0; font-size: 1.3rem; padding: 12px 16px; border-radius: 30px; border: 3px solid var(--primary); font-family: 'Fredoka One', 'M PLUS Rounded 1c', sans-serif; outline: none; -webkit-user-select: text; user-select: text; }
+        .search-clear { border: none; background: #dfe6e9; width: 44px; height: 44px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; flex-shrink: 0; }
+        .search-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 6px 0 10px; font-weight: 800; color: #636e72; font-size: 0.9rem; }
+        .search-meta .pv-chip { font-size: 0.85rem; }
+        .search-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); padding-bottom: 40px; }
+        @media (max-width: 420px) { .search-grid { grid-template-columns: 1fr 1fr; gap: 8px; } }
+        .search-card { background: white; border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; border: 3px solid transparent; }
+        .search-card.in-print { border-color: var(--accent-purple); }
+        .search-card .sc-img { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: #fff; }
+        .search-card .sc-img img { width: 92%; height: 92%; object-fit: contain; }
+        .search-card .sc-cat { font-size: 0.7rem; color: #888; font-weight: bold; text-align: center; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .search-card .sc-btns { display: flex; justify-content: space-around; padding: 6px 4px 8px; gap: 4px; }
+        .sc-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #eee; background: white; font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #b2bec3; }
+        .sc-btn.speak { color: inherit; background: #e0f7fa; border-color: #b2ebf2; }
+        .sc-btn.heart.saved { color: #ff4757; border-color: #ff4757; background: #fff0f0; }
+        .sc-btn.prn.on { color: white; background: var(--accent-purple); border-color: var(--accent-purple); }
+        .search-hint { text-align: center; color: #b2bec3; font-weight: 800; padding: 30px 10px; line-height: 1.7; }
+        mark.sc-hit { background: #ffeaa7; color: inherit; border-radius: 3px; padding: 0 1px; }
+
+
+        /* --- 📚 単元セット --- */
+        #sets-view { max-width: 1000px; margin: 0 auto; }
+        .set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 16px; }
+        .set-card { background: white; border-radius: 16px; box-shadow: var(--shadow); padding: 10px 12px; cursor: pointer; border: 3px solid transparent; transition: transform 0.15s; text-align: left; font-family: 'M PLUS Rounded 1c', sans-serif; color: var(--text-color); }
+        .set-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+        .set-card.mine { border-left: 6px solid var(--bank-color); }
+        .set-card-top { display: flex; gap: 8px; align-items: center; }
+        .set-ico { font-size: 1.6rem; flex-shrink: 0; }
+        .set-unit { font-size: 0.75rem; color: #888; font-weight: 800; }
+        .set-name { font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+        .set-thumbs { display: flex; gap: 3px; margin-top: 8px; align-items: center; }
+        .set-thumbs img { width: 48px; min-width: 0; flex: 0 1 48px; height: 34px; object-fit: cover; object-position: top; border-radius: 4px; background: #f7f9fa; }
+        .set-thumbs .img-fallback { min-width: 0; flex: 0 1 48px; width: 48px; height: 34px; font-size: 0.55rem; padding: 1px; }
+        .set-n { margin-left: auto; font-size: 0.75rem; font-weight: 800; color: white; background: #636e72; border-radius: 10px; padding: 2px 8px; flex-shrink: 0; }
+        .set-detail { background: white; border-radius: 18px; box-shadow: var(--shadow-hover); padding: 14px; margin-bottom: 16px; border: 3px solid var(--primary); }
+        .set-detail h3 { margin: 0 0 4px; }
+        .set-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .set-btn { border: none; border-radius: 14px; padding: 10px 16px; font-weight: 800; cursor: pointer; font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 0.95rem; box-shadow: var(--shadow); background: #f1f2f6; color: var(--text-color); }
+        .set-btn.main { background: var(--primary); color: white; }
+        .set-btn.warn { background: #ffe6e6; color: #c0392b; }
+        .set-words { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; margin-top: 8px; max-height: 40vh; overflow-y: auto; padding: 2px; }
+        .set-word { background: #f7f9fa; border-radius: 8px; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid #eee; position: relative; }
+        .set-word img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+        .set-word.pick { cursor: pointer; }
+        .set-word.pick.on { border-color: var(--accent-pink); background: #fff0f3; }
+        .set-word.del { cursor: pointer; }
+        .set-word.del::after { content: '✕'; position: absolute; top: 0; right: 0; background: rgba(214,48,49,0.85); color: white; font-size: 0.7rem; width: 18px; height: 18px; line-height: 18px; text-align: center; border-bottom-left-radius: 6px; }
+        .set-share { display: flex; gap: 6px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+        .set-share input { flex: 1 1 200px; min-width: 0; font-size: 0.8rem; padding: 8px; border-radius: 10px; border: 2px solid #dfe6e9; -webkit-user-select: text; user-select: text; }
+        .sets-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+
+        @page { size: A4 portrait; margin: 0; }
+        @page pdland { size: A4 landscape; margin: 0; }
+        @media print {
+            html, body { background: white !important; }
+            header, #overlay, #speaking-modal, #terms-modal { display: none !important; }
+            #main-container { max-width: none; padding: 0; margin: 0; min-height: 0; }
+            #main-container > :not(#print-view) { display: none !important; }
+            #print-view > :not(#print-pages) { display: none !important; }
+            #print-pages { display: block; padding: 0; zoom: 1 !important; }
+            /* ちょうど 297mm だと 端数で 白紙が 1まい ふえることがあるので ほんの少し ちいさく */
+            .pp-page { box-shadow: none; margin: 0; height: 296.5mm; break-after: page; page-break-after: always; }
+            .pp-page.land { height: 209.5mm; }
+            .pp-page.land { page: pdland; }
+            .pp-page:last-child { break-after: auto; page-break-after: auto; }
+        }
     </style>
 </head>
 <body>
@@ -548,6 +720,12 @@
         <div class="speech-entry-btn" onclick="openSpeechMenu()">
             <div class="bank-icon">🎤</div>
             <div class="bank-text"><div class="bank-title">My Speech</div><div class="bank-sub">えいごで はっぴょうを つくろう</div></div>
+        </div>
+
+        <div class="tool-entry-row">
+            <button class="tool-entry-btn" id="search-entry-btn" onclick="openSearchView()"><span class="ico">🔎</span><span>ことばを さがす<small>Search</small></span></button>
+            <button class="tool-entry-btn" id="sets-entry-btn" onclick="openSetsView()"><span class="ico">📚</span><span>単元セット<small>Unit Words</small></span></button>
+            <button class="tool-entry-btn" id="print-entry-btn" onclick="openPrintView()"><span class="ico">🖨</span><span>いんさつ<small>先生用・A4</small></span></button>
         </div>
 
         <div class="terms-link-area">
@@ -610,6 +788,7 @@
         <div id="header-area" style="text-align:center; margin-bottom:10px;">
             <h2 id="view-title" style="margin:0; font-size:1.5rem;">Title</h2>
             <button id="replay-btn" class="nav-btn hidden" style="margin-top:15px;" onclick="replayAudio()">🔊 もういちど聞く</button>
+            <button id="print-cat-btn" class="nav-btn hidden" style="margin-top:8px; background:#a29bfe;" onclick="printCurrentCategory()">🖨 このカテゴリーを いんさつ</button>
         </div>
         <div id="karuta-bar" class="scoreboard hidden">
             <div style="background:white; padding:8px 25px; border-radius:30px; font-weight:bold; box-shadow:var(--shadow);">のこり: <span id="k-left" style="color:var(--accent-purple); font-size:1.1rem;">0</span></div>
@@ -683,7 +862,7 @@
     <div id="bingo-view" class="hidden fade-in">
         <h2 id="bingo-title" style="text-align:center; color:var(--primary); font-family:'Fredoka One', cursive; margin:0 0 10px 0;">BINGO Setup</h2>
         <p id="bingo-guide" style="text-align:center; color:#636e72; font-weight:bold; font-size:0.9rem; margin-bottom:5px;">
-            右のカードを、左のマスへドラッグ(またはタップ)してね！<br>Drag & Drop items to the grid!
+            カードを えらんで マスを タップ(またはドラッグ)してね！<br>Drag & Drop items to the grid!
         </p>
         <div class="bingo-main-area">
             <div id="bingo-capture-area" class="bingo-left-pane"><div id="bingo-grid" class="bingo-grid"></div></div>
@@ -716,6 +895,7 @@
         </div>
         <div class="speech-reorder-hint" id="speech-reorder-hint">⠿ を ドラッグ、または ▲▼ ボタンで じゅんばんを かえられるよ</div>
         <div id="speech-dup-hint" class="speech-dup-hint" style="display:none"></div>
+        <div id="speech-undo" class="speech-undo" style="display:none"></div>
         <div id="speech-list"></div>
     </div>
 
@@ -754,7 +934,8 @@
     <div id="speech-present-view" class="hidden fade-in">
         <div class="present-stage">
             <div id="present-counter" class="present-counter">1 / 1</div>
-            <img id="present-img" class="present-img" src="" onerror="this.style.display='none'">
+            <button id="present-big-btn" class="present-big-btn" onclick="togglePresentBig()" title="大きく表示（電子黒板・プロジェクター）">⛶ 大きく</button>
+            <div id="present-imgs" class="present-imgs"></div>
             <div id="present-text" class="present-text"></div>
             <div class="present-nav">
                 <button id="present-prev" class="present-arrow" onclick="presentMove(-1)">◀</button>
@@ -764,6 +945,8 @@
             <div class="present-rec-row">
                 <button id="present-rec" class="present-rec-btn" onclick="presentToggleRec()">🎙 ろくおん</button>
                 <button id="present-mine" class="present-mine-btn" onclick="presentPlayMine()" style="display:none">▶ じぶんの声</button>
+                <button id="present-compare" class="present-mine-btn" onclick="presentCompare()" style="display:none" title="おてほん → じぶんの声 の じゅんに きく">🔁 くらべる</button>
+                <button id="present-prevrec" class="present-mine-btn" onclick="presentPlayPrev()" style="display:none" title="ひとつ まえに ろくおんした 声">⏪ まえの声</button>
             </div>
             <div class="present-hint">🔊 は おてほん。じぶんで 言ってから きいてみよう！</div>
             <div class="present-auto-row">
@@ -774,6 +957,63 @@
         <div style="text-align:center; margin-top:20px;">
             <button class="nav-btn" style="background:#b2bec3;" onclick="openSpeechMenu()">おわる</button>
         </div>
+    </div>
+
+    <div id="sets-view" class="hidden fade-in">
+        <h2 style="text-align:center; color:#e67e22; margin:0 0 6px;">📚 単元セット</h2>
+        <p style="text-align:center; color:#888; font-weight:bold; margin:0 0 10px; font-size:0.9rem;">単元の ことばを まとめた セットで、学ぶ・ゲーム・いんさつが できるよ</p>
+        <div id="sets-detail"></div>
+        <div class="sets-head">
+            <div class="pv-row" id="sets-tabs" style="margin:0;"></div>
+            <span style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="set-btn" onclick="importSetCode()">📥 URL・コードから よみこむ</button>
+                <button class="set-btn main" onclick="openSetEditor(null)">➕ セットを つくる</button>
+            </span>
+        </div>
+        <div id="sets-list" class="set-grid"></div>
+    </div>
+
+    <div id="search-view" class="hidden fade-in">
+        <h2 style="text-align:center; color:var(--primary); margin:0 0 4px;">🔎 ことばを さがす</h2>
+        <div class="search-box">
+            <input id="search-input" type="text" placeholder="えいごで さがす（れい: ap）" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button class="search-clear" onclick="clearSearch()" title="けす">✕</button>
+        </div>
+        <div class="search-meta">
+            <span id="search-count"></span>
+            <span style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button id="search-add-all" class="pv-chip" onclick="searchAddAllToPrint()">🖨 ぜんぶ いんさつに 入れる</button>
+                <button id="search-go-print" class="pv-chip active" onclick="openPrintView()">🖨 いんさつへ</button>
+            </span>
+        </div>
+        <div id="search-results" class="search-grid"></div>
+    </div>
+
+    <div id="print-view" class="hidden fade-in">
+        <h2 style="text-align:center; color:#6c5ce7; margin:0 0 10px;">🖨 いんさつ <small style="font-size:0.9rem; color:#888;">（先生用・A4）</small></h2>
+        <div class="pv-panel">
+            <div class="pv-step">① いんさつする ことば <span class="pv-count" id="pv-count">0語</span></div>
+            <div class="pv-row" id="pv-grades"></div>
+            <div class="pv-row" id="pv-cats"></div>
+            <div class="pv-row" id="pv-sources"></div>
+            <div class="pv-sel" id="pv-sel"></div>
+        </div>
+        <div class="pv-panel">
+            <div class="pv-step">② つくるもの</div>
+            <div class="pv-kind" id="pv-kind">
+                <button data-kind="cards">🃏 絵カード<small>1・4・8・16枚</small></button>
+                <button data-kind="karuta">🎴 かるた札<small>取り札・読み札</small></button>
+                <button data-kind="bingo">🎯 ビンゴ用紙<small>3×3〜5×5</small></button>
+                <button data-kind="list">📝 単語リスト<small>ワークシート</small></button>
+            </div>
+            <div id="pv-opts"></div>
+            <div class="pv-row"><span class="pv-label">タイトル</span><input id="pv-title" class="pv-input" type="text" maxlength="40" placeholder="（なしでもOK）"></div>
+        </div>
+        <div class="pv-actions">
+            <span id="pv-pages" style="font-weight:800; color:#636e72;"></span>
+            <button id="pv-print-btn" class="pv-print-btn" onclick="doPrint()">🖨 いんさつする</button>
+        </div>
+        <div id="print-pages"></div>
     </div>
 
     <div id="speaking-modal" class="hidden">
@@ -830,10 +1070,138 @@
 
 <script>
     // --- Data Definitions ---
-    const grade3Data = { "g3_u01": { "label_jp": "あいさつ", "label_en": "Greetings", "icon": "g3_unit1.jpg", "group": "grp-1", "items": ["Hello", "Hi", "Good morning", "Good afternoon", "Good evening", "Goodbye", "See you", "I am", "name"] }, "g3_u02": { "label_jp": "気持ち", "label_en": "Feelings", "icon": "g3_unit2.jpg", "group": "grp-2", "items": ["happy", "good", "fine", "hungry", "sleepy", "tired", "sad", "thank you", "great"] }, "g3_u03": { "label_jp": "数・ジャンケン", "label_en": "Numbers", "icon": "g3_unit3.jpg", "group": "grp-3", "items": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "rock", "scissors=scissors_janken", "paper"] }, "g3_u04": { "label_jp": "色", "label_en": "Colors", "icon": "g3_unit4.jpg", "group": "grp-4", "items": ["blue", "red", "green", "yellow", "pink", "orange=orange_color", "purple", "white", "black", "brown", "gold", "silver", "rainbow"] }, "g3_u05": { "label_jp": "食べ物・スポーツ", "label_en": "Food & Sports", "icon": "g3_unit5.jpg", "group": "grp-5", "items": ["soccer", "baseball", "basketball", "dodgeball", "swimming", "tennis", "apple", "orange=orange_fruit", "banana", "grape", "melon", "peach", "strawberry", "kiwi fruit", "ice cream", "steak", "sushi", "curry and rice", "hamburger", "pizza", "cake", "donut", "water", "sandwich", "chocolate"] }, "g3_u06": { "label_jp": "アルファベット(大文字)", "label_en": "Alphabet (ABC)", "icon": "g3_unit6.jpg", "group": "grp-1", "items": ["A=a_capital", "B=b_capital", "C=c_capital", "D=d_capital", "E=e_capital", "F=f_capital", "G=g_capital", "H=h_capital", "I=i_capital", "J=j_capital", "K=k_capital", "L=l_capital", "M=m_capital", "N=n_capital", "O=o_capital", "P=p_capital", "Q=q_capital", "R=r_capital", "S=s_capital", "T=t_capital", "U=u_capital", "V=v_capital", "W=w_capital", "X=x_capital", "Y=y_capital", "Z=z_capital"] }, "g3_u07": { "label_jp": "形・プレゼント", "label_en": "Shapes & Presents", "icon": "g3_unit7.jpg", "group": "grp-2", "items": ["circle", "triangle", "square", "rectangle", "star", "heart", "diamond", "card", "present"] }, "g3_u08": { "label_jp": "動物・体", "label_en": "Animals & Body", "icon": "g3_unit8.jpg", "group": "grp-3", "items": ["dog", "cat", "elephant", "lion", "rabbit", "panda", "monkey", "koala", "snake", "cow", "pig", "tiger", "bear", "mouse", "bird", "horse", "big", "small", "long", "short", "ear", "eye", "nose", "mouth", "tail", "leg", "body", "gorilla", "fox"] }, "g3_u09": { "label_jp": "物語", "label_en": "Story Characters", "icon": "g3_unit9.jpg", "group": "grp-4", "items": ["Momotaro", "dog", "monkey", "pheasant", "demon", "princess", "prince"] } };
-    const grade4Data = { "g4_u01": { "label_jp": "世界の国・あいさつ", "label_en": "Countries & Greetings", "icon": "g4_unit1.jpg", "group": "grp-1", "items": ["Japan", "America", "Australia", "Brazil", "China", "Korea", "Russia", "India", "France", "Hello", "Konnichiwa", "Nihao", "Bonjour", "Namaste", "Sawasdee"] }, "g4_u02": { "label_jp": "天気・遊び", "label_en": "Weather & Play", "icon": "g4_unit2.jpg", "group": "grp-2", "items": ["sunny", "cloudy", "rainy", "snowy", "play tag", "play cards", "play dodgeball", "jump rope", "windy"] }, "g4_u03": { "label_jp": "曜日", "label_en": "Days of the Week", "icon": "g4_unit3.jpg", "group": "grp-3", "items": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "school", "fun", "study", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] }, "g4_u04": { "label_jp": "時間", "label_en": "Time", "icon": "g4_unit4.jpg", "group": "grp-4", "items": ["one o'clock", "two o'clock", "three o'clock", "four o'clock", "five o'clock", "six o'clock", "seven o'clock", "eight o'clock", "nine o'clock", "ten o'clock", "eleven o'clock", "twelve o'clock", "AM", "PM", "breakfast time", "lunch time", "snack time", "dinner time", "bath time", "bed time", "wake up time"] }, "g4_u05": { "label_jp": "文房具", "label_en": "Stationery", "icon": "g4_unit5.jpg", "group": "grp-5", "items": ["pen", "pencil", "red pencil", "eraser", "ruler", "pencil case", "magnet", "marker", "notebook", "staples", "glue", "scissors", "crayon", "tape"] }, "g4_u06": { "label_jp": "アルファベット(小文字)", "label_en": "Alphabet (abc)", "icon": "g4_unit6.jpg", "group": "grp-1", "items": ["a=a_small", "b=b_small", "c=c_small", "d=d_small", "e=e_small", "f=f_small", "g=g_small", "h=h_small", "i=i_small", "j=j_small", "k=k_small", "l=l_small", "m=m_small", "n=n_small", "o=o_small", "p=p_small", "q=q_small", "r=r_small", "s=s_small", "t=t_small", "u=u_small", "v=v_small", "w=w_small", "x=x_small", "y=y_small", "z=z_small"] }, "g4_u07": { "label_jp": "ほしいもの", "label_en": "Vegetables & Food", "icon": "g4_unit7.jpg", "group": "grp-2", "items": ["potato", "tomato", "onion", "carrot", "green pepper", "corn", "mushroom", "ham", "sausage", "cheese", "tuna", "bacon", "pineapple", "cherry"] }, "g4_u08": { "label_jp": "学校・道案内", "label_en": "School & Directions", "icon": "g4_unit8.jpg", "group": "grp-3", "items": ["classroom", "library", "music room", "gym", "arts and crafts room", "science room", "computer room", "teachers' office", "school nurse's office", "school principal's office", "restroom", "entrance", "Go straight=go straight", "Turn right=turn right", "Turn left=turn left", "Stop=stop", "playground"] }, "g4_u09": { "label_jp": "一日の生活", "label_en": "My Day", "icon": "g4_unit9.jpg", "group": "grp-4", "items": ["get up", "wash my face", "eat breakfast", "go to school", "study", "eat lunch", "go home", "eat dinner", "take a bath", "go to bed", "every day"] } };
-    const grade5Data = { c01: { label_jp: "今の気持ち", label_en: "Feelings", icon: "cat_feelings.jpg", group: "grp-1", items: ["fine", "happy", "good", "great", "sleepy", "tired", "hungry", "thirsty", "sad", "angry", "excited", "nervous", "busy", "scared"] }, c18: { label_jp: "自分の性格", label_en: "Personality", icon: "cat_personality.jpg", group: "grp-1", items: ["active", "brave", "cool=cool_nice", "famous", "friendly", "kind", "strong", "cheerful", "funny", "smart", "shy"] }, c14: { label_jp: "好きな教科", label_en: "Subject", icon: "cat_subject.jpg", group: "grp-4", items: ["Japanese", "English", "math", "science", "social studies", "music", "P.E.=PE", "calligraphy", "arts and crafts", "home economics", "moral education", "the period for integrated study=integrated_study"] }, c15: { label_jp: "得意なこと・動作", label_en: "Abilities / Actions", icon: "cat_actions.jpg", group: "grp-5", items: ["sing well", "cook", "swim", "run fast", "dance", "jump rope", "do kendama", "play soccer", "play basketball", "play baseball", "play volleyball", "play table tennis", "play dodgeball", "play badminton", "play the piano", "play the recorder", "play the guitar", "draw pictures", "ride a unicycle"] }, c17: { label_jp: "将来の仕事", label_en: "Job", icon: "cat_job.jpg", group: "grp-4", items: ["actor", "comedian", "singer", "artist", "athlete", "baseball player", "tennis player", "figure skater", "chef", "baker", "farmer", "florist", "teacher", "journalist", "designer", "robot creator", "vet", "dentist", "nurse", "doctor", "astronaut", "firefighter", "zookeeper", "YouTuber", "game creator"] }, c13: { label_jp: "一週間の曜日", label_en: "Days", icon: "cat_days.jpg", group: "grp-1", items: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] }, c11: { label_jp: "一年間の月", label_en: "Months", icon: "cat_months.jpg", group: "grp-1", items: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] }, c25: { label_jp: "数字（0〜100）", label_en: "Number", icon: "cat_numbers.jpg", group: "grp-5", items: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "one hundred"] }, c12: { label_jp: "持ち物・学用品", label_en: "Personal Items", icon: "cat_items.jpg", group: "grp-4", items: ["pen", "pencil", "eraser", "pencil case", "computer", "tablet", "glue", "ruler", "scissors", "notebook", "card", "cup", "clock", "watch=watch_item", "ball", "racket", "bed", "desk", "chair", "cap", "hat", "shoes", "pants", "glasses", "bag", "T-shirt", "sweater", "smartphone", "calendar", "balloon", "P.E.=PE"] }, c03: { label_jp: "いろいろな色と形", label_en: "Color, Shape", icon: "cat_color.jpg", group: "grp-5", items: ["red", "blue", "green", "yellow", "pink", "white", "orange=orange_color", "purple", "black", "brown", "gray", "circle", "triangle", "cross", "heart", "square", "rectangle", "star", "diamond"] }, c04: { label_jp: "スポーツの種類", label_en: "Sport", icon: "cat_sport.jpg", group: "grp-5", items: ["baseball", "basketball", "dodgeball", "volleyball", "soccer", "swimming", "table tennis", "tennis", "badminton", "dancing", "skiing"] }, c05: { label_jp: "動物の名前", label_en: "Animal", icon: "cat_animal.jpg", group: "grp-2", items: ["cat", "dog", "rabbit", "hamster", "tiger", "bear", "horse"] }, c06: { label_jp: "野菜と果物", label_en: "Fruit, Vegetable", icon: "cat_fruit.jpg", group: "grp-3", items: ["apple", "banana", "strawberry", "grapes", "peach", "melon", "pineapple", "persimmon", "watermelon", "Japanese pear", "potato", "carrot", "onion", "cabbage", "tomato", "mushroom", "green pepper", "cucumber", "corn", "spinach", "eggplant", "orange=orange_fruit"] }, c08: { label_jp: "いろいろな料理", label_en: "Food", icon: "cat_food.jpg", group: "grp-3", items: ["pizza", "steak", "hamburger", "spaghetti", "sandwich", "French fries", "omelet", "rice", "rice ball", "curry and rice", "rice cake", "fried rice", "fried chicken", "grilled fish", "miso soup", "noodles", "soup", "salad", "bread", "sausage", "ramen", "hot pot"] }, c07: { label_jp: "料理の材料", label_en: "Ingredients", icon: "cat_ingredients.jpg", group: "grp-3", items: ["beef", "pork", "chicken", "egg", "octopus", "crab", "squid", "seaweed", "cheese", "bacon", "shrimp", "salmon"] }, c09: { label_jp: "飲み物とデザート", label_en: "Drink, Dessert", icon: "cat_drink.jpg", group: "grp-3", items: ["milk", "orange juice", "soda", "tea", "green tea", "coffee", "water", "cake", "ice cream", "pudding", "yogurt"] }, c10: { label_jp: "食べ物の味", label_en: "Taste, Texture", icon: "cat_taste.jpg", group: "grp-3", items: ["delicious", "sweet", "bitter", "sour", "salty", "spicy", "soft", "hard"] }, c19: { label_jp: "町の施設", label_en: "Town", icon: "cat_town.jpg", group: "grp-4", items: ["house", "school", "bookstore", "station", "library", "post office", "fire station", "police station", "hospital", "city hall", "restaurant", "flower shop", "supermarket", "bus stop", "park", "stadium", "gym", "zoo", "aquarium", "museum", "temple", "shrine", "castle", "garden", "convenience store", "amusement park"] }, c21: { label_jp: "道案内と場所", label_en: "Directions", icon: "cat_directions.jpg", group: "grp-5", items: ["on", "in", "under", "by", "go straight", "turn right", "turn left", "stop", "corner", "block"] }, c02: { label_jp: "今日の天気", label_en: "Weather", icon: "cat_weather.jpg", group: "grp-2", items: ["sunny", "rainy", "cloudy", "snowy", "hot", "cold", "warm", "cool=cool_weather"] }, c20: { label_jp: "身近な自然", label_en: "Nature", icon: "cat_nature.jpg", group: "grp-2", items: ["sea", "beach", "river", "mountain", "lake", "pond", "forest", "island", "waterfall", "tree", "flower", "cherry blossoms", "sun", "sunrise", "sunset", "rainbow", "stars", "hot spring", "autumn leaves"] }, c16: { label_jp: "家族や友達", label_en: "People", icon: "cat_people.jpg", group: "grp-4", items: ["grandmother", "grandfather", "mother", "father", "brother", "sister", "me", "friend", "neighbor"] }, c23: { label_jp: "物の様子", label_en: "State", icon: "cat_state.jpg", group: "grp-1", items: ["big", "small", "old", "new", "long", "short", "cool=cool_nice", "beautiful", "cute", "popular", "fresh"] }, c24: { label_jp: "感じたこと", label_en: "Impressions", icon: "cat_impressions.jpg", group: "grp-1", items: ["nice", "good", "great", "wonderful", "fun", "exciting", "interesting"] } };
-    const grade6Data = { g01: { label_jp: "世界の国々", label_en: "Country", icon: "cat_country.jpg", group: "grp-5", items: ["Australia", "Azerbaijan", "Brazil", "Canada", "Chile", "China", "Egypt", "Finland", "France", "Germany", "India", "Italy", "Japan", "Kenya", "Korea", "New Zealand", "Norway", "Peru", "Russia", "Saudi Arabia", "South Africa", "Thailand", "the Maldives", "the Philippines", "the U.K.=the_UK", "the U.S.=the_US"] }, g13: { label_jp: "中学校の部活動", label_en: "Club Activity", icon: "cat_club.jpg", group: "grp-4", items: ["baseball team", "basketball team", "volleyball team", "soccer team", "tennis team", "track team", "art club", "computer club", "drama club", "dance club", "kendo club", "newspaper club", "science club", "brass band", "chorus", "table tennis team"] }, g14: { label_jp: "中学校の教科", label_en: "Subject", icon: "cat_subject.jpg", group: "grp-4", items: ["Japanese", "English", "math", "science", "social studies", "music", "P.E.=PE", "calligraphy", "arts and crafts", "home economics", "moral education"] }, g15: { label_jp: "あこがれの職業", label_en: "Job", icon: "cat_job.jpg", group: "grp-4", items: ["actor", "voice actor", "artist", "manga artist", "baseball player", "soccer player", "teacher", "nursery teacher", "journalist", "chef", "farmer", "florist", "hair stylist", "designer", "robot creator", "pharmacist", "vet", "dentist", "nurse", "doctor", "astronaut", "firefighter", "zookeeper"] }, g16: { label_jp: "学校の行事", label_en: "School Events", icon: "cat_school_events.jpg", group: "grp-1", items: ["entrance ceremony", "art festival", "drama festival", "music festival", "sports day", "volunteer day", "camping trip", "field trip", "school trip", "swimming meet", "graduation ceremony"] }, g05: { label_jp: "季節のイベント", label_en: "Seasonal Events", icon: "cat_events.jpg", group: "grp-1", items: ["hanami", "the Doll Festival", "Children's Day", "the Star Festival", "a summer festival", "a fireworks festival", "tsukimi", "momijigari", "shichi-go-san", "oshogatsu", "setsubun", "a snow festival", "Japanese food", "Japanese sweets", "matcha", "hot spring"] }, g08: { label_jp: "毎日の生活習慣", label_en: "Daily Routine", icon: "cat_routine.jpg", group: "grp-3", items: ["get up", "eat breakfast", "brush my teeth", "take out the garbage", "leave my house", "go to school", "eat lunch", "go home", "clean my room", "do my homework", "play with my friends", "watch TV", "walk the dog", "cook dinner", "set the table", "eat dinner", "clear the table", "wash the dishes", "clean the bath", "take a bath", "go to bed"] }, g07: { label_jp: "時間の表現と頻度", label_en: "Time, Frequency", icon: "cat_frequency.jpg", group: "grp-3", items: ["morning", "afternoon", "evening", "night", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "at 5:00=at 5_00", "at 10:30=at 10_30", "always", "usually", "sometimes", "never"] }, g06: { label_jp: "過去の動作", label_en: "Actions (Past)", icon: "cat_past.jpg", group: "grp-5", items: ["see", "saw", "eat", "ate", "go", "went", "enjoy", "enjoyed", "visit", "visited", "make", "made", "talk", "talked", "sing", "sang", "cook", "cooked", "watch=watch_action", "watched", "play", "played", "practice", "practiced", "try", "tried", "wash", "washed", "walk", "walked"] }, g06b: { label_jp: "いろいろな動作", label_en: "Actions (Verbs)", icon: "cat_actions_g6.jpg", group: "grp-5", items: ["like", "love", "have", "want", "buy", "clean", "climb", "dance", "draw", "drink", "fly", "help", "jump", "listen", "read", "run", "stand up", "sit down", "speak", "study", "swim", "walk", "write"] }, g02: { label_jp: "得意なこと", label_en: "Things you are good at", icon: "cat_skills.jpg", group: "grp-1", items: ["singing", "cooking", "swimming", "running", "dancing", "fishing", "sports", "kendama", "sewing", "jumping rope", "riding a unicycle", "drawing pictures", "making sweets", "playing the piano", "playing the recorder", "playing video games"] }, g11: { label_jp: "いろいろな生き物", label_en: "Living Things", icon: "cat_living.jpg", group: "grp-2", items: ["bear", "cat", "chimpanzee", "cow", "dog", "elephant", "giraffe", "gorilla", "hamster", "hippo", "horse", "kangaroo", "koala", "lion", "monkey", "mouse", "orangutan", "panda", "pig", "polar bear", "rabbit", "red panda", "tiger", "zebra", "bird", "eagle", "owl", "penguin", "caterpillar", "grasshopper", "frog", "dolphin", "dugong", "fish", "jellyfish", "sea turtle", "seal", "shark", "whale"] }, g10: { label_jp: "世界の自然環境", label_en: "Nature", icon: "cat_nature_g6.jpg", group: "grp-2", items: ["sea", "beach", "mountain", "forest", "rain forest", "desert", "savanna", "lake", "pond", "river", "waterfall", "hot spring", "sky", "sun", "stars", "tree", "nuts", "leaves", "grass", "flower", "fruits", "bugs", "seaweed", "water"] }, g12: { label_jp: "体と特徴", label_en: "Body", icon: "cat_body.jpg", group: "grp-4", items: ["head", "neck", "shoulder", "hand", "leg", "eye", "nose", "mouth", "ear", "tail", "fur", "wing", "feather", "shell", "horn"] }, g09: { label_jp: "町にある建物", label_en: "Town", icon: "cat_town_g6.jpg", group: "grp-4", items: ["house", "school", "bookstore", "station", "library", "hospital", "fire station", "police station", "supermarket", "flower shop", "shrine", "temple", "restaurant", "park", "stadium", "gym", "zoo", "aquarium", "museum", "castle", "junior high school", "swimming pool", "department store", "amusement park"] }, g03: { label_jp: "四季の季節", label_en: "Season", icon: "cat_season.jpg", group: "grp-2", items: ["spring", "summer", "fall", "winter"] }, g04: { label_jp: "月（1月〜12月）", label_en: "Month, Date", icon: "cat_months.jpg", group: "grp-1", items: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] }, g19: { label_jp: "大きな数字", label_en: "Number", icon: "cat_numbers.jpg", group: "grp-5", items: ["zero", "one", "two", "twenty", "twenty-one", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "one hundred", "one hundred and one", "two hundred"] }, g17: { label_jp: "様子を表す言葉", label_en: "State", icon: "cat_state.jpg", group: "grp-1", items: ["big", "small", "old", "new", "long", "short", "cool=cool_nice", "beautiful", "cute", "popular", "fresh"] }, g18: { label_jp: "思い出の感想", label_en: "Impressions", icon: "cat_impressions.jpg", group: "grp-1", items: ["nice", "good", "great", "wonderful", "fun", "exciting", "interesting"] } };
+    const grade3Data = {
+        g3_u01: { label_jp: "あいさつ", label_en: "Greetings", icon: "g3_unit1.jpg", group: "grp-1",
+            items: ["Hello", "Hi", "Good morning", "Good afternoon", "Good evening", "Goodbye", "See you", "I am", "name"] },
+        g3_u02: { label_jp: "気持ち", label_en: "Feelings", icon: "g3_unit2.jpg", group: "grp-2",
+            items: ["happy", "good", "fine", "hungry", "sleepy", "tired", "sad", "thank you", "great"] },
+        g3_u03: { label_jp: "数・ジャンケン", label_en: "Numbers", icon: "g3_unit3.jpg", group: "grp-3",
+            items: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "rock", "scissors=scissors_janken", "paper"] },
+        g3_u04: { label_jp: "色", label_en: "Colors", icon: "g3_unit4.jpg", group: "grp-4",
+            items: ["blue", "red", "green", "yellow", "pink", "orange=orange_color", "purple", "white", "black", "brown", "gold", "silver", "rainbow"] },
+        g3_u05: { label_jp: "食べ物・スポーツ", label_en: "Food & Sports", icon: "g3_unit5.jpg", group: "grp-5",
+            items: ["soccer", "baseball", "basketball", "dodgeball", "swimming", "tennis", "apple", "orange=orange_fruit", "banana", "grape", "melon", "peach", "strawberry", "kiwi fruit", "ice cream", "steak", "sushi", "curry and rice", "hamburger", "pizza", "cake", "donut", "water", "sandwich", "chocolate"] },
+        g3_u06: { label_jp: "アルファベット(大文字)", label_en: "Alphabet (ABC)", icon: "g3_unit6.jpg", group: "grp-1",
+            items: ["A=a_capital", "B=b_capital", "C=c_capital", "D=d_capital", "E=e_capital", "F=f_capital", "G=g_capital", "H=h_capital", "I=i_capital", "J=j_capital", "K=k_capital", "L=l_capital", "M=m_capital", "N=n_capital", "O=o_capital", "P=p_capital", "Q=q_capital", "R=r_capital", "S=s_capital", "T=t_capital", "U=u_capital", "V=v_capital", "W=w_capital", "X=x_capital", "Y=y_capital", "Z=z_capital"] },
+        g3_u07: { label_jp: "形・プレゼント", label_en: "Shapes & Presents", icon: "g3_unit7.jpg", group: "grp-2",
+            items: ["circle", "triangle", "square", "rectangle", "star", "heart", "diamond", "card", "present"] },
+        g3_u08: { label_jp: "動物・体", label_en: "Animals & Body", icon: "g3_unit8.jpg", group: "grp-3",
+            items: ["dog", "cat", "elephant", "lion", "rabbit", "panda", "monkey", "koala", "snake", "cow", "pig", "tiger", "bear", "mouse", "bird", "horse", "big", "small", "long", "short", "ear", "eye", "nose", "mouth", "tail", "leg", "body", "gorilla", "fox"] },
+        g3_u09: { label_jp: "物語", label_en: "Story Characters", icon: "g3_unit9.jpg", group: "grp-4",
+            items: ["Momotaro", "dog", "monkey", "pheasant", "demon", "princess", "prince"] }
+    };
+    const grade4Data = {
+        g4_u01: { label_jp: "世界の国・あいさつ", label_en: "Countries & Greetings", icon: "g4_unit1.jpg", group: "grp-1",
+            items: ["Japan", "America", "Australia", "Brazil", "China", "Korea", "Russia", "India", "France", "Hello", "Konnichiwa", "Nihao", "Bonjour", "Namaste", "Sawasdee"] },
+        g4_u02: { label_jp: "天気・遊び", label_en: "Weather & Play", icon: "g4_unit2.jpg", group: "grp-2",
+            items: ["sunny", "cloudy", "rainy", "snowy", "play tag", "play cards", "play dodgeball", "jump rope", "windy"] },
+        g4_u03: { label_jp: "曜日", label_en: "Days of the Week", icon: "g4_unit3.jpg", group: "grp-3",
+            items: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "school", "fun", "study", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] },
+        g4_u04: { label_jp: "時間", label_en: "Time", icon: "g4_unit4.jpg", group: "grp-4",
+            items: ["one o'clock", "two o'clock", "three o'clock", "four o'clock", "five o'clock", "six o'clock", "seven o'clock", "eight o'clock", "nine o'clock", "ten o'clock", "eleven o'clock", "twelve o'clock", "AM", "PM", "breakfast time", "lunch time", "snack time", "dinner time", "bath time", "bed time", "wake up time"] },
+        g4_u05: { label_jp: "文房具", label_en: "Stationery", icon: "g4_unit5.jpg", group: "grp-5",
+            items: ["pen", "pencil", "red pencil", "eraser", "ruler", "pencil case", "magnet", "marker", "notebook", "staples", "glue", "scissors", "crayon", "tape"] },
+        g4_u06: { label_jp: "アルファベット(小文字)", label_en: "Alphabet (abc)", icon: "g4_unit6.jpg", group: "grp-1",
+            items: ["a=a_small", "b=b_small", "c=c_small", "d=d_small", "e=e_small", "f=f_small", "g=g_small", "h=h_small", "i=i_small", "j=j_small", "k=k_small", "l=l_small", "m=m_small", "n=n_small", "o=o_small", "p=p_small", "q=q_small", "r=r_small", "s=s_small", "t=t_small", "u=u_small", "v=v_small", "w=w_small", "x=x_small", "y=y_small", "z=z_small"] },
+        g4_u07: { label_jp: "ほしいもの", label_en: "Vegetables & Food", icon: "g4_unit7.jpg", group: "grp-2",
+            items: ["potato", "tomato", "onion", "carrot", "green pepper", "corn", "mushroom", "ham", "sausage", "cheese", "tuna", "bacon", "pineapple", "cherry"] },
+        g4_u08: { label_jp: "学校・道案内", label_en: "School & Directions", icon: "g4_unit8.jpg", group: "grp-3",
+            items: ["classroom", "library", "music room", "gym", "arts and crafts room", "science room", "computer room", "teachers' office", "school nurse's office", "school principal's office", "restroom", "entrance", "Go straight=go straight", "Turn right=turn right", "Turn left=turn left", "Stop=stop", "playground"] },
+        g4_u09: { label_jp: "一日の生活", label_en: "My Day", icon: "g4_unit9.jpg", group: "grp-4",
+            items: ["get up", "wash my face", "eat breakfast", "go to school", "study", "eat lunch", "go home", "eat dinner", "take a bath", "go to bed", "every day"] }
+    };
+    const grade5Data = {
+        c01: { label_jp: "今の気持ち", label_en: "Feelings", icon: "cat_feelings.jpg", group: "grp-1",
+            items: ["fine", "happy", "good", "great", "sleepy", "tired", "hungry", "thirsty", "sad", "angry", "excited", "nervous", "busy", "scared"] },
+        c18: { label_jp: "自分の性格", label_en: "Personality", icon: "cat_personality.jpg", group: "grp-1",
+            items: ["active", "brave", "cool=cool_nice", "famous", "friendly", "kind", "strong", "cheerful", "funny", "smart", "shy"] },
+        c14: { label_jp: "好きな教科", label_en: "Subject", icon: "cat_subject.jpg", group: "grp-4",
+            items: ["Japanese", "English", "math", "science", "social studies", "music", "P.E.=PE", "calligraphy", "arts and crafts", "home economics", "moral education", "the period for integrated study=integrated_study"] },
+        c15: { label_jp: "得意なこと・動作", label_en: "Abilities / Actions", icon: "cat_actions.jpg", group: "grp-5",
+            items: ["sing well", "cook", "swim", "run fast", "dance", "jump rope", "do kendama", "play soccer", "play basketball", "play baseball", "play volleyball", "play table tennis", "play dodgeball", "play badminton", "play the piano", "play the recorder", "play the guitar", "draw pictures", "ride a unicycle"] },
+        c17: { label_jp: "将来の仕事", label_en: "Job", icon: "cat_job.jpg", group: "grp-4",
+            items: ["actor", "comedian", "singer", "artist", "athlete", "baseball player", "tennis player", "figure skater", "chef", "baker", "farmer", "florist", "teacher", "journalist", "designer", "robot creator", "vet", "dentist", "nurse", "doctor", "astronaut", "firefighter", "zookeeper", "YouTuber", "game creator"] },
+        c13: { label_jp: "一週間の曜日", label_en: "Days", icon: "cat_days.jpg", group: "grp-1",
+            items: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] },
+        c11: { label_jp: "一年間の月", label_en: "Months", icon: "cat_months.jpg", group: "grp-1",
+            items: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] },
+        c25: { label_jp: "数字（0〜100）", label_en: "Number", icon: "cat_numbers.jpg", group: "grp-5",
+            items: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "one hundred"] },
+        c12: { label_jp: "持ち物・学用品", label_en: "Personal Items", icon: "cat_items.jpg", group: "grp-4",
+            items: ["pen", "pencil", "eraser", "pencil case", "computer", "tablet", "glue", "ruler", "scissors", "notebook", "card", "cup", "clock", "watch=watch_item", "ball", "racket", "bed", "desk", "chair", "cap", "hat", "shoes", "pants", "glasses", "bag", "T-shirt", "sweater", "smartphone", "calendar", "balloon", "P.E.=PE"] },
+        c03: { label_jp: "いろいろな色と形", label_en: "Color, Shape", icon: "cat_color.jpg", group: "grp-5",
+            items: ["red", "blue", "green", "yellow", "pink", "white", "orange=orange_color", "purple", "black", "brown", "gray", "circle", "triangle", "cross", "heart", "square", "rectangle", "star", "diamond"] },
+        c04: { label_jp: "スポーツの種類", label_en: "Sport", icon: "cat_sport.jpg", group: "grp-5",
+            items: ["baseball", "basketball", "dodgeball", "volleyball", "soccer", "swimming", "table tennis", "tennis", "badminton", "dancing", "skiing"] },
+        c05: { label_jp: "動物の名前", label_en: "Animal", icon: "cat_animal.jpg", group: "grp-2",
+            items: ["cat", "dog", "rabbit", "hamster", "tiger", "bear", "horse"] },
+        c06: { label_jp: "野菜と果物", label_en: "Fruit, Vegetable", icon: "cat_fruit.jpg", group: "grp-3",
+            items: ["apple", "banana", "strawberry", "grapes", "peach", "melon", "pineapple", "persimmon", "watermelon", "Japanese pear", "potato", "carrot", "onion", "cabbage", "tomato", "mushroom", "green pepper", "cucumber", "corn", "spinach", "eggplant", "orange=orange_fruit"] },
+        c08: { label_jp: "いろいろな料理", label_en: "Food", icon: "cat_food.jpg", group: "grp-3",
+            items: ["pizza", "steak", "hamburger", "spaghetti", "sandwich", "French fries", "omelet", "rice", "rice ball", "curry and rice", "rice cake", "fried rice", "fried chicken", "grilled fish", "miso soup", "noodles", "soup", "salad", "bread", "sausage", "ramen", "hot pot"] },
+        c07: { label_jp: "料理の材料", label_en: "Ingredients", icon: "cat_ingredients.jpg", group: "grp-3",
+            items: ["beef", "pork", "chicken", "egg", "octopus", "crab", "squid", "seaweed", "cheese", "bacon", "shrimp", "salmon"] },
+        c09: { label_jp: "飲み物とデザート", label_en: "Drink, Dessert", icon: "cat_drink.jpg", group: "grp-3",
+            items: ["milk", "orange juice", "soda", "tea", "green tea", "coffee", "water", "cake", "ice cream", "pudding", "yogurt"] },
+        c10: { label_jp: "食べ物の味", label_en: "Taste, Texture", icon: "cat_taste.jpg", group: "grp-3",
+            items: ["delicious", "sweet", "bitter", "sour", "salty", "spicy", "soft", "hard"] },
+        c19: { label_jp: "町の施設", label_en: "Town", icon: "cat_town.jpg", group: "grp-4",
+            items: ["house", "school", "bookstore", "station", "library", "post office", "fire station", "police station", "hospital", "city hall", "restaurant", "flower shop", "supermarket", "bus stop", "park", "stadium", "gym", "zoo", "aquarium", "museum", "temple", "shrine", "castle", "garden", "convenience store", "amusement park"] },
+        c21: { label_jp: "道案内と場所", label_en: "Directions", icon: "cat_directions.jpg", group: "grp-5",
+            items: ["on", "in", "under", "by", "go straight", "turn right", "turn left", "stop", "corner", "block"] },
+        c02: { label_jp: "今日の天気", label_en: "Weather", icon: "cat_weather.jpg", group: "grp-2",
+            items: ["sunny", "rainy", "cloudy", "snowy", "hot", "cold", "warm", "cool=cool_weather"] },
+        c20: { label_jp: "身近な自然", label_en: "Nature", icon: "cat_nature.jpg", group: "grp-2",
+            items: ["sea", "beach", "river", "mountain", "lake", "pond", "forest", "island", "waterfall", "tree", "flower", "cherry blossoms", "sun", "sunrise", "sunset", "rainbow", "stars", "hot spring", "autumn leaves"] },
+        c16: { label_jp: "家族や友達", label_en: "People", icon: "cat_people.jpg", group: "grp-4",
+            items: ["grandmother", "grandfather", "mother", "father", "brother", "sister", "me", "friend", "neighbor"] },
+        c23: { label_jp: "物の様子", label_en: "State", icon: "cat_state.jpg", group: "grp-1",
+            items: ["big", "small", "old", "new", "long", "short", "cool=cool_nice", "beautiful", "cute", "popular", "fresh"] },
+        c24: { label_jp: "感じたこと", label_en: "Impressions", icon: "cat_impressions.jpg", group: "grp-1",
+            items: ["nice", "good", "great", "wonderful", "fun", "exciting", "interesting"] }
+    };
+    const grade6Data = {
+        g01: { label_jp: "世界の国々", label_en: "Country", icon: "cat_country.jpg", group: "grp-5",
+            items: ["Australia", "Azerbaijan", "Brazil", "Canada", "Chile", "China", "Egypt", "Finland", "France", "Germany", "India", "Italy", "Japan", "Kenya", "Korea", "New Zealand", "Norway", "Peru", "Russia", "Saudi Arabia", "South Africa", "Thailand", "the Maldives", "the Philippines", "the U.K.=the_UK", "the U.S.=the_US"] },
+        g13: { label_jp: "中学校の部活動", label_en: "Club Activity", icon: "cat_club.jpg", group: "grp-4",
+            items: ["baseball team", "basketball team", "volleyball team", "soccer team", "tennis team", "track team", "art club", "computer club", "drama club", "dance club", "kendo club", "newspaper club", "science club", "brass band", "chorus", "table tennis team"] },
+        g14: { label_jp: "中学校の教科", label_en: "Subject", icon: "cat_subject.jpg", group: "grp-4",
+            items: ["Japanese", "English", "math", "science", "social studies", "music", "P.E.=PE", "calligraphy", "arts and crafts", "home economics", "moral education"] },
+        g15: { label_jp: "あこがれの職業", label_en: "Job", icon: "cat_job.jpg", group: "grp-4",
+            items: ["actor", "voice actor", "artist", "manga artist", "baseball player", "soccer player", "teacher", "nursery teacher", "journalist", "chef", "farmer", "florist", "hair stylist", "designer", "robot creator", "pharmacist", "vet", "dentist", "nurse", "doctor", "astronaut", "firefighter", "zookeeper"] },
+        g16: { label_jp: "学校の行事", label_en: "School Events", icon: "cat_school_events.jpg", group: "grp-1",
+            items: ["entrance ceremony", "art festival", "drama festival", "music festival", "sports day", "volunteer day", "camping trip", "field trip", "school trip", "swimming meet", "graduation ceremony"] },
+        g05: { label_jp: "季節のイベント", label_en: "Seasonal Events", icon: "cat_events.jpg", group: "grp-1",
+            items: ["hanami", "the Doll Festival", "Children's Day", "the Star Festival", "a summer festival", "a fireworks festival", "tsukimi", "momijigari", "shichi-go-san", "oshogatsu", "setsubun", "a snow festival", "Japanese food", "Japanese sweets", "matcha", "hot spring"] },
+        g08: { label_jp: "毎日の生活習慣", label_en: "Daily Routine", icon: "cat_routine.jpg", group: "grp-3",
+            items: ["get up", "eat breakfast", "brush my teeth", "take out the garbage", "leave my house", "go to school", "eat lunch", "go home", "clean my room", "do my homework", "play with my friends", "watch TV", "walk the dog", "cook dinner", "set the table", "eat dinner", "clear the table", "wash the dishes", "clean the bath", "take a bath", "go to bed"] },
+        g07: { label_jp: "時間の表現と頻度", label_en: "Time, Frequency", icon: "cat_frequency.jpg", group: "grp-3",
+            items: ["morning", "afternoon", "evening", "night", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "at 5:00=at 5_00", "at 10:30=at 10_30", "always", "usually", "sometimes", "never"] },
+        g06: { label_jp: "過去の動作", label_en: "Actions (Past)", icon: "cat_past.jpg", group: "grp-5",
+            items: ["see", "saw", "eat", "ate", "go", "went", "enjoy", "enjoyed", "visit", "visited", "make", "made", "talk", "talked", "sing", "sang", "cook", "cooked", "watch=watch_action", "watched", "play", "played", "practice", "practiced", "try", "tried", "wash", "washed", "walk", "walked"] },
+        g06b: { label_jp: "いろいろな動作", label_en: "Actions (Verbs)", icon: "cat_actions_g6.jpg", group: "grp-5",
+            items: ["like", "love", "have", "want", "buy", "clean", "climb", "dance", "draw", "drink", "fly", "help", "jump", "listen", "read", "run", "stand up", "sit down", "speak", "study", "swim", "walk", "write"] },
+        g02: { label_jp: "得意なこと", label_en: "Things you are good at", icon: "cat_skills.jpg", group: "grp-1",
+            items: ["singing", "cooking", "swimming", "running", "dancing", "fishing", "sports", "kendama", "sewing", "jumping rope", "riding a unicycle", "drawing pictures", "making sweets", "playing the piano", "playing the recorder", "playing video games"] },
+        g11: { label_jp: "いろいろな生き物", label_en: "Living Things", icon: "cat_living.jpg", group: "grp-2",
+            items: ["bear", "cat", "chimpanzee", "cow", "dog", "elephant", "giraffe", "gorilla", "hamster", "hippo", "horse", "kangaroo", "koala", "lion", "monkey", "mouse", "orangutan", "panda", "pig", "polar bear", "rabbit", "red panda", "tiger", "zebra", "bird", "eagle", "owl", "penguin", "caterpillar", "grasshopper", "frog", "dolphin", "dugong", "fish", "jellyfish", "sea turtle", "seal", "shark", "whale"] },
+        g10: { label_jp: "世界の自然環境", label_en: "Nature", icon: "cat_nature_g6.jpg", group: "grp-2",
+            items: ["sea", "beach", "mountain", "forest", "rain forest", "desert", "savanna", "lake", "pond", "river", "waterfall", "hot spring", "sky", "sun", "stars", "tree", "nuts", "leaves", "grass", "flower", "fruits", "bugs", "seaweed", "water"] },
+        g12: { label_jp: "体と特徴", label_en: "Body", icon: "cat_body.jpg", group: "grp-4",
+            items: ["head", "neck", "shoulder", "hand", "leg", "eye", "nose", "mouth", "ear", "tail", "fur", "wing", "feather", "shell", "horn"] },
+        g09: { label_jp: "町にある建物", label_en: "Town", icon: "cat_town_g6.jpg", group: "grp-4",
+            items: ["house", "school", "bookstore", "station", "library", "hospital", "fire station", "police station", "supermarket", "flower shop", "shrine", "temple", "restaurant", "park", "stadium", "gym", "zoo", "aquarium", "museum", "castle", "junior high school", "swimming pool", "department store", "amusement park"] },
+        g03: { label_jp: "四季の季節", label_en: "Season", icon: "cat_season.jpg", group: "grp-2",
+            items: ["spring", "summer", "fall", "winter"] },
+        g04: { label_jp: "月（1月〜12月）", label_en: "Month, Date", icon: "cat_months.jpg", group: "grp-1",
+            items: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] },
+        g19: { label_jp: "大きな数字", label_en: "Number", icon: "cat_numbers.jpg", group: "grp-5",
+            items: ["zero", "one", "two", "twenty", "twenty-one", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "one hundred", "one hundred and one", "two hundred"] },
+        g17: { label_jp: "様子を表す言葉", label_en: "State", icon: "cat_state.jpg", group: "grp-1",
+            items: ["big", "small", "old", "new", "long", "short", "cool=cool_nice", "beautiful", "cute", "popular", "fresh"] },
+        g18: { label_jp: "思い出の感想", label_en: "Impressions", icon: "cat_impressions.jpg", group: "grp-1",
+            items: ["nice", "good", "great", "wonderful", "fun", "exciting", "interesting"] }
+    };
 
     const allData = { grade3: grade3Data, grade4: grade4Data, grade5: grade5Data, grade6: grade6Data };
 
@@ -1026,20 +1394,39 @@
         }
     }
 
+    // 学年えらび いがいの 画面(ビュー)。goTop / goHome で まとめて かくす
+    const SCREEN_VIEWS = ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'home-view',
+        'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view',
+        'speech-present-view', 'print-view', 'search-view', 'sets-view'];
+    function hideViews(ids) { ids.forEach(id => document.getElementById(id).classList.add('hidden')); }
+
     function goTop() {
-        ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'home-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        hideViews(SCREEN_VIEWS);
         document.getElementById('grade-select-view').classList.remove('hidden');
         updateNavButtons();
         if(timer) clearInterval(timer);
         speechSynthesis.cancel();
+        // ろくおん中に はなれたら マイクを とめる / 大きく表示を もどす
+        if(typeof stopSpeechRecording === 'function') stopSpeechRecording();
+        const pv = document.getElementById('speech-present-view');
+        if(pv.classList.contains('big')) togglePresentBig(false);
         window.scrollTo(0, 0);
     }
 
     function handleBack() {
-        const views = ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view'];
+        const views = ['print-view', 'search-view', 'sets-view', 'app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view', 'speech-menu-view', 'speech-build-view', 'speech-present-view'];
         let active = views.find(v => !document.getElementById(v).classList.contains('hidden'));
+        if (active === 'print-view') { closePrintView(); return; }
+        if (active === 'search-view') { goTop(); return; }
+        if (active === 'sets-view') {
+            if (setEditor || setsOpenId) { setEditor = null; setsOpenId = null; renderSetDetail(); }
+            else goTop();
+            return;
+        }
+        if (!active && isSetDictionary() && !document.getElementById('home-view').classList.contains('hidden')) { openSetsView(); return; }
         if (active === 'flash-view' || active === 'flash-result-view') { openBankMenu(); }
-        else if (active === 'speech-menu-view' || active === 'speech-present-view') { goTop(); }
+        else if (active === 'speech-present-view') { openSpeechMenu(); }
+        else if (active === 'speech-menu-view') { goTop(); }
         else if (active === 'speech-build-view') {
             if (!document.getElementById('speech-step2').classList.contains('hidden')) {
                 document.getElementById('speech-step2').classList.add('hidden');
@@ -1061,8 +1448,9 @@
         window.scrollTo(0, 0); 
     }
 
+    function isSetDictionary(){ const k = Object.keys(dictionary || {})[0]; return !!(k && k.indexOf('set_') === 0); }
     function goHome() {
-        ['app-view', 'game-setup-view', 'bank-menu-view', 'flash-view', 'flash-result-view', 'spelling-view', 'quiz-level-select', 'karuta-result-view', 'bingo-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        hideViews(SCREEN_VIEWS.filter(id => id !== 'home-view'));
         document.getElementById('home-view').classList.remove('hidden');
         updateNavButtons();
         if(timer) clearInterval(timer);
@@ -1078,7 +1466,7 @@
             const div = document.createElement('div');
             div.className = `cat-card ${d.group}`;
             div.innerHTML = `
-                <img src="${imgSrc(d.icon)}" class="cat-icon-img" onerror="this.style.display='none'">
+                ${d.icon ? `<img src="${imgSrc(d.icon)}" class="cat-icon-img" onerror="this.style.display='none'">` : '<div class="cat-icon-img" style="font-size:44px; line-height:60px;">📚</div>'}
                 <div class="cat-title-en">${d.label_en}</div>
                 <div class="cat-title-jp">${d.label_jp}</div>
                 <div class="cat-count">${d.items.length} words</div>
@@ -1139,6 +1527,7 @@
         document.getElementById('memory-bar').classList.add('hidden');
         document.getElementById('replay-btn').classList.add('hidden');
         document.getElementById('replay-btn').classList.remove('large-replay');
+        document.getElementById('print-cat-btn').classList.add('hidden');
         document.getElementById('card-area').className = 'grid'; 
         document.getElementById('card-area').innerHTML = '';
         updateNavButtons();
@@ -1181,10 +1570,42 @@
         return card;
     }
 
-    function startStudy(key){ startAppView(); const data=dictionary[key]; document.getElementById('view-title').innerText=data.label_en; const area=document.getElementById('card-area'); data.items.forEach(itemStr=>{ area.appendChild(buildWordCard(itemStr, {mic:true, heart:true, slow:true, speakOnTap:true})); }); }
-    function toggleHeart(e, itemStr, el){ e.stopPropagation(); if(isInBank(itemStr)){ removeFromBank(itemStr); el.classList.remove('saved'); }else{ addToBank(itemStr); el.classList.add('saved'); } }
-    function showBankList(action){ mode='bank_'+action; startAppView(); document.getElementById('view-title').innerText=action==='check'?"Check Word Bank":"Organize Bank"; const bank=getBank(); if(bank.length===0){ document.getElementById('card-area').innerHTML="<div class='empty-msg'>Empty<br><span style='font-size:1rem'>中身はなにもありません</span></div>"; return; } const area=document.getElementById('card-area'); bank.forEach(itemStr=>{ const opts=action==='organize'?{remove:true}:{mic:true, slow:true, speakOnTap:true}; area.appendChild(buildWordCard(itemStr, opts)); }); }
-    function removeItemFromBank(e, itemStr, cardEl){ e.stopPropagation(); removeFromBank(itemStr); cardEl.style.opacity='0'; setTimeout(()=>{ cardEl.remove(); if(getBank().length===0){ document.getElementById('card-area').innerHTML="<div class='empty-msg'>Empty<br><span style='font-size:1rem'>中身はなにもありません</span></div>"; } }, 300); }
+    function printCurrentCategory(){ if(selectedCatKey && dictionary[selectedCatKey]) openPrintView(dictionary[selectedCatKey].items.slice(), dictionary[selectedCatKey].label_en); }
+    function startStudy(key){
+        startAppView();
+        document.getElementById('print-cat-btn').classList.remove('hidden');
+        const data = dictionary[key];
+        document.getElementById('view-title').innerText = data.label_en;
+        const area = document.getElementById('card-area');
+        data.items.forEach(itemStr => {
+            area.appendChild(buildWordCard(itemStr, { mic:true, heart:true, slow:true, speakOnTap:true }));
+        });
+    }
+    function toggleHeart(e, itemStr, el){
+        e.stopPropagation();
+        if(isInBank(itemStr)){ removeFromBank(itemStr); el.classList.remove('saved'); }
+        else { addToBank(itemStr); el.classList.add('saved'); }
+    }
+    const BANK_EMPTY_HTML = "<div class='empty-msg'>Empty<br><span style='font-size:1rem'>中身はなにもありません</span></div>";
+    function showBankList(action){
+        mode = 'bank_' + action;
+        startAppView();
+        document.getElementById('view-title').innerText = action === 'check' ? "Check Word Bank" : "Organize Bank";
+        const bank = getBank();
+        const area = document.getElementById('card-area');
+        if(bank.length === 0){ area.innerHTML = BANK_EMPTY_HTML; return; }
+        const opts = action === 'organize' ? { remove:true } : { mic:true, slow:true, speakOnTap:true };
+        bank.forEach(itemStr => area.appendChild(buildWordCard(itemStr, opts)));
+    }
+    function removeItemFromBank(e, itemStr, cardEl){
+        e.stopPropagation();
+        removeFromBank(itemStr);
+        cardEl.style.opacity = '0';
+        setTimeout(() => {
+            cardEl.remove();
+            if(getBank().length === 0) document.getElementById('card-area').innerHTML = BANK_EMPTY_HTML;
+        }, 300);
+    }
     
     function openSpeakingModal(itemStr){ 
         const item=parseItem(itemStr); currentSpeakingWord=item.word; document.getElementById('speak-img').src=item.img; recordedAudioUrl=null; 
@@ -1284,9 +1705,47 @@
         showFlashcard();
     }
 
-    function showQuizLevelSelection(key){ selectedCatKey=key; document.getElementById('home-view').classList.add('hidden'); document.getElementById('app-view').classList.remove('hidden'); document.getElementById('header-area').classList.add('hidden'); document.getElementById('card-area').innerHTML=''; document.getElementById('replay-btn').classList.add('hidden'); document.getElementById('quiz-level-select').classList.remove('hidden'); updateNavButtons(); window.scrollTo(0,0); }
-    function startQuizGame(level){ quizDifficulty=level; document.getElementById('quiz-level-select').classList.add('hidden'); startAppView(); document.getElementById('replay-btn').classList.remove('hidden'); document.getElementById('replay-btn').classList.add('large-replay'); if(selectedCatKey){ targetItems=dedupeByWord(dictionary[selectedCatKey].items.map(parseItem)); }else{ targetItems=dedupeByWord(Object.values(dictionary).flatMap(d=>d.items).map(parseItem)); } quizScore=0; quizQNum=0; quizTotal=Math.min(10, Math.max(targetItems.length, 5)); quizLocked=false; nextQuizQuestion(); }
-    function nextQuizQuestion(){ if(quizQNum>=quizTotal){ showQuizResult(); return; } quizQNum++; quizMissedThis=false; quizLocked=false; document.getElementById('view-title').innerText=`Q${quizQNum} / ${quizTotal}  きいてえらぼう！`; currentTarget=targetItems[Math.floor(Math.random()*targetItems.length)]; let choices=[currentTarget]; let sourcePool=targetItems; let others=sourcePool.filter(w=>w.word!==currentTarget.word); if(others.length<quizDifficulty-1){ let allOtherWords=dedupeByWord(Object.values(dictionary).flatMap(d=>d.items).map(parseItem)).filter(w=>w.word!==currentTarget.word&&!others.some(o=>o.word===w.word)); others=[...others,...allOtherWords]; } others.sort(()=>Math.random()-0.5); choices=[...choices,...others.slice(0,quizDifficulty-1)]; choices.sort(()=>Math.random()-0.5); const grid=document.getElementById('card-area');
+    function showQuizLevelSelection(key){
+        selectedCatKey = key;
+        document.getElementById('home-view').classList.add('hidden');
+        document.getElementById('app-view').classList.remove('hidden');
+        document.getElementById('header-area').classList.add('hidden');
+        document.getElementById('card-area').innerHTML = '';
+        document.getElementById('replay-btn').classList.add('hidden');
+        document.getElementById('quiz-level-select').classList.remove('hidden');
+        updateNavButtons();
+        window.scrollTo(0, 0);
+    }
+    function allDictionaryItems(){ return dedupeByWord(Object.values(dictionary).flatMap(d => d.items).map(parseItem)); }
+    function startQuizGame(level){
+        quizDifficulty = level;
+        document.getElementById('quiz-level-select').classList.add('hidden');
+        startAppView();
+        document.getElementById('replay-btn').classList.remove('hidden');
+        document.getElementById('replay-btn').classList.add('large-replay');
+        targetItems = selectedCatKey ? dedupeByWord(dictionary[selectedCatKey].items.map(parseItem)) : allDictionaryItems();
+        quizScore = 0; quizQNum = 0; quizDeck = []; currentTarget = null;
+        quizTotal = Math.min(10, Math.max(targetItems.length, 5));
+        quizLocked = false;
+        nextQuizQuestion();
+    }
+    function nextQuizQuestion(){
+        if(quizQNum >= quizTotal){ showQuizResult(); return; }
+        quizQNum++;
+        quizMissedThis = false;
+        quizLocked = false;
+        document.getElementById('view-title').innerText = `Q${quizQNum} / ${quizTotal}  きいてえらぼう！`;
+        currentTarget = nextQuizTarget();
+        // こたえ 1まい + ほかの カード(カテゴリーで たりなければ 学年ぜんぶから)
+        let others = targetItems.filter(w => w.word !== currentTarget.word);
+        if(others.length < quizDifficulty - 1){
+            const more = allDictionaryItems().filter(w => w.word !== currentTarget.word && !others.some(o => o.word === w.word));
+            others = [...others, ...more];
+        }
+        others.sort(() => Math.random() - 0.5);
+        const choices = [currentTarget, ...others.slice(0, quizDifficulty - 1)];
+        choices.sort(() => Math.random() - 0.5);
+        const grid = document.getElementById('card-area');
         grid.className=`quiz-stage quiz-${quizDifficulty}`;
         grid.innerHTML='';
         choices.forEach(item=>{
@@ -1295,6 +1754,16 @@
             card.onclick=()=>{ if(quizLocked)return; if(item.word===currentTarget.word){ quizLocked=true; if(!quizMissedThis)quizScore++; showOverlay("⭕","Good!"); speak("Good job!"); setTimeout(nextQuizQuestion,1200);}else{ quizMissedThis=true; showOverlay("❌","Try again"); speak("Try again");} };
             grid.appendChild(card);
         }); setTimeout(()=>speak(currentTarget.word),600);
+    }
+    // 出題は 山札から 1まいずつ(おなじ ことばが つづけて 出ないように)
+    let quizDeck = [];
+    function nextQuizTarget(){
+        if(!quizDeck.length){
+            quizDeck = shuffled(targetItems);
+            const last = quizDeck[quizDeck.length - 1];
+            if(quizDeck.length > 1 && currentTarget && last.word === currentTarget.word) quizDeck.unshift(quizDeck.pop());
+        }
+        return quizDeck.pop();
     }
     function showQuizResult(){
         const grid=document.getElementById('card-area');
@@ -1317,42 +1786,486 @@
         </div>`;
     }
     
-    function startGame(type, players){ if(type==='spelling'){startSpelling();return;} startAppView(); let rawItems=selectedCatKey===null?Object.values(dictionary).flatMap(d=>d.items):dictionary[selectedCatKey].items; let items=dedupeByWord(rawItems.map(parseItem)); if(type==='karuta')initKaruta(items); else initMemory(items, players); }
-    
-    function initKaruta(items){ document.getElementById('view-title').innerText="Speed Karuta"; document.getElementById('karuta-bar').classList.remove('hidden'); document.getElementById('replay-btn').classList.remove('hidden'); targetItems=items.sort(()=>Math.random()-0.5).slice(0,24); const grid=document.getElementById('card-area'); targetItems.forEach((item,idx)=>{ const card=document.createElement('div'); card.className='card-common game-card'; card.id=`k-${idx}`; card.innerHTML=`<img src="${item.img}" class="card-img" onerror="this.style.display='none'">`; card.onclick=()=>checkKaruta(item,idx); grid.appendChild(card); }); startTime=Date.now(); currentKarutaTime = 0; document.getElementById('k-left').innerText=targetItems.length; timer=setInterval(()=>{currentKarutaTime = (Date.now()-startTime)/1000; document.getElementById('k-timer').innerText = currentKarutaTime.toFixed(1)+'s';},100); speak("Ready? Go!"); setTimeout(nextKarutaTurn,1000); }
-    function nextKarutaTurn(){ if(document.getElementById('app-view').classList.contains('hidden')||!document.getElementById('k-0'))return; const rem=targetItems.filter((_,i)=>!document.getElementById(`k-${i}`).classList.contains('taken')); if(rem.length===0){ clearInterval(timer); finishKarutaGame(currentKarutaTime); return; } currentTarget=rem[Math.floor(Math.random()*rem.length)]; speak(currentTarget.word); }
-    function finishKarutaGame(timeVal){ speak("Finish!"); document.getElementById('app-view').classList.add('hidden'); document.getElementById('karuta-result-view').classList.remove('hidden'); const catName=selectedCatKey?dictionary[selectedCatKey].label_en:"All Random"; document.getElementById('res-cat-name').innerText=catName; document.getElementById('res-time-val').innerText=timeVal.toFixed(1) + 's'; const dateStr=new Date().toLocaleDateString(); let scores=JSON.parse(localStorage.getItem('karutaScores')||'[]'); const newScore={date:dateStr,cat:catName,time:timeVal}; scores.push(newScore); scores.sort((a,b)=>a.time-b.time); scores=scores.slice(0,5); localStorage.setItem('karutaScores',JSON.stringify(scores)); const tbody=document.getElementById('ranking-body'); tbody.innerHTML=''; scores.forEach((s,i)=>{ const isNew = (Math.abs(s.time - timeVal) < 0.05 && s.date === dateStr && s.cat === catName); const rankIcon=i===0?'🥇':(i===1?'🥈':(i===2?'🥉':i+1)); const row=`<tr><td class="rank-${i+1}">${rankIcon}</td><td style="font-size:0.8rem; color:#888;">${s.date}</td><td style="font-size:0.9rem;">${s.cat}</td><td>${s.time.toFixed(1)}s ${isNew?'<span class="new-record">New!</span>':''}</td></tr>`; tbody.innerHTML+=row; }); }
-    function checkKaruta(item, idx){ if(!currentTarget)return; const el=document.getElementById(`k-${idx}`); if(el.classList.contains('taken'))return; if(item.word===currentTarget.word){ el.classList.add('taken'); el.innerHTML="✨"; speak("Yes!"); document.getElementById('k-left').innerText=document.querySelectorAll('.game-card:not(.taken)').length; setTimeout(nextKarutaTurn,600); } }
-    
-    // --- Memory Game Fix (Fit to Screen) ---
-    function initMemory(items, players){ document.getElementById('view-title').innerText="Memory Game"; document.getElementById('memory-bar').classList.remove('hidden'); document.getElementById('card-area').className='memory-container'; memoryPlayers=players; memoryTurn=0; memoryScores=new Array(players).fill(0); flippedCards=[]; isProcessing=false; updateScoreboard(); const maxPairs=15; const selection=items.sort(()=>Math.random()-0.5).slice(0,maxPairs); let deck=[...selection,...selection].sort(()=>Math.random()-0.5); const grid=document.getElementById('card-area'); grid.innerHTML=''; deck.forEach((item,idx)=>{ const card=document.createElement('div'); card.className='memory-card'; card.dataset.word=item.word; card.innerHTML=`<div class="card-face card-front"><img src="${item.img}"></div><div class="card-face card-back"></div>`; card.onclick=()=>handleMemoryClick(card,item.word); grid.appendChild(card); }); }
-    function updateScoreboard(){ const board=document.getElementById('memory-bar'); board.innerHTML=''; for(let i=0;i<memoryPlayers;i++){ const div=document.createElement('div'); div.className=`player-score ${i===memoryTurn?'active':''}`; div.innerText=`${playerIcons[i]} : ${memoryScores[i]}`; board.appendChild(div); } }
-    function handleMemoryClick(card, word){ if(isProcessing||card.classList.contains('flipped')||card.classList.contains('matched')||flippedCards.length>=2)return; speak(word); card.classList.add('flipped'); flippedCards.push({el:card,word:word}); if(flippedCards.length===2){isProcessing=true;setTimeout(checkMemoryMatch,2200);} }
-    function checkMemoryMatch(){ const [c1,c2]=flippedCards; if(c1.word===c2.word){ speak("Yes!"); c1.el.classList.add('matched'); c2.el.classList.add('matched'); memoryScores[memoryTurn]++; if(memoryScores.reduce((a,b)=>a+b,0)===document.querySelectorAll('.memory-card').length/2)finishMemoryGame(); updateScoreboard(); flippedCards=[]; isProcessing=false; }else{ speak("No..."); setTimeout(()=>{ c1.el.classList.remove('flipped'); c2.el.classList.remove('flipped'); memoryTurn=(memoryTurn+1)%memoryPlayers; updateScoreboard(); flippedCards=[]; isProcessing=false; },1000); } }
-    function finishMemoryGame(){ let max=-1,winners=[]; memoryScores.forEach((s,i)=>{if(s>max){max=s;winners=[i];}else if(s===max)winners.push(i);}); showOverlay("🏆",winners.length===1?`${playerIcons[winners[0]]} Wins!`:"Draw!"); speak("Finish!"); updateScoreboard(); }
-    
-    function startSpelling(){ document.getElementById('game-setup-view').classList.add('hidden'); document.getElementById('spelling-view').classList.remove('hidden'); updateNavButtons(); let rawItems=selectedCatKey===null?Object.values(dictionary).flatMap(d=>d.items):dictionary[selectedCatKey].items; let shuffled=dedupeByWord(rawItems.map(parseItem)).sort(()=>Math.random()-0.5); spellingTotal=Math.min(10,shuffled.length); targetItems=shuffled.slice(0,spellingTotal); spellingCurrent=0; nextSpellingTurn(); }
-    function nextSpellingTurn(){ if(targetItems.length===0){ showOverlay("🏆","ぜんぶクリア！ Good Job!"); speak("Congratulations! You did it!"); setTimeout(()=>{ if(!document.getElementById('spelling-view').classList.contains('hidden')){ document.getElementById('spelling-view').classList.add('hidden'); document.getElementById('game-setup-view').classList.remove('hidden'); document.getElementById('game-type-select').classList.remove('hidden'); document.getElementById('player-select').classList.add('hidden'); document.getElementById('bingo-size-select').classList.add('hidden'); updateNavButtons(); } },2200); return;} spellingCurrent++; document.getElementById('spell-counter').innerText=`${spellingCurrent} / ${spellingTotal}`; const item=targetItems.pop(); spellingWord=item.word; isHintUsed=false; document.getElementById('spell-img').src=item.img; document.getElementById('spell-hint-overlay').classList.remove('hidden'); const checkWord=item.word.replace(/\s+/g,'').toLowerCase(); spellingChars=checkWord.split('').sort(()=>Math.random()-0.5); filledSlots=new Array(checkWord.length).fill(null); renderSpellingSlots(checkWord.length); renderSpellingPool(); speak(spellingWord); }
-    function renderSpellingSlots(len){ const slotsArea=document.getElementById('spell-slots'); slotsArea.innerHTML=''; for(let i=0;i<len;i++){ const slot=document.createElement('div'); slot.className='spell-slot'; slot.dataset.idx=i; slot.onclick=()=>returnCharToPool(i); if(filledSlots[i]){slot.innerText=filledSlots[i].char;} slotsArea.appendChild(slot); } }
-    function renderSpellingPool(){ const poolArea=document.getElementById('spell-pool'); poolArea.innerHTML=''; spellingChars.forEach((char,idx)=>{ const btn=document.createElement('div'); btn.className='spell-char'; btn.innerText=char; btn.dataset.poolIdx=idx; if(filledSlots.some(s=>s&&s.poolIdx===idx)){btn.classList.add('used');} btn.onclick=()=>moveCharToSlot(char,idx,btn); poolArea.appendChild(btn); }); }
-    function resetSpelling(){ filledSlots=new Array(filledSlots.length).fill(null); renderSpellingSlots(filledSlots.length); renderSpellingPool(); }
-    function revealHint(){ document.getElementById('spell-hint-overlay').classList.add('hidden'); isHintUsed=true; }
-    function playSpellingAudio(slow){ if(spellingWord)speak(spellingWord, slow?0.55:1.0); }
-    function moveCharToSlot(char,poolIdx,btnEl){ const emptyIdx=filledSlots.indexOf(null); if(emptyIdx===-1)return; filledSlots[emptyIdx]={char:char,poolIdx:poolIdx}; btnEl.classList.add('used'); document.getElementById('spell-slots').children[emptyIdx].innerText=char; checkSpellingWin(); }
-    function returnCharToPool(slotIdx){ const data=filledSlots[slotIdx]; if(!data)return; const poolBtns=document.querySelectorAll('.spell-char'); poolBtns.forEach(btn=>{if(parseInt(btn.dataset.poolIdx)===data.poolIdx){btn.classList.remove('used');}}); filledSlots[slotIdx]=null; document.getElementById('spell-slots').children[slotIdx].innerText=''; }
-    function checkSpellingWin(){ if(filledSlots.includes(null))return; const currentStr=filledSlots.map(d=>d.char).join(''); const correctStr=spellingWord.replace(/\s+/g,'').toLowerCase(); if(currentStr===correctStr){ speak("Yes!"); const msg=isHintUsed?"Good! 👍":"Perfect!! 🌈"; showOverlay("⭕",msg); setTimeout(nextSpellingTurn,2000); }else{ speak("No..."); const slots=document.getElementById('spell-slots'); slots.animate([{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'translateX(0)'}],200); } }
-    document.addEventListener('keydown',(e)=>{ if(document.getElementById('spelling-view').classList.contains('hidden'))return; if(e.key==='Backspace'){ const lastFilledIdx=filledSlots.map(s=>s!==null).lastIndexOf(true); if(lastFilledIdx!==-1)returnCharToPool(lastFilledIdx); return; } if(e.key.length!==1)return; const char=e.key.toLowerCase(); const poolBtns=document.querySelectorAll('.spell-char:not(.used)'); for(let btn of poolBtns){ if(btn.innerText.toLowerCase()===char){btn.click();break;} } });
+    // いま えらんでいる カテゴリーの ことば(null なら ぜんぶ = ぜんぶランダム)
+    function currentItemStrs(){
+        return selectedCatKey === null
+            ? Object.values(dictionary).flatMap(d => d.items)
+            : dictionary[selectedCatKey].items;
+    }
+
+    function startGame(type, players){
+        if(type === 'spelling'){ startSpelling(); return; }
+        startAppView();
+        const items = dedupeByWord(currentItemStrs().map(parseItem));
+        if(type === 'karuta') initKaruta(items);
+        else initMemory(items, players);
+    }
+
+    // --- かるた ---
+    function initKaruta(items){
+        document.getElementById('view-title').innerText = "Speed Karuta";
+        document.getElementById('karuta-bar').classList.remove('hidden');
+        document.getElementById('replay-btn').classList.remove('hidden');
+        targetItems = items.sort(() => Math.random() - 0.5).slice(0, 24);
+        const grid = document.getElementById('card-area');
+        targetItems.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'card-common game-card';
+            card.id = `k-${idx}`;
+            card.innerHTML = `<img src="${item.img}" class="card-img" onerror="this.style.display='none'">`;
+            card.onclick = () => checkKaruta(item, idx);
+            grid.appendChild(card);
+        });
+        startTime = Date.now();
+        currentKarutaTime = 0;
+        document.getElementById('k-left').innerText = targetItems.length;
+        timer = setInterval(() => {
+            currentKarutaTime = (Date.now() - startTime) / 1000;
+            document.getElementById('k-timer').innerText = currentKarutaTime.toFixed(1) + 's';
+        }, 100);
+        speak("Ready? Go!");
+        setTimeout(nextKarutaTurn, 1000);
+    }
+    function nextKarutaTurn(){
+        if(document.getElementById('app-view').classList.contains('hidden') || !document.getElementById('k-0')) return;
+        const rem = targetItems.filter((_, i) => !document.getElementById(`k-${i}`).classList.contains('taken'));
+        if(rem.length === 0){
+            clearInterval(timer);
+            finishKarutaGame(currentKarutaTime);
+            return;
+        }
+        currentTarget = rem[Math.floor(Math.random() * rem.length)];
+        speak(currentTarget.word);
+    }
+    const KARUTA_SCORES_KEY = 'karutaScores';
+    function finishKarutaGame(timeVal){
+        speak("Finish!");
+        document.getElementById('app-view').classList.add('hidden');
+        document.getElementById('karuta-result-view').classList.remove('hidden');
+        const catName = selectedCatKey ? dictionary[selectedCatKey].label_en : "All Random";
+        document.getElementById('res-cat-name').innerText = catName;
+        document.getElementById('res-time-val').innerText = timeVal.toFixed(1) + 's';
+        // ランキング(はやい じゅんに 5つまで。この端末だけ)
+        const dateStr = new Date().toLocaleDateString();
+        let scores = JSON.parse(localStorage.getItem(KARUTA_SCORES_KEY) || '[]');
+        scores.push({ date:dateStr, cat:catName, time:timeVal });
+        scores.sort((a, b) => a.time - b.time);
+        scores = scores.slice(0, 5);
+        localStorage.setItem(KARUTA_SCORES_KEY, JSON.stringify(scores));
+        const tbody = document.getElementById('ranking-body');
+        tbody.innerHTML = '';
+        scores.forEach((s, i) => {
+            const isNew = (Math.abs(s.time - timeVal) < 0.05 && s.date === dateStr && s.cat === catName);
+            const rankIcon = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : i + 1));
+            tbody.innerHTML += `<tr><td class="rank-${i+1}">${rankIcon}</td><td style="font-size:0.8rem; color:#888;">${s.date}</td><td style="font-size:0.9rem;">${s.cat}</td><td>${s.time.toFixed(1)}s ${isNew ? '<span class="new-record">New!</span>' : ''}</td></tr>`;
+        });
+    }
+    function checkKaruta(item, idx){
+        if(!currentTarget) return;
+        const el = document.getElementById(`k-${idx}`);
+        if(el.classList.contains('taken')) return;
+        if(item.word !== currentTarget.word) return;
+        el.classList.add('taken');
+        el.innerHTML = "✨";
+        speak("Yes!");
+        document.getElementById('k-left').innerText = document.querySelectorAll('.game-card:not(.taken)').length;
+        setTimeout(nextKarutaTurn, 600);
+    }
+
+    // --- 神経衰弱(画面に おさまる 6×5)---
+    function initMemory(items, players){
+        document.getElementById('view-title').innerText = "Memory Game";
+        document.getElementById('memory-bar').classList.remove('hidden');
+        document.getElementById('card-area').className = 'memory-container';
+        memoryPlayers = players;
+        memoryTurn = 0;
+        memoryScores = new Array(players).fill(0);
+        flippedCards = [];
+        isProcessing = false;
+        updateScoreboard();
+        const maxPairs = 15;
+        const selection = items.sort(() => Math.random() - 0.5).slice(0, maxPairs);
+        const deck = [...selection, ...selection].sort(() => Math.random() - 0.5);
+        const grid = document.getElementById('card-area');
+        grid.innerHTML = '';
+        deck.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'memory-card';
+            card.dataset.word = item.word;
+            card.innerHTML = `<div class="card-face card-front"><img src="${item.img}"></div><div class="card-face card-back"></div>`;
+            card.onclick = () => handleMemoryClick(card, item.word);
+            grid.appendChild(card);
+        });
+    }
+    function updateScoreboard(){
+        const board = document.getElementById('memory-bar');
+        board.innerHTML = '';
+        for(let i = 0; i < memoryPlayers; i++){
+            const div = document.createElement('div');
+            div.className = `player-score ${i === memoryTurn ? 'active' : ''}`;
+            div.innerText = `${playerIcons[i]} : ${memoryScores[i]}`;
+            board.appendChild(div);
+        }
+    }
+    function handleMemoryClick(card, word){
+        if(isProcessing || card.classList.contains('flipped') || card.classList.contains('matched') || flippedCards.length >= 2) return;
+        speak(word);
+        card.classList.add('flipped');
+        flippedCards.push({ el:card, word:word });
+        if(flippedCards.length === 2){
+            isProcessing = true;
+            setTimeout(checkMemoryMatch, 2200);
+        }
+    }
+    function checkMemoryMatch(){
+        const [c1, c2] = flippedCards;
+        if(c1.word === c2.word){
+            speak("Yes!");
+            c1.el.classList.add('matched');
+            c2.el.classList.add('matched');
+            memoryScores[memoryTurn]++;
+            const found = memoryScores.reduce((a, b) => a + b, 0);
+            if(found === document.querySelectorAll('.memory-card').length / 2) finishMemoryGame();
+            updateScoreboard();
+            flippedCards = [];
+            isProcessing = false;
+        } else {
+            speak("No...");
+            setTimeout(() => {
+                c1.el.classList.remove('flipped');
+                c2.el.classList.remove('flipped');
+                memoryTurn = (memoryTurn + 1) % memoryPlayers;
+                updateScoreboard();
+                flippedCards = [];
+                isProcessing = false;
+            }, 1000);
+        }
+    }
+    function finishMemoryGame(){
+        let max = -1, winners = [];
+        memoryScores.forEach((s, i) => {
+            if(s > max){ max = s; winners = [i]; }
+            else if(s === max) winners.push(i);
+        });
+        showOverlay("🏆", winners.length === 1 ? `${playerIcons[winners[0]]} Wins!` : "Draw!");
+        speak("Finish!");
+        updateScoreboard();
+    }
+
+    // --- スペリング ---
+    function startSpelling(){
+        document.getElementById('game-setup-view').classList.add('hidden');
+        document.getElementById('spelling-view').classList.remove('hidden');
+        updateNavButtons();
+        const mixed = dedupeByWord(currentItemStrs().map(parseItem)).sort(() => Math.random() - 0.5);
+        spellingTotal = Math.min(10, mixed.length);
+        targetItems = mixed.slice(0, spellingTotal);
+        spellingCurrent = 0;
+        nextSpellingTurn();
+    }
+    function spellingKey(word){ return word.replace(/\s+/g, '').toLowerCase(); }
+    function nextSpellingTurn(){
+        if(targetItems.length === 0){
+            showOverlay("🏆", "ぜんぶクリア！ Good Job!");
+            speak("Congratulations! You did it!");
+            setTimeout(() => {
+                if(document.getElementById('spelling-view').classList.contains('hidden')) return;
+                document.getElementById('spelling-view').classList.add('hidden');
+                document.getElementById('game-setup-view').classList.remove('hidden');
+                document.getElementById('game-type-select').classList.remove('hidden');
+                document.getElementById('player-select').classList.add('hidden');
+                document.getElementById('bingo-size-select').classList.add('hidden');
+                updateNavButtons();
+            }, 2200);
+            return;
+        }
+        spellingCurrent++;
+        document.getElementById('spell-counter').innerText = `${spellingCurrent} / ${spellingTotal}`;
+        const item = targetItems.pop();
+        spellingWord = item.word;
+        isHintUsed = false;
+        document.getElementById('spell-img').src = item.img;
+        document.getElementById('spell-hint-overlay').classList.remove('hidden');
+        const checkWord = spellingKey(item.word);
+        spellingChars = checkWord.split('').sort(() => Math.random() - 0.5);
+        filledSlots = new Array(checkWord.length).fill(null);
+        renderSpellingSlots(checkWord.length);
+        renderSpellingPool();
+        speak(spellingWord);
+    }
+    function renderSpellingSlots(len){
+        const slotsArea = document.getElementById('spell-slots');
+        slotsArea.innerHTML = '';
+        for(let i = 0; i < len; i++){
+            const slot = document.createElement('div');
+            slot.className = 'spell-slot';
+            slot.dataset.idx = i;
+            slot.onclick = () => returnCharToPool(i);
+            if(filledSlots[i]) slot.innerText = filledSlots[i].char;
+            slotsArea.appendChild(slot);
+        }
+    }
+    function renderSpellingPool(){
+        const poolArea = document.getElementById('spell-pool');
+        poolArea.innerHTML = '';
+        spellingChars.forEach((char, idx) => {
+            const btn = document.createElement('div');
+            btn.className = 'spell-char';
+            btn.innerText = char;
+            btn.dataset.poolIdx = idx;
+            if(filledSlots.some(s => s && s.poolIdx === idx)) btn.classList.add('used');
+            btn.onclick = () => moveCharToSlot(char, idx, btn);
+            poolArea.appendChild(btn);
+        });
+    }
+    function resetSpelling(){
+        filledSlots = new Array(filledSlots.length).fill(null);
+        renderSpellingSlots(filledSlots.length);
+        renderSpellingPool();
+    }
+    function revealHint(){ document.getElementById('spell-hint-overlay').classList.add('hidden'); isHintUsed = true; }
+    function playSpellingAudio(slow){ if(spellingWord) speak(spellingWord, slow ? 0.55 : 1.0); }
+    function moveCharToSlot(char, poolIdx, btnEl){
+        const emptyIdx = filledSlots.indexOf(null);
+        if(emptyIdx === -1) return;
+        filledSlots[emptyIdx] = { char:char, poolIdx:poolIdx };
+        btnEl.classList.add('used');
+        document.getElementById('spell-slots').children[emptyIdx].innerText = char;
+        checkSpellingWin();
+    }
+    function returnCharToPool(slotIdx){
+        const data = filledSlots[slotIdx];
+        if(!data) return;
+        document.querySelectorAll('.spell-char').forEach(btn => {
+            if(parseInt(btn.dataset.poolIdx) === data.poolIdx) btn.classList.remove('used');
+        });
+        filledSlots[slotIdx] = null;
+        document.getElementById('spell-slots').children[slotIdx].innerText = '';
+    }
+    function checkSpellingWin(){
+        if(filledSlots.includes(null)) return;
+        const currentStr = filledSlots.map(d => d.char).join('');
+        if(currentStr === spellingKey(spellingWord)){
+            speak("Yes!");
+            showOverlay("⭕", isHintUsed ? "Good! 👍" : "Perfect!! 🌈");
+            setTimeout(nextSpellingTurn, 2000);
+        } else {
+            speak("No...");
+            const slots = document.getElementById('spell-slots');
+            slots.animate([{ transform:'translateX(-10px)' }, { transform:'translateX(10px)' }, { transform:'translateX(0)' }], 200);
+        }
+    }
+    // キーボードでも 入力できる(Backspace で 1文字 もどす)
+    document.addEventListener('keydown', (e) => {
+        if(document.getElementById('spelling-view').classList.contains('hidden')) return;
+        if(e.key === 'Backspace'){
+            const lastFilledIdx = filledSlots.map(s => s !== null).lastIndexOf(true);
+            if(lastFilledIdx !== -1) returnCharToPool(lastFilledIdx);
+            return;
+        }
+        if(e.key.length !== 1) return;
+        const char = e.key.toLowerCase();
+        for(const btn of document.querySelectorAll('.spell-char:not(.used)')){
+            if(btn.innerText.toLowerCase() === char){ btn.click(); break; }
+        }
+    });
 
     // --- BINGO ---
-    function startBingoSetup(size) { bingoSize=size; isBingoPlaying=false; completedLines=0; selectedPoolItem=null; bingoSetupGrid=new Array(bingoSize*bingoSize).fill(null); document.getElementById('game-setup-view').classList.add('hidden'); document.getElementById('bingo-view').classList.remove('hidden'); document.getElementById('bingo-right-pane').classList.remove('hidden'); document.getElementById('bingo-title').innerText="BINGO Setup"; document.getElementById('bingo-guide').innerText="右のカードを、左のマスへドラッグ(またはタップ)してね！\nDrag & Drop items to the grid!"; document.getElementById('btn-bingo-start').disabled=true; document.getElementById('btn-bingo-start').classList.remove('hidden'); document.getElementById('btn-bingo-save').classList.add('hidden'); updateNavButtons(); renderBingoSetupGrid(); renderBingoPool(); }
-    function renderBingoSetupGrid() { const grid=document.getElementById('bingo-grid'); grid.innerHTML=''; grid.style.gridTemplateColumns=`repeat(${bingoSize}, 1fr)`; grid.style.gridTemplateRows=`repeat(${bingoSize}, 1fr)`; for(let i=0; i<bingoSize*bingoSize; i++) { const cell=document.createElement('div'); cell.className='bingo-cell'; cell.dataset.idx=i; cell.ondragover=(e)=>e.preventDefault(); cell.ondrop=(e)=>{e.preventDefault(); const itemData=JSON.parse(e.dataTransfer.getData("text")); placeBingoItem(i,itemData);}; cell.onclick=()=>{ if(!isBingoPlaying){ if(selectedPoolItem){ placeBingoItem(i,selectedPoolItem); selectedPoolItem=null; document.querySelectorAll('.pool-card').forEach(c=>c.classList.remove('selected-tap')); }else if(bingoSetupGrid[i]){ removeBingoItem(i); } } }; if(bingoSetupGrid[i]){ if(bingoSetupGrid[i].isStar){cell.innerHTML=`<div style="font-size:3rem; color:#f1c40f;">★</div>`;}else{cell.innerHTML=`<img src="${bingoSetupGrid[i].img}" onerror="this.style.display='none'">`;} }else{ cell.innerHTML=`<span style="color:#ddd; font-size:2rem;">+</span>`; } grid.appendChild(cell); } const filledCount=bingoSetupGrid.filter(x=>x!==null).length; document.getElementById('btn-bingo-start').disabled=(filledCount<bingoSize*bingoSize); }
-    function renderBingoPool() { let rawItems=selectedCatKey===null?Object.values(dictionary).flatMap(d=>d.items):dictionary[selectedCatKey].items; let pool=[...new Set(rawItems)].map(parseItem); const totalSlots=bingoSize*bingoSize; if(pool.length<totalSlots){ const starCount=totalSlots-pool.length; for(let i=0;i<starCount;i++){ pool.push({word:"Free Space", img:null, isStar:true, id:`star_${i}`}); } } const poolArea=document.getElementById('bingo-pool'); poolArea.innerHTML=''; pool.forEach(item=>{ const div=document.createElement('div'); div.className='pool-card'; div.draggable=true; if(item.isStar){div.innerHTML=`<div style="font-size:2rem; color:#f1c40f;">★</div>`;}else{div.innerHTML=`<img src="${item.img}" onerror="this.style.display='none'">`;} let isUsed=false; if(item.isStar){isUsed=bingoSetupGrid.some(x=>x&&x.id===item.id);}else{isUsed=bingoSetupGrid.some(x=>x&&x.word===item.word);} if(isUsed){div.classList.add('used'); div.draggable=false;} div.ondragstart=(e)=>{e.dataTransfer.setData("text",JSON.stringify(item));}; div.onclick=()=>{ if(div.classList.contains('used'))return; speak(item.word); if(selectedPoolItem && ((item.isStar&&selectedPoolItem.id===item.id)||(!item.isStar&&selectedPoolItem.word===item.word))){ selectedPoolItem=null; div.classList.remove('selected-tap'); }else{ document.querySelectorAll('.pool-card').forEach(c=>c.classList.remove('selected-tap')); selectedPoolItem=item; div.classList.add('selected-tap'); } }; poolArea.appendChild(div); }); }
-    function placeBingoItem(idx,item) { if(isBingoPlaying)return; let existingIdx=-1; if(item.isStar){existingIdx=bingoSetupGrid.findIndex(x=>x&&x.id===item.id);}else{existingIdx=bingoSetupGrid.findIndex(x=>x&&x.word===item.word);} if(existingIdx!==-1&&existingIdx!==idx){bingoSetupGrid[existingIdx]=null;} bingoSetupGrid[idx]=item; speak(item.word); renderBingoSetupGrid(); renderBingoPool(); }
-    function removeBingoItem(idx) { bingoSetupGrid[idx]=null; renderBingoSetupGrid(); renderBingoPool(); }
-    function playBingoGame() { isBingoPlaying=true; document.getElementById('bingo-right-pane').classList.add('hidden'); document.getElementById('btn-bingo-start').classList.add('hidden'); document.getElementById('btn-bingo-save').classList.remove('hidden'); document.getElementById('bingo-title').innerText="BINGO Game!"; document.getElementById('bingo-guide').innerText="単語を2回タップして、○をつけよう！\nDouble tap to stamp!"; const grid=document.getElementById('bingo-grid'); grid.innerHTML=''; grid.style.gridTemplateColumns=`repeat(${bingoSize}, 1fr)`; grid.style.gridTemplateRows=`repeat(${bingoSize}, 1fr)`; bingoSetupGrid.forEach((item,i)=>{ const cell=document.createElement('div'); cell.className='bingo-cell'; if(item.isStar){cell.innerHTML=`<div style="font-size:3rem; color:#f1c40f;">★</div>`; cell.classList.add('stamped');}else{cell.innerHTML=`<img src="${item.img}" onerror="this.style.display='none'">`;} let lastTap=0; cell.onclick=(e)=>{ const currentTime=new Date().getTime(); const tapLength=currentTime-lastTap; if(tapLength<300&&tapLength>0){ cell.classList.toggle('stamped'); if(cell.classList.contains('stamped'))speak(item.word); checkBingoWinLogic(); e.preventDefault(); }else{ speak(item.word); } lastTap=currentTime; }; grid.appendChild(cell); }); }
-    function checkBingoWinLogic() { const cells=Array.from(document.querySelectorAll('.bingo-cell')); const isStamped=i=>cells[i]&&cells[i].classList.contains('stamped'); const s=bingoSize; let lines=0; for(let i=0;i<s;i++){let win=true;for(let j=0;j<s;j++)if(!isStamped(i*s+j))win=false;if(win)lines++;} for(let i=0;i<s;i++){let win=true;for(let j=0;j<s;j++)if(!isStamped(i+j*s))win=false;if(win)lines++;} let d1=true,d2=true; for(let i=0;i<s;i++){if(!isStamped(i*s+i))d1=false;if(!isStamped(i*s+(s-1-i)))d2=false;} if(d1)lines++;if(d2)lines++; if(lines>completedLines){const diff=lines-completedLines;if(diff>0){if(lines===1)showOverlay("🎉","BINGO!");else showOverlay("🔥",`${lines} LINES!`);speak(lines===1?"Bingo!":"Great!");}completedLines=lines;} }
+    // じゅんび: カードを えらんで マスへ(タップ or ドラッグ)→ かんせい → あそぶ: 2回タップで ○
+    const BINGO_STAR_HTML = `<div style="font-size:3rem; color:#f1c40f;">★</div>`;
+    const bingoImgHTML = item => `<img src="${item.img}" onerror="this.style.display='none'">`;
+    const sameBingoItem = (a, b) => !!(a && b && (a.isStar ? (b.isStar && a.id === b.id) : (!b.isStar && a.word === b.word)));
 
-    function showOverlay(icon, text) { const ol=document.getElementById('overlay'); document.getElementById('overlay-mark').innerText=icon; document.getElementById('overlay-msg').innerText=text; ol.style.opacity=1; setTimeout(()=>ol.style.opacity=0,2000); }
+    function startBingoSetup(size){
+        bingoSize = size;
+        isBingoPlaying = false;
+        completedLines = 0;
+        selectedPoolItem = null;
+        bingoSetupGrid = new Array(bingoSize * bingoSize).fill(null);
+        document.getElementById('game-setup-view').classList.add('hidden');
+        document.getElementById('bingo-view').classList.remove('hidden');
+        document.getElementById('bingo-right-pane').classList.remove('hidden');
+        document.getElementById('bingo-title').innerText = "BINGO Setup";
+        document.getElementById('bingo-guide').innerText = "カードを えらんで マスを タップ(またはドラッグ)してね！\nDrag & Drop items to the grid!";
+        document.getElementById('btn-bingo-start').disabled = true;
+        document.getElementById('btn-bingo-start').classList.remove('hidden');
+        document.getElementById('btn-bingo-save').classList.add('hidden');
+        updateNavButtons();
+        renderBingoSetupGrid();
+        renderBingoPool();
+    }
+    function prepareBingoGrid(){
+        const grid = document.getElementById('bingo-grid');
+        grid.innerHTML = '';
+        grid.style.gridTemplateColumns = `repeat(${bingoSize}, 1fr)`;
+        grid.style.gridTemplateRows = `repeat(${bingoSize}, 1fr)`;
+        return grid;
+    }
+    function renderBingoSetupGrid(){
+        const grid = prepareBingoGrid();
+        for(let i = 0; i < bingoSize * bingoSize; i++){
+            const cell = document.createElement('div');
+            cell.className = 'bingo-cell';
+            cell.dataset.idx = i;
+            cell.ondragover = (e) => e.preventDefault();
+            cell.ondrop = (e) => {
+                e.preventDefault();
+                // カード以外(文字など)が おとされたら むしする
+                let itemData = null;
+                try{ itemData = JSON.parse(e.dataTransfer.getData("text")); }catch(err){}
+                if(itemData && itemData.word) placeBingoItem(i, itemData);
+            };
+            cell.onclick = () => {
+                if(isBingoPlaying) return;
+                if(selectedPoolItem){
+                    placeBingoItem(i, selectedPoolItem);
+                    selectedPoolItem = null;
+                    document.querySelectorAll('.pool-card').forEach(c => c.classList.remove('selected-tap'));
+                } else if(bingoSetupGrid[i]){
+                    removeBingoItem(i);
+                }
+            };
+            const item = bingoSetupGrid[i];
+            if(item) cell.innerHTML = item.isStar ? BINGO_STAR_HTML : bingoImgHTML(item);
+            else cell.innerHTML = `<span style="color:#ddd; font-size:2rem;">+</span>`;
+            grid.appendChild(cell);
+        }
+        const filledCount = bingoSetupGrid.filter(x => x !== null).length;
+        document.getElementById('btn-bingo-start').disabled = (filledCount < bingoSize * bingoSize);
+        sizeBingoGrid();
+    }
+    // マスの 大きさを わくに あわせて きめる(からっぽの マスでも 小さく ならないように)
+    function sizeBingoGrid(){
+        const pane = document.getElementById('bingo-capture-area');
+        const grid = document.getElementById('bingo-grid');
+        if(!pane || !grid || document.getElementById('bingo-view').classList.contains('hidden')) return;
+        grid.style.width = grid.style.height = '0px';
+        const s = Math.max(120, Math.floor(Math.min(pane.clientWidth, pane.clientHeight) - 24));
+        grid.style.width = grid.style.height = s + 'px';
+    }
+    window.addEventListener('resize', sizeBingoGrid);
+    function renderBingoPool(){
+        const pool = [...new Set(currentItemStrs())].map(parseItem);
+        // ことばが たりないときは ★(Free Space)で うめる
+        const totalSlots = bingoSize * bingoSize;
+        for(let i = 0; pool.length < totalSlots; i++){
+            pool.push({ word:"Free Space", img:null, isStar:true, id:`star_${i}` });
+        }
+        const poolArea = document.getElementById('bingo-pool');
+        poolArea.innerHTML = '';
+        pool.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'pool-card';
+            div.draggable = true;
+            div.innerHTML = item.isStar ? `<div style="font-size:2rem; color:#f1c40f;">★</div>` : bingoImgHTML(item);
+            if(bingoSetupGrid.some(x => sameBingoItem(item, x))){
+                div.classList.add('used');
+                div.draggable = false;
+            }
+            div.ondragstart = (e) => { e.dataTransfer.setData("text", JSON.stringify(item)); };
+            div.onclick = () => {
+                if(div.classList.contains('used')) return;
+                speak(item.word);
+                if(sameBingoItem(item, selectedPoolItem)){
+                    selectedPoolItem = null;
+                    div.classList.remove('selected-tap');
+                } else {
+                    document.querySelectorAll('.pool-card').forEach(c => c.classList.remove('selected-tap'));
+                    selectedPoolItem = item;
+                    div.classList.add('selected-tap');
+                }
+            };
+            poolArea.appendChild(div);
+        });
+    }
+    function placeBingoItem(idx, item){
+        if(isBingoPlaying) return;
+        // おなじ カードが ほかの マスに あれば そこから うごかす
+        const existingIdx = bingoSetupGrid.findIndex(x => sameBingoItem(item, x));
+        if(existingIdx !== -1 && existingIdx !== idx) bingoSetupGrid[existingIdx] = null;
+        bingoSetupGrid[idx] = item;
+        speak(item.word);
+        renderBingoSetupGrid();
+        renderBingoPool();
+    }
+    function removeBingoItem(idx){
+        bingoSetupGrid[idx] = null;
+        renderBingoSetupGrid();
+        renderBingoPool();
+    }
+    function playBingoGame(){
+        isBingoPlaying = true;
+        document.getElementById('bingo-right-pane').classList.add('hidden');
+        document.getElementById('btn-bingo-start').classList.add('hidden');
+        document.getElementById('btn-bingo-save').classList.remove('hidden');
+        document.getElementById('bingo-title').innerText = "BINGO Game!";
+        document.getElementById('bingo-guide').innerText = "単語を2回タップして、○をつけよう！\nDouble tap to stamp!";
+        const grid = prepareBingoGrid();
+        sizeBingoGrid();
+        bingoSetupGrid.forEach(item => {
+            const cell = document.createElement('div');
+            cell.className = 'bingo-cell';
+            if(item.isStar){
+                cell.innerHTML = BINGO_STAR_HTML;
+                cell.classList.add('stamped');
+            } else {
+                cell.innerHTML = bingoImgHTML(item);
+            }
+            let lastTap = 0;
+            cell.onclick = (e) => {
+                const currentTime = new Date().getTime();
+                const tapLength = currentTime - lastTap;
+                if(tapLength < 300 && tapLength > 0){
+                    // 2回タップ: ○を つける / はずす
+                    cell.classList.toggle('stamped');
+                    if(cell.classList.contains('stamped')) speak(item.word);
+                    checkBingoWinLogic();
+                    e.preventDefault();
+                } else {
+                    speak(item.word);
+                }
+                lastTap = currentTime;
+            };
+            grid.appendChild(cell);
+        });
+    }
+    // たて・よこ・ななめ の そろった 本数を かぞえて、ふえたら しらせる
+    function countBingoLines(isStamped, s){
+        let lines = 0;
+        for(let i = 0; i < s; i++){
+            let row = true, col = true;
+            for(let j = 0; j < s; j++){
+                if(!isStamped(i * s + j)) row = false;
+                if(!isStamped(i + j * s)) col = false;
+            }
+            if(row) lines++;
+            if(col) lines++;
+        }
+        let d1 = true, d2 = true;
+        for(let i = 0; i < s; i++){
+            if(!isStamped(i * s + i)) d1 = false;
+            if(!isStamped(i * s + (s - 1 - i))) d2 = false;
+        }
+        return lines + (d1 ? 1 : 0) + (d2 ? 1 : 0);
+    }
+    function checkBingoWinLogic(){
+        const cells = Array.from(document.querySelectorAll('.bingo-cell'));
+        const lines = countBingoLines(i => cells[i] && cells[i].classList.contains('stamped'), bingoSize);
+        if(lines > completedLines){
+            if(lines === 1) showOverlay("🎉", "BINGO!");
+            else showOverlay("🔥", `${lines} LINES!`);
+            speak(lines === 1 ? "Bingo!" : "Great!");
+        }
+        if(lines > completedLines) completedLines = lines;
+    }
+
+    function showOverlay(icon, text){
+        const ol = document.getElementById('overlay');
+        document.getElementById('overlay-mark').innerText = icon;
+        document.getElementById('overlay-msg').innerText = text;
+        ol.style.opacity = 1;
+        setTimeout(() => ol.style.opacity = 0, 2000);
+    }
 
     // --- SPEECH BUILDER (発表づくり) ---
     const SPEECH_KEY = 'mySpeech';
@@ -1433,7 +2346,7 @@
             const old = list[at];
             const next = Object.assign({}, entry, { id: old.id });
             if(old.rec && old.text === entry.text) next.rec = old.rec;
-            else if(old.rec) removeSpeechRec(old.id);
+            else if(old.rec) removeAllSpeechRec(old.id);
             list[at] = next;
             showOverlay('✏','なおしたよ！');
         } else {
@@ -1708,7 +2621,11 @@
         }catch(e){}
     }
 
-    let speechRecorder = null, speechRecChunks = [], speechRecId = null;
+    let speechRecorder = null, speechRecChunks = [], speechRecId = null, speechRecTimer = null;
+    const SPEECH_REC_MAX_SEC = 30;   // とめわすれても 30びょうで とまる
+    const PREV_REC = id => id + '#prev';   // ひとつ まえの ろくおん(聞きくらべ用)
+    function stopSpeechRecording(){ if(isSpeechRecording()) speechRecorder.stop(); }
+    async function removeAllSpeechRec(id){ await removeSpeechRec(id); await removeSpeechRec(PREV_REC(id)); }
     function isSpeechRecording(){ return !!(speechRecorder && speechRecorder.state === 'recording'); }
     async function toggleSpeechRec(id, btn){
         if(isSpeechRecording()){ speechRecorder.stop(); return; }
@@ -1726,37 +2643,69 @@
                 const blob = new Blob(speechRecChunks, { type: mt || 'audio/webm' });
                 stream.getTracks().forEach(t=>t.stop());
                 speechRecorder = null; speechRecId = null;
+                clearInterval(speechRecTimer); speechRecTimer = null;
                 try{
+                    // まえの ろくおんは「まえの声」として 1つだけ のこす
+                    const old = await loadSpeechRec(id);
+                    if(old) await saveSpeechRec(PREV_REC(id), old);
                     await saveSpeechRec(id, blob);
                     const list = getSpeech(); const s = list.find(x=>x.id===id);
-                    if(s){ s.rec = 1; setSpeech(list); }
+                    if(s){ s.rec = 1; if(old) s.recPrev = 1; setSpeech(list); }
                     showOverlay('🎙','ろくおん できた！');
                 }catch(e){ alert('ろくおんを ほぞん できませんでした。'); }
                 renderSpeechList(); refreshPresentRecBtns();
             };
             speechRecorder.start();
             if(btn){ btn.classList.add('recording'); btn.textContent = '■'; }
+            const started = Date.now();
+            speechRecTimer = setInterval(()=>{
+                const sec = Math.floor((Date.now() - started) / 1000);
+                const pb = document.getElementById('present-rec');
+                if(pb && pb.classList.contains('recording')){ pb.classList.add('timer'); pb.dataset.sec = (SPEECH_REC_MAX_SEC - sec) + 's'; }
+                if(sec >= SPEECH_REC_MAX_SEC) stopSpeechRecording();
+            }, 250);
         }catch(e){ alert('マイクが つかえませんでした。ブラウザの きょかを かくにんしてね。'); }
     }
+    let speechAudio = null;
     async function playMySpeechVoice(id){
         const blob = await loadSpeechRec(id);
         if(!blob) return;
         speechSynthesis.cancel();
+        if(speechAudio){ try{ speechAudio.pause(); }catch(e){} }
         const url = URL.createObjectURL(blob);
         const a = new Audio(url);
+        speechAudio = a;
         a.onended = ()=>URL.revokeObjectURL(url);
         a.play().catch(()=>{});
     }
+    // 🔁 くらべる: おてほん → (すこし あけて) じぶんの声 の じゅんに ながす
+    let compareToken = 0;
+    function compareSpeech(id, text){
+        stopPresentAutoplay();
+        const token = ++compareToken;
+        let done = false;
+        const mine = (ev)=>{
+            if(done || token !== compareToken) return;
+            if(ev && ev.error) return;          // とちゅうで とめられた
+            done = true;
+            setTimeout(()=>{ if(token === compareToken) playMySpeechVoice(id); }, 500);
+        };
+        speak(text, 1.0, mine);
+        setTimeout(()=>mine(), 2500 + text.length * 110);   // 読みおわりの しらせが こない ブラウザ むけ
+    }
     async function clearMySpeechVoice(id){
-        await removeSpeechRec(id);
+        await removeAllSpeechRec(id);
         const list = getSpeech(); const s = list.find(x=>x.id===id);
-        if(s){ delete s.rec; setSpeech(list); }
+        if(s){ delete s.rec; delete s.recPrev; setSpeech(list); }
         renderSpeechList(); refreshPresentRecBtns();
     }
 
     // ── メニュー（つくった文の いちらん）──
     function openSpeechMenu(){
         stopPresentAutoplay();
+        compareToken++;
+        const pv = document.getElementById('speech-present-view');
+        if(pv.classList.contains('big')) togglePresentBig(false);
         editingSpeechId = null;
         ['grade-select-view','speech-build-view','speech-present-view'].forEach(id=>document.getElementById(id).classList.add('hidden'));
         document.getElementById('speech-menu-view').classList.remove('hidden');
@@ -1815,20 +2764,24 @@
             mine.onclick=()=>playMySpeechVoice(s.id);
             const mineDel = document.createElement('button'); mineDel.className='speech-mini-btn minedel'; mineDel.textContent='🚫'; mineDel.title='ろくおんを けす';
             mineDel.onclick=()=>clearMySpeechVoice(s.id);
+            const cmp = document.createElement('button'); cmp.className='speech-mini-btn cmp'; cmp.textContent='🔁'; cmp.title='おてほん → じぶんの声 で くらべる';
+            cmp.onclick=()=>compareSpeech(s.id, s.text);
+            const dup = document.createElement('button'); dup.className='speech-mini-btn dup'; dup.textContent='📄'; dup.title='この文を コピーする';
+            dup.onclick=()=>duplicateSpeech(i);
             const up = document.createElement('button'); up.className='speech-mini-btn up'; up.textContent='▲'; if(i===0) up.disabled=true; up.onclick=()=>moveSpeech(i,-1);
             const down = document.createElement('button'); down.className='speech-mini-btn down'; down.textContent='▼'; if(i===list.length-1) down.disabled=true; down.onclick=()=>moveSpeech(i,1);
             const del = document.createElement('button'); del.className='speech-mini-btn del'; del.textContent='🗑'; del.onclick=()=>deleteSpeech(i);
 
             const btns = document.createElement('div'); btns.className='speech-row-btns';
             btns.append(play, rec);
-            if(s.rec) btns.append(mine, mineDel);
+            if(s.rec) btns.append(mine, cmp, mineDel);
             // ✏ なおす（えらんだ ことばを そのまま 引きついで つくりなおせる）
             if(tplById(s.tplId) || s.tplId === 'fixed'){
                 const edit = document.createElement('button'); edit.className='speech-mini-btn edit'; edit.textContent='✏'; edit.title='この文を なおす';
                 edit.onclick=()=>editSpeech(i);
                 btns.append(edit);
             }
-            btns.append(up, down, del);
+            btns.append(dup, up, down, del);
             row.append(handle, num, img, text, btns);
             cont.appendChild(row);
         });
@@ -1908,12 +2861,58 @@
         setSpeech(list);
         renderSpeechList();
     }
+    // 🗑 は すぐに けすが、しばらくは「もとにもどす」が できる(ろくおんも そのあいだは のこす)
+    let speechUndo = null;
     function deleteSpeech(i){
+        flushSpeechUndo();
         const list = getSpeech();
         const gone = list.splice(i,1)[0];
+        if(!gone) return;
         setSpeech(list);
-        if(gone && gone.id) removeSpeechRec(gone.id);
+        speechUndo = { entry:gone, index:i, timer:setTimeout(flushSpeechUndo, 10000) };
         renderSpeechList();
+        renderSpeechUndo();
+    }
+    function flushSpeechUndo(){
+        if(!speechUndo) return;
+        clearTimeout(speechUndo.timer);
+        const g = speechUndo.entry;
+        speechUndo = null;
+        if(g && g.id && !getSpeech().some(x=>x.id===g.id)) removeAllSpeechRec(g.id);
+        renderSpeechUndo();
+    }
+    function undoSpeechDelete(){
+        if(!speechUndo) return;
+        clearTimeout(speechUndo.timer);
+        const list = getSpeech();
+        list.splice(Math.min(speechUndo.index, list.length), 0, speechUndo.entry);
+        setSpeech(list);
+        speechUndo = null;
+        renderSpeechList();
+        renderSpeechUndo();
+    }
+    function renderSpeechUndo(){
+        const box = document.getElementById('speech-undo');
+        if(!box) return;
+        box.innerHTML = '';
+        if(!speechUndo){ box.style.display = 'none'; return; }
+        box.append('🗑 けしたよ：', Object.assign(document.createElement('span'), { textContent: speechUndo.entry.text }));
+        const b = document.createElement('button'); b.textContent = '↩ もとに もどす'; b.onclick = undoSpeechDelete;
+        box.appendChild(b);
+        box.style.display = 'flex';
+    }
+    // 📄 コピー: すぐ下に おなじ文を つくる(ろくおんは コピーしない)。✏ で かえて つかう
+    function duplicateSpeech(i){
+        const list = getSpeech();
+        const s = list[i];
+        if(!s) return;
+        const copy = JSON.parse(JSON.stringify(s));
+        copy.id = newSpeechId();
+        delete copy.rec; delete copy.recPrev;
+        list.splice(i + 1, 0, copy);
+        setSpeech(list);
+        renderSpeechList();
+        showOverlay('📄','コピーしたよ！ ✏ で なおそう');
     }
 
     // ── ① 文のかたちを えらぶ ──
@@ -2192,6 +3191,7 @@
     function startPresent(){
         const list = getSpeech();
         if(list.length===0) return;
+        stopSpeechRecording(); flushSpeechUndo();
         presentIdx=0;
         document.getElementById('speech-menu-view').classList.add('hidden');
         document.getElementById('speech-present-view').classList.remove('hidden');
@@ -2206,8 +3206,11 @@
         presentIdx = Math.max(0, Math.min(presentIdx, list.length-1));
         const s = list[presentIdx];
         document.getElementById('present-counter').textContent = `${presentIdx+1} / ${list.length}`;
-        const img = document.getElementById('present-img');
-        img.style.display=''; img.src=(s.words && s.words[0] ? s.words[0].img : s.img);
+        const imgs = document.getElementById('present-imgs');
+        const ws = (s.words && s.words.length ? s.words : [{ word:s.word, img:s.img }]).slice(0, SPEECH_MAX_WORDS);
+        imgs.innerHTML = '';
+        imgs.className = 'present-imgs n' + ws.length;
+        ws.forEach(w=>{ const im = document.createElement('img'); im.className = 'present-img'; fallbackImg(im, w.word); im.src = w.img; imgs.appendChild(im); });
         document.getElementById('present-text').textContent = s.text;
         document.getElementById('present-prev').disabled = presentIdx===0;
         document.getElementById('present-next').disabled = presentIdx===list.length-1;
@@ -2224,9 +3227,54 @@
         recBtn.classList.toggle('recording', isSpeechRecording() && speechRecId===s.id);
         recBtn.textContent = (isSpeechRecording() && speechRecId===s.id) ? '■ とめる' : '🎙 ろくおん';
         mineBtn.style.display = s.rec ? '' : 'none';
+        document.getElementById('present-compare').style.display = s.rec ? '' : 'none';
+        document.getElementById('present-prevrec').style.display = s.rec && s.recPrev ? '' : 'none';
+        if(!(isSpeechRecording() && speechRecId===s.id)) recBtn.classList.remove('timer');
         refreshPresentAutoBtns();
     }
-    function presentMove(dir){ stopPresentAutoplay(); presentIdx+=dir; showPresent(); }
+    function presentMove(dir){
+        const n = getSpeech().length;
+        if(presentIdx + dir < 0 || presentIdx + dir >= n) return;
+        stopPresentAutoplay(); stopSpeechRecording(); compareToken++;
+        presentIdx += dir; showPresent();
+    }
+    function presentCompare(){ const s = getSpeech()[presentIdx]; if(s) compareSpeech(s.id, s.text); }
+    function presentPlayPrev(){ const s = getSpeech()[presentIdx]; if(s) playMySpeechVoice(PREV_REC(s.id)); }
+    // ⛶ 大きく: 画面いっぱいに 大きな字で(電子黒板・プロジェクター)。もういちど おすか Esc で もどる
+    function togglePresentBig(force){
+        const v = document.getElementById('speech-present-view');
+        const on = force === undefined ? !v.classList.contains('big') : force;
+        v.classList.toggle('big', on);
+        document.getElementById('present-big-btn').textContent = on ? '✕ もどす' : '⛶ 大きく';
+        try{
+            if(on && v.requestFullscreen && !document.fullscreenElement) v.requestFullscreen().catch(()=>{});
+            if(!on && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+        }catch(e){}
+    }
+    document.addEventListener('fullscreenchange', ()=>{
+        const v = document.getElementById('speech-present-view');
+        if(!document.fullscreenElement && v.classList.contains('big')) togglePresentBig(false);
+    });
+    // ← → / PageUp PageDown(プレゼン用リモコン)で すすむ・もどる
+    document.addEventListener('keydown', (e)=>{
+        const v = document.getElementById('speech-present-view');
+        if(v.classList.contains('hidden')) return;
+        if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+        if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); presentMove(1); }
+        else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); presentMove(-1); }
+        else if(e.key === 'Escape' && v.classList.contains('big')) togglePresentBig(false);
+    });
+    // タッチで よこに スワイプしても すすむ
+    (function(){
+        let sx = null, sy = 0;
+        const stage = document.querySelector('#speech-present-view .present-stage');
+        stage.addEventListener('pointerdown', e=>{ if(e.pointerType === 'mouse' || e.target.closest('button')) { sx = null; return; } sx = e.clientX; sy = e.clientY; });
+        stage.addEventListener('pointerup', e=>{
+            if(sx === null) return;
+            const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+            if(Math.abs(dx) > 60 && Math.abs(dy) < 50) presentMove(dx < 0 ? 1 : -1);
+        });
+    })();
     function playPresent(){ stopPresentAutoplay(); const list=getSpeech(); if(list[presentIdx]) speak(list[presentIdx].text); }
 
     // ── とおしで きく: 1文ずつ 読んで、おわったら つぎへ すすむ（おしたときだけ うごく）──
@@ -2291,6 +3339,962 @@
     }
     function presentPlayMine(){ const list=getSpeech(); const s=list[presentIdx]; if(s) playMySpeechVoice(s.id); }
 
+    // ===== 🖨 いんさつ（先生用）: 絵カード / かるた札 / ビンゴ用紙 / 単語リスト =====
+    // 画面の見本(#print-pages)を そのまま @media print で A4 に いんさつする。
+    // えらんだ ことばと 設定は この端末の localStorage にだけ のこす。
+    const PRINT_SEL_KEY = 'pdPrintSel';
+    const PRINT_OPT_KEY = 'pdPrintOpts';
+    const PRINT_DEFAULTS = { kind:'cards', per:8, label:true, karutaYomi:true, karutaMark:true,
+        bingoSize:4, bingoCount:4, bingoFree:true, bingoTwoUp:false, bingoLabel:true, bingoCall:true,
+        listMode:'write', listModel:'trace' };
+    let printOpts = Object.assign({}, PRINT_DEFAULTS, loadJSON(PRINT_OPT_KEY, {}));
+    let printGrade = null;
+    let printPrevView = null;   // もどるで かえる 画面
+    let printTitle = '';
+
+    function loadJSON(key, fallback){
+        try{ const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }catch(e){ return fallback; }
+    }
+    function saveJSON(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }catch(e){} }
+    // おなじ ことば(word)は 1つに まとめる。じゅんばんは のこす
+    function uniqueItems(arr){
+        const seen = new Set();
+        return arr.filter(s=>{ const w = parseItem(s).word; if(seen.has(w)) return false; seen.add(w); return true; });
+    }
+    function getPrintSel(){ const a = loadJSON(PRINT_SEL_KEY, []); return Array.isArray(a) ? a.filter(x=>typeof x === 'string') : []; }
+    function setPrintSel(a){ saveJSON(PRINT_SEL_KEY, uniqueItems(a)); }
+    function addToPrintSel(items){ setPrintSel(getPrintSel().concat(items)); }
+    function shuffled(arr){
+        const a = arr.slice();
+        for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+        return a;
+    }
+    function el(tag, cls, text){
+        const e = document.createElement(tag);
+        if(cls) e.className = cls;
+        if(text != null) e.textContent = text;
+        return e;
+    }
+    function isLetterImg(item){ return /_(capital|small)\.jpg$/.test(item.img); }
+
+    // 画面を ひらく。items をわたすと その ことばで はじめる(カテゴリー画面・検索から)
+    function openPrintView(items, title){
+        const views = ['grade-select-view','home-view','app-view','bank-menu-view','speech-menu-view','search-view','sets-view'];
+        printPrevView = views.find(v=>{ const e = document.getElementById(v); return e && !e.classList.contains('hidden'); }) || 'grade-select-view';
+        views.forEach(v=>{ const e = document.getElementById(v); if(e) e.classList.add('hidden'); });
+        if(items){ setPrintSel(items); }
+        printTitle = title || '';
+        printGrade = currentGrade || printGrade || 'grade5';
+        document.getElementById('print-view').classList.remove('hidden');
+        updateNavButtons();
+        speechSynthesis.cancel();
+        renderPrintView();
+        window.scrollTo(0,0);
+    }
+    function closePrintView(){
+        document.getElementById('print-view').classList.add('hidden');
+        const back = document.getElementById(printPrevView || 'grade-select-view');
+        (back || document.getElementById('grade-select-view')).classList.remove('hidden');
+        updateNavButtons();
+        if(printPrevView === 'search-view' && typeof renderSearch === 'function') renderSearch();
+        window.scrollTo(0,0);
+    }
+
+    function renderPrintView(){
+        renderPrintSources();
+        renderPrintOptions();
+        renderPrintPages();
+    }
+
+    // ① ことばを えらぶ: 学年 → カテゴリー(タップで まとめて 足す/はずす)
+    function renderPrintSources(){
+        const sel = getPrintSel();
+        const selWords = new Set(sel.map(s=>parseItem(s).word));
+        const grades = document.getElementById('pv-grades');
+        grades.innerHTML = '';
+        grades.appendChild(el('span','pv-label','学年'));
+        [['grade3','3年'],['grade4','4年'],['grade5','5年'],['grade6','6年']].forEach(([g,label])=>{
+            const b = el('button','pv-chip' + (g === printGrade ? ' active' : ''), label);
+            b.onclick = ()=>{ printGrade = g; renderPrintSources(); };
+            grades.appendChild(b);
+        });
+        const cats = document.getElementById('pv-cats');
+        cats.innerHTML = '';
+        const data = allData[printGrade];
+        Object.keys(data).forEach(k=>{
+            const words = data[k].items.map(s=>parseItem(s).word);
+            const have = words.filter(w=>selWords.has(w)).length;
+            const b = el('button','pv-chip' + (have === words.length ? ' active' : have ? ' part' : ''), data[k].label_en);
+            b.title = data[k].label_jp;
+            b.onclick = ()=>{
+                const cur = getPrintSel();
+                if(have === words.length){
+                    const drop = new Set(words);
+                    setPrintSel(cur.filter(s=>!drop.has(parseItem(s).word)));
+                } else {
+                    setPrintSel(cur.concat(data[k].items));
+                    if(!printTitle) printTitle = data[k].label_en;
+                }
+                renderPrintView();
+            };
+            cats.appendChild(b);
+        });
+        const src = document.getElementById('pv-sources');
+        src.innerHTML = '';
+        const bank = getBank();
+        const bBank = el('button','pv-chip','📒 単語バンク (' + bank.length + ')');
+        bBank.disabled = !bank.length;
+        bBank.onclick = ()=>{ addToPrintSel(bank); if(!printTitle) printTitle = 'My Word Bank'; renderPrintView(); };
+        src.appendChild(bBank);
+        if(typeof getAllSets === 'function'){
+            const bSet = el('button','pv-chip','📚 単元セットから');
+            bSet.onclick = ()=>openSetsView();
+            src.appendChild(bSet);
+        }
+        if(sel.length){
+            const bSave = el('button','pv-chip','💾 セットに ほぞん');
+            bSave.onclick = savePrintSelAsSet;
+            src.appendChild(bSave);
+        }
+        const bClr = el('button','pv-chip','🗑 ぜんぶ はずす');
+        bClr.disabled = !sel.length;
+        bClr.onclick = ()=>{ setPrintSel([]); printTitle = ''; renderPrintView(); };
+        src.appendChild(bClr);
+        if(sel.length > 1){
+            const bMix = el('button','pv-chip','🔀 まぜる');
+            bMix.onclick = ()=>{ setPrintSel(shuffled(getPrintSel())); renderPrintView(); };
+            src.appendChild(bMix);
+        }
+        document.getElementById('pv-count').textContent = sel.length + '語';
+        const box = document.getElementById('pv-sel');
+        box.innerHTML = '';
+        if(!sel.length){
+            box.appendChild(el('div','pv-note','カテゴリーを タップするか、🔎 さがす で えらんだ ことばが ここに 入ります'));
+        }
+        sel.forEach(s=>{
+            const it = parseItem(s);
+            const d = el('div','pv-sel-item');
+            d.title = it.word + '（タップで はずす）';
+            const im = el('img'); fallbackImg(im, it.word); im.src = it.img; im.loading = 'lazy';
+            d.appendChild(im);
+            d.onclick = ()=>{ setPrintSel(getPrintSel().filter(x=>x !== s)); renderPrintView(); };
+            box.appendChild(d);
+        });
+        const t = document.getElementById('pv-title');
+        if(document.activeElement !== t) t.value = printTitle;
+    }
+
+    // ② つくるものの せってい
+    function renderPrintOptions(){
+        const o = printOpts;
+        document.querySelectorAll('#pv-kind button').forEach(b=>{
+            b.classList.toggle('active', b.dataset.kind === o.kind);
+            b.onclick = ()=>setPrintOpt('kind', b.dataset.kind);
+        });
+        const box = document.getElementById('pv-opts');
+        box.innerHTML = '';
+        const row = (label)=>{ const r = el('div','pv-row'); r.appendChild(el('span','pv-label',label)); box.appendChild(r); return r; };
+        const choice = (r, key, pairs)=>pairs.forEach(([v,label])=>{
+            const b = el('button','pv-chip' + (o[key] === v ? ' active' : ''), label);
+            b.onclick = ()=>setPrintOpt(key, v);
+            r.appendChild(b);
+            return b;
+        });
+        if(o.kind === 'cards'){
+            choice(row('1ページに'), 'per', [[1,'1枚（大）'],[4,'4枚'],[8,'8枚'],[16,'16枚']]);
+            choice(row('ラベル'), 'label', [[true,'あり（英語つき）'],[false,'なし（絵だけ）']]);
+        } else if(o.kind === 'karuta'){
+            choice(row('取り札の かど'), 'karutaMark', [[true,'頭文字マークあり'],[false,'なし']]);
+            choice(row('読み札'), 'karutaYomi', [[true,'つける'],[false,'つけない']]);
+            box.appendChild(el('div','pv-note','取り札は 絵だけ（1ページ8枚）。読み札は 英語＋小さな絵（1ページ16枚）。'));
+        } else if(o.kind === 'bingo'){
+            choice(row('マス'), 'bingoSize', [[3,'3×3'],[4,'4×4'],[5,'5×5']]);
+            const r = row('枚数');
+            const n = el('input','pv-input pv-num'); n.type = 'number'; n.min = 1; n.max = 60; n.value = o.bingoCount;
+            n.onchange = ()=>setPrintOpt('bingoCount', Math.max(1, Math.min(60, parseInt(n.value, 10) || 1)));
+            r.appendChild(n);
+            r.appendChild(el('span','pv-label','枚（1枚ずつ 中身と じゅんばんが ちがいます）'));
+            const fr = row('まん中');
+            choice(fr, 'bingoFree', [[true,'FREE'],[false,'ことば']]);
+            if(o.bingoSize % 2 === 0) fr.querySelectorAll('button').forEach(b=>{ b.disabled = true; });
+            choice(row('1ページに'), 'bingoTwoUp', [[false,'1枚'],[true,'2枚']]);
+            choice(row('ラベル'), 'bingoLabel', [[true,'あり'],[false,'なし（絵だけ）']]);
+            choice(row('先生用'), 'bingoCall', [[true,'よみあげリストを つける'],[false,'つけない']]);
+            const need = o.bingoSize * o.bingoSize - ((o.bingoFree && o.bingoSize % 2) ? 1 : 0);
+            const have = getPrintSel().length;
+            if(have && have < need) box.appendChild(el('div','pv-note', `ことばが ${need - have}語 たりないので、のこりは ★FREE に なります（${need}語 あると ぜんぶ ことばに なります）`));
+        } else {
+            choice(row('かたち'), 'listMode', [['write','かきこみ（8語）'],['list','いちらん（24語）']]);
+            if(o.listMode === 'write') choice(row('お手本'), 'listModel', [['trace','うすい字（なぞる）'],['black','こい字（見て書く）'],['none','なし（テスト）']]);
+        }
+        const t = document.getElementById('pv-title');
+        t.oninput = ()=>{ printTitle = t.value; renderPrintPages(); };
+    }
+    function setPrintOpt(key, v){
+        printOpts[key] = v;
+        saveJSON(PRINT_OPT_KEY, printOpts);
+        renderPrintOptions();
+        renderPrintPages();
+    }
+
+    // ── 紙の部品 ──
+    const PAGE = { w:210, h:297, m:10 };
+    function newPage(land){ return el('div','pp-page' + (land ? ' land' : '')); }
+    function mm(v){ return v.toFixed(2) + 'mm'; }
+    // 絵を w×h(mm) の わくに おさめる。label=false なら 下の ラベル帯を きりおとす
+    function picBox(item, w, h, label){
+        const full = label || isLetterImg(item);
+        const aspect = full ? 1040/720 : 1040/505;
+        let pw = Math.min(w, h * aspect); const ph = pw / aspect;
+        const box = el('div','pp-pic' + (full ? ' full' : ''));
+        box.style.width = mm(pw); box.style.height = mm(ph);
+        const im = el('img'); fallbackImg(im, item.word); im.src = item.img; im.alt = item.word;
+        box.appendChild(im);
+        return box;
+    }
+    function gridPage(land, cols, rows, gapMM){
+        const p = newPage(land);
+        const W = (land ? PAGE.h : PAGE.w) - PAGE.m*2, H = (land ? PAGE.w : PAGE.h) - PAGE.m*2;
+        const g = el('div','pp-grid');
+        g.style.width = mm(W); g.style.height = mm(H);
+        g.style.gridTemplateColumns = `repeat(${cols}, 1fr)`; g.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+        g.style.gap = mm(gapMM || 0);
+        p.appendChild(g);
+        return { page:p, grid:g, cw:(W - (cols-1)*(gapMM||0))/cols, ch:(H - (rows-1)*(gapMM||0))/rows };
+    }
+    function chunk(arr, n){ const out = []; for(let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; }
+    function headBlock(title, withName){
+        const h = el('div','pp-head');
+        h.appendChild(el('div','pp-title', title || ''));
+        if(withName){
+            const n = el('div','pp-name');
+            n.append(el('span'), ' 年 ', el('span'), ' 組  なまえ ', Object.assign(el('span'), { className:'long' }));
+            h.appendChild(n);
+        }
+        return h;
+    }
+    // 英語の4線(SVG)。model: 'black' | 'trace' | 'none'
+    function fourLine(w, h, word, model){
+        const NS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        svg.setAttribute('width', w + 'mm'); svg.setAttribute('height', h + 'mm');
+        const b = h * 0.8, top = h * 0.1;
+        const ys = [top, top + b*0.3, top + b*0.7, top + b];
+        ys.forEach((y, i)=>{
+            const l = document.createElementNS(NS, 'line');
+            l.setAttribute('x1', 0); l.setAttribute('x2', w); l.setAttribute('y1', y); l.setAttribute('y2', y);
+            l.setAttribute('stroke', i === 2 ? '#e17055' : '#9aa5ab');
+            l.setAttribute('stroke-width', i === 2 ? 0.35 : 0.25);
+            if(i === 1) l.setAttribute('stroke-dasharray', '1.2 0.8');
+            svg.appendChild(l);
+        });
+        if(word && model !== 'none'){
+            const t = document.createElementNS(NS, 'text');
+            const fs = b * 0.4 / 0.52;
+            t.setAttribute('x', 1.5); t.setAttribute('y', ys[2]);
+            t.setAttribute('font-size', fs.toFixed(2));
+            t.setAttribute('font-family', "'UD Digi Kyokasho NK-R','UD デジタル 教科書体 NK-R','UD Digi Kyokasho N-R',Arial,sans-serif");
+            t.setAttribute('fill', model === 'trace' ? '#c8ced2' : '#222');
+            const est = word.length * fs * 0.55, room = w - 3;
+            if(est > room){ t.setAttribute('textLength', room); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+            t.textContent = word;
+            svg.appendChild(t);
+        }
+        return svg;
+    }
+    function footer(p, text){ p.appendChild(el('div','pp-foot', text)); }
+
+    // ── 絵カード ──
+    const CARD_LAYOUT = { 1:{ land:true, c:1, r:1 }, 4:{ land:true, c:2, r:2 }, 8:{ land:false, c:2, r:4 }, 16:{ land:true, c:4, r:4 } };
+    function buildCardPages(items, o){
+        const L = CARD_LAYOUT[o.per] || CARD_LAYOUT[8];
+        return chunk(items, L.c * L.r).map(part=>{
+            const g = gridPage(L.land, L.c, L.r, 0);
+            part.forEach(it=>{
+                const cell = el('div','pp-cell');
+                cell.appendChild(picBox(it, g.cw - 4, g.ch - 4, o.label));
+                g.grid.appendChild(cell);
+            });
+            return g.page;
+        });
+    }
+
+    // ── かるた札: 取り札(絵だけ) + 読み札(英語) ──
+    function buildKarutaPages(items, o){
+        const pages = chunk(items, 8).map(part=>{
+            const g = gridPage(false, 2, 4, 3);
+            part.forEach(it=>{
+                const cell = el('div','pp-cell pp-karuta');
+                if(o.karutaMark){
+                    const ch = (it.word.match(/[A-Za-z0-9]/) || [''])[0];
+                    cell.appendChild(el('div','pp-mark', ch));
+                }
+                cell.appendChild(picBox(it, g.cw - 8, g.ch - 6, false));
+                g.grid.appendChild(cell);
+            });
+            footer(g.page, '取り札');
+            return g.page;
+        });
+        if(o.karutaYomi){
+            chunk(items, 16).forEach(part=>{
+                const g = gridPage(false, 2, 8, 0);
+                part.forEach(it=>{
+                    const cell = el('div','pp-cell');
+                    const r = el('div','pp-yomi-row');
+                    r.appendChild(picBox(it, 36, 24, false));
+                    const y = el('div','pp-yomi', it.word);
+                    y.style.fontSize = mm(it.word.length > 16 ? 5 : it.word.length > 10 ? 6.5 : 8.5);
+                    r.appendChild(y);
+                    cell.appendChild(r);
+                    g.grid.appendChild(cell);
+                });
+                footer(g.page, '読み札');
+                pages.push(g.page);
+            });
+        }
+        return pages;
+    }
+
+    // ── ビンゴ用紙: 1枚ずつ 中身と じゅんばんを まぜる ──
+    function makeBingoSheet(pool, size, free){
+        const n = size * size;
+        const center = (free && size % 2) ? Math.floor(n / 2) : -1;
+        const need = n - (center >= 0 ? 1 : 0);
+        const words = shuffled(pool).slice(0, need);
+        const cells = words.map(w=>({ item:w }));
+        while(cells.length < need) cells.push({ free:true });
+        const mixed = shuffled(cells);
+        if(center >= 0) mixed.splice(center, 0, { free:true });
+        return mixed;
+    }
+    function bingoBlock(sheet, size, S, label, title, no, headH){
+        const wrap = el('div','pp-bingo');
+        wrap.style.position = 'relative';
+        const t = el('div','pp-bingo-title', 'BINGO');
+        t.style.fontSize = mm(headH * 0.45);
+        wrap.appendChild(t);
+        const h = headBlock(title, true);
+        h.style.width = mm(PAGE.w - PAGE.m*2); h.style.marginBottom = mm(3);
+        h.querySelector('.pp-title').style.fontSize = mm(4.5);
+        wrap.appendChild(h);
+        const g = el('div','pp-bingo-grid');
+        g.style.width = mm(S); g.style.height = mm(S);
+        g.style.gridTemplateColumns = `repeat(${size}, 1fr)`; g.style.gridTemplateRows = `repeat(${size}, 1fr)`;
+        const c = S / size;
+        sheet.forEach(cell=>{
+            const d = el('div');
+            if(cell.free){
+                const f = el('div','pp-free', '★');
+                f.style.fontSize = mm(c * 0.38);
+                const s = el('small', null, 'FREE'); s.style.fontSize = mm(c * 0.14);
+                f.appendChild(s);
+                d.appendChild(f);
+            } else {
+                d.appendChild(picBox(cell.item, c - 2, c - 2, label));
+            }
+            g.appendChild(d);
+        });
+        wrap.appendChild(g);
+        wrap.appendChild(Object.assign(el('div','pp-bingo-no', 'No.' + no)));
+        return wrap;
+    }
+    function buildBingoPages(items, o){
+        const size = o.bingoSize, count = o.bingoCount;
+        const pages = [];
+        const contentW = PAGE.w - PAGE.m*2;
+        if(o.bingoTwoUp){
+            const half = (PAGE.h - PAGE.m*2) / 2;
+            const headH = 24, S = Math.min(contentW, half - headH - 8);
+            for(let i = 0; i < count; i += 2){
+                const p = newPage(false);
+                for(let k = 0; k < 2 && i + k < count; k++){
+                    const b = bingoBlock(makeBingoSheet(items, size, o.bingoFree), size, S, o.bingoLabel, printTitle, i + k + 1, headH);
+                    b.style.height = mm(half); b.style.boxSizing = 'border-box';
+                    if(k === 0){ b.style.borderBottom = '0.3mm dashed #b2bec3'; }
+                    else { b.style.paddingTop = mm(4); }
+                    p.appendChild(b);
+                }
+                pages.push(p);
+            }
+        } else {
+            const headH = 30, S = Math.min(contentW, PAGE.h - PAGE.m*2 - headH - 14);
+            for(let i = 0; i < count; i++){
+                const p = newPage(false);
+                p.appendChild(bingoBlock(makeBingoSheet(items, size, o.bingoFree), size, S, o.bingoLabel, printTitle, i + 1, headH));
+                pages.push(p);
+            }
+        }
+        if(o.bingoCall){
+            chunk(items, 64).forEach((part, pi)=>{
+                const p = newPage(false);
+                p.appendChild(headBlock('よみあげリスト' + (printTitle ? '：' + printTitle : '') + (pi ? '（つづき）' : ''), false));
+                const list = el('div','pp-call');
+                part.forEach(it=>{
+                    const d = el('div');
+                    d.appendChild(el('span','box'));
+                    d.appendChild(picBox(it, 12, 9, false));
+                    d.appendChild(el('span', null, it.word));
+                    list.appendChild(d);
+                });
+                p.appendChild(list);
+                footer(p, '先生用');
+                pages.push(p);
+            });
+        }
+        return pages;
+    }
+
+    // ── 単語リスト(ワークシート)──
+    function buildListPages(items, o){
+        const W = PAGE.w - PAGE.m*2;
+        const pages = [];
+        if(o.listMode === 'list'){
+            chunk(items, 24).forEach((part, pi)=>{
+                const p = newPage(false);
+                p.appendChild(headBlock(printTitle, true));
+                const g = el('div');
+                g.style.display = 'grid'; g.style.gridTemplateColumns = '1fr 1fr'; g.style.columnGap = mm(6);
+                const rowH = (PAGE.h - PAGE.m*2 - 16) / 12;
+                part.forEach((it, i)=>{
+                    const r = el('div','pp-list-row'); r.style.height = mm(rowH);
+                    r.appendChild(el('div','pp-num', String(pi*24 + i + 1)));
+                    r.appendChild(picBox(it, 26, rowH - 3, false));
+                    r.appendChild(fourLine(W/2 - 40, rowH - 4, it.word, 'black'));
+                    g.appendChild(r);
+                });
+                // 2れつ目が 上から ならぶように 左→右ではなく 上→下の じゅんに する
+                g.style.gridAutoFlow = 'column'; g.style.gridTemplateRows = `repeat(12, ${mm(rowH)})`;
+                p.appendChild(g);
+                pages.push(p);
+            });
+        } else {
+            chunk(items, 8).forEach((part, pi)=>{
+                const p = newPage(false);
+                p.appendChild(headBlock(printTitle, true));
+                const rowH = (PAGE.h - PAGE.m*2 - 16) / 8;
+                part.forEach((it, i)=>{
+                    const r = el('div','pp-list-row'); r.style.height = mm(rowH);
+                    r.appendChild(el('div','pp-num', String(pi*8 + i + 1)));
+                    r.appendChild(picBox(it, 42, rowH - 4, false));
+                    const rest = W - 6 - 42 - 9;
+                    const col = el('div'); col.style.display = 'flex'; col.style.flexDirection = 'column'; col.style.gap = mm(1);
+                    col.appendChild(fourLine(rest, (rowH - 3) / 2, it.word, o.listModel));
+                    col.appendChild(fourLine(rest, (rowH - 3) / 2, '', 'none'));
+                    r.appendChild(col);
+                    p.appendChild(r);
+                });
+                pages.push(p);
+            });
+        }
+        return pages;
+    }
+
+    function renderPrintPages(){
+        const box = document.getElementById('print-pages');
+        if(!box) return;
+        box.innerHTML = '';
+        const items = getPrintSel().map(parseItem);
+        const o = printOpts;
+        let pages = [];
+        if(items.length){
+            if(o.kind === 'cards') pages = buildCardPages(items, o);
+            else if(o.kind === 'karuta') pages = buildKarutaPages(items, o);
+            else if(o.kind === 'bingo') pages = buildBingoPages(items, o);
+            else pages = buildListPages(items, o);
+        }
+        pages.forEach(p=>box.appendChild(p));
+        document.getElementById('pv-pages').textContent = pages.length ? `${pages.length}ページ（A4）` : 'ことばを えらんでね';
+        document.getElementById('pv-print-btn').disabled = !pages.length;
+        fitPrintPreview();
+    }
+    // 画面の見本は はばに あわせて ちいさく 見せる(いんさつは 実寸)
+    function fitPrintPreview(){
+        const box = document.getElementById('print-pages');
+        if(!box || !box.firstChild) return;
+        const mmPx = 96 / 25.4;
+        const widest = (box.querySelector('.pp-page.land') ? PAGE.h : PAGE.w) * mmPx;
+        const avail = document.getElementById('print-view').clientWidth - 8;
+        box.style.zoom = widest > avail ? (avail / widest).toFixed(3) : 1;
+    }
+    window.addEventListener('resize', ()=>{ const v = document.getElementById('print-view'); if(v && !v.classList.contains('hidden')) fitPrintPreview(); });
+
+    // 絵が ぜんぶ よみこまれてから いんさつ画面を ひらく(欠けて いんさつされるのを ふせぐ)
+    async function doPrint(){
+        const imgs = Array.from(document.querySelectorAll('#print-pages img'));
+        await Promise.race([
+            Promise.all(imgs.map(im => im.complete ? null : new Promise(r=>{ im.addEventListener('load', r, { once:true }); im.addEventListener('error', r, { once:true }); }))),
+            new Promise(r=>setTimeout(r, 8000))
+        ]);
+        window.print();
+    }
+
+    // ===== 🔎 ことばを さがす: ぜんぶの学年の カードを 英語で しぼりこむ =====
+    // ならびは「ぴったり → はじまりが同じ → とちゅうの語の はじまり → どこかに ふくむ」。大文字小文字は 区別しない。
+    let searchIndexCache = null;
+    function getSearchIndex(){
+        if(searchIndexCache) return searchIndexCache;
+        const map = new Map();
+        ['grade3','grade4','grade5','grade6'].forEach(g=>{
+            Object.keys(allData[g]).forEach(c=>{
+                const cat = allData[g][c];
+                cat.items.forEach(s=>{
+                    const it = parseItem(s);
+                    const where = SPEECH_GRADE_LABEL[g] + ' ' + cat.label_en;
+                    if(map.has(it.word)){ map.get(it.word).where.push(where); return; }
+                    map.set(it.word, { s, word:it.word, img:it.img, lower:it.word.toLowerCase(), where:[where],
+                                       catText:(cat.label_en + ' ' + cat.label_jp).toLowerCase() });
+                });
+            });
+        });
+        searchIndexCache = Array.from(map.values());
+        return searchIndexCache;
+    }
+    function normSearch(q){ return String(q || '').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim(); }
+    function searchWords(q){
+        q = normSearch(q);
+        if(!q) return [];
+        const out = [];
+        getSearchIndex().forEach(e=>{
+            let rank = -1;
+            if(e.lower === q) rank = 0;
+            else if(e.lower.startsWith(q)) rank = 1;
+            else if(e.lower.indexOf(' ' + q) >= 0 || e.lower.indexOf('-' + q) >= 0) rank = 2;
+            else if(e.lower.indexOf(q) >= 0) rank = 3;
+            else if(e.catText.indexOf(q) >= 0) rank = 4;   // カテゴリー名(日本語でも)に あう
+            if(rank >= 0) out.push({ e, rank });
+        });
+        out.sort((a,b)=> a.rank - b.rank || a.e.word.length - b.e.word.length || a.e.lower.localeCompare(b.e.lower));
+        return out.map(x=>x.e);
+    }
+
+    function openSearchView(){
+        ['grade-select-view','home-view','print-view'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+        document.getElementById('search-view').classList.remove('hidden');
+        updateNavButtons();
+        renderSearch();
+        window.scrollTo(0,0);
+        const inp = document.getElementById('search-input');
+        try{ inp.focus({ preventScroll:true }); }catch(e){}
+    }
+    function clearSearch(){ const i = document.getElementById('search-input'); i.value = ''; renderSearch(); i.focus(); }
+
+    const SEARCH_LIMIT = 200;
+    function renderSearch(){
+        const q = document.getElementById('search-input').value;
+        const box = document.getElementById('search-results');
+        const hits = searchWords(q);
+        box.innerHTML = '';
+        const printSet = new Set(getPrintSel().map(s=>parseItem(s).word));
+        document.getElementById('search-go-print').textContent = `🖨 いんさつへ（${printSet.size}）`;
+        document.getElementById('search-add-all').style.display = hits.length > 1 ? '' : 'none';
+        const count = document.getElementById('search-count');
+        if(!normSearch(q)){
+            count.textContent = '';
+            box.innerHTML = `<div class="search-hint" style="grid-column:1/-1">ぜんぶで ${getSearchIndex().length}語 の カードから さがせるよ<br>れい: <b>ap</b> → apple, April …　<b>ball</b> → baseball, dodgeball …</div>`;
+            return;
+        }
+        count.textContent = hits.length ? `${hits.length}こ みつかったよ` + (hits.length > SEARCH_LIMIT ? `（はじめの ${SEARCH_LIMIT}こ）` : '') : '';
+        if(!hits.length){
+            box.innerHTML = '<div class="search-hint" style="grid-column:1/-1">みつからなかったよ。つづりを たしかめてね</div>';
+            return;
+        }
+        const nq = normSearch(q);
+        hits.slice(0, SEARCH_LIMIT).forEach(e=>{
+            const card = el('div', 'search-card' + (printSet.has(e.word) ? ' in-print' : ''));
+            const pic = el('div','sc-img');
+            const im = el('img'); fallbackImg(im, e.word); im.src = e.img; im.loading = 'lazy';
+            pic.appendChild(im);
+            card.appendChild(pic);
+            const label = el('div','sc-cat');
+            const at = e.lower.indexOf(nq);
+            if(at >= 0){
+                const w = el('div'); w.style.cssText = 'font-weight:800; text-align:center; font-family:Fredoka One, sans-serif; font-size:1rem; padding:2px 4px 0; word-break:break-word;';
+                w.append(e.word.slice(0, at), Object.assign(el('mark','sc-hit'), { textContent:e.word.slice(at, at + nq.length) }), e.word.slice(at + nq.length));
+                card.appendChild(w);
+            }
+            label.textContent = e.where.join(' / ');
+            label.title = label.textContent;
+            card.appendChild(label);
+            const btns = el('div','sc-btns');
+            const sp = el('button','sc-btn speak','🔊'); sp.title = 'きく'; sp.onclick = ()=>speak(e.word);
+            const ht = el('button','sc-btn heart' + (isInBank(e.s) ? ' saved' : ''),'♥'); ht.title = '単語バンクに 入れる';
+            ht.onclick = (ev)=>toggleHeart(ev, e.s, ht);
+            const pr = el('button','sc-btn prn' + (printSet.has(e.word) ? ' on' : ''),'🖨'); pr.title = 'いんさつに 入れる / はずす';
+            pr.onclick = ()=>{
+                const cur = getPrintSel();
+                if(cur.some(s=>parseItem(s).word === e.word)) setPrintSel(cur.filter(s=>parseItem(s).word !== e.word));
+                else setPrintSel(cur.concat([e.s]));
+                renderSearch();
+            };
+            btns.append(sp, ht, pr);
+            card.appendChild(btns);
+            box.appendChild(card);
+        });
+    }
+    function searchAddAllToPrint(){
+        addToPrintSel(searchWords(document.getElementById('search-input').value).slice(0, SEARCH_LIMIT).map(e=>e.s));
+        renderSearch();
+    }
+    document.getElementById('search-input').addEventListener('input', renderSearch);
+    document.getElementById('search-input').addEventListener('keydown', e=>{ if(e.key === 'Enter') e.target.blur(); });
+
+    // ===== 📚 単元セット: 学年×単元の ことばの まとまり =====
+    // 初期データは Englishapp(学年別アプリ)の apps/ 各アプリが つかっている語彙のうち、
+    // この絵じてんに カードが ある ことばを 単元ごとに あつめたもの。単元名は ポータルの APPS と そろえてある。
+    // 先生が つくった セットは この端末の localStorage にだけ ほぞんし、URL(#set=…)で 共有できる。
+    const UNIT_SETS = [
+        { id:"g3_u1", grade:"grade3", unit:"Unit 1", name:"世界のあいさつ", icon:"🌏", app:"せかいのあいさつ図鑑",
+          items:["Japan", "America", "China", "Korea", "India", "Kenya", "Finland", "France", "Hello", "Konnichiwa", "Nihao", "Namaste", "Bonjour"] },
+        { id:"g3_u2", grade:"grade3", unit:"Unit 2", name:"きもちの表現", icon:"😊", app:"きもちジェスチャーカード",
+          items:["happy", "fine", "good", "sad", "angry", "tired", "hungry", "sleepy", "thirsty", "scared"] },
+        { id:"g3_u3", grade:"grade3", unit:"Unit 3", name:"かず", icon:"🔢", app:"すうじかくれんぼゲーム",
+          items:["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "cat", "dog", "rabbit", "bird", "apple", "banana", "stars", "ball", "pencil", "fish"] },
+        { id:"g3_u45", grade:"grade3", unit:"Unit 4\u30fb5", name:"すきなもの", icon:"📊", app:"すきなものアンケート&グラフ",
+          items:["red", "blue", "yellow", "green", "pink", "purple", "black", "white", "baseball", "soccer", "tennis", "swimming", "basketball", "dodgeball", "apple", "banana", "pizza", "curry and rice", "ice cream", "melon"] },
+        { id:"g3_u6", grade:"grade3", unit:"Unit 6", name:"アルファベット大文字", icon:"🅰️", app:"アルファベット大文字かるた",
+          items:["A=a_capital", "B=b_capital", "C=c_capital", "D=d_capital", "E=e_capital", "F=f_capital", "G=g_capital", "H=h_capital", "I=i_capital", "J=j_capital", "K=k_capital", "L=l_capital", "M=m_capital", "N=n_capital", "O=o_capital", "P=p_capital", "Q=q_capital", "R=r_capital", "S=s_capital", "T=t_capital", "U=u_capital", "V=v_capital", "W=w_capital", "X=x_capital", "Y=y_capital", "Z=z_capital", "apple", "banana", "cat", "dog", "elephant", "fish", "gorilla", "hat", "ice cream", "lion", "monkey", "notebook", "orange=orange_color", "pig", "rabbit", "sun", "tiger", "watch=watch_item", "zebra"] },
+        { id:"g3_u7", grade:"grade3", unit:"Unit 7", name:"色とかたち", icon:"🎁", app:"This is for you カードメーカー",
+          items:["red", "blue", "yellow", "green", "pink", "purple", "orange=orange_color", "white", "circle", "square", "rectangle", "triangle", "heart", "star", "diamond", "flower"] },
+        { id:"g3_u8", grade:"grade3", unit:"Unit 8", name:"なぞなぞ", icon:"❓", app:"What's this? なぞなぞビルダー",
+          items:["cat", "dog", "rabbit", "elephant", "lion", "apple", "banana", "melon", "pizza", "star"] },
+        { id:"g3_u9", grade:"grade3", unit:"Unit 9", name:"どうぶつ・からだ", icon:"🐘", app:"どうぶつ・からだ神経衰弱",
+          items:["cat", "dog", "rabbit", "bird", "elephant", "lion", "monkey", "panda", "tiger", "bear", "head", "eye", "ear", "nose", "mouth", "hand", "leg", "shoulder"] },
+        { id:"g4_u2", grade:"grade4", unit:"Unit 2", name:"天気と服そう", icon:"☀️", app:"天気&服装コーディネート",
+          items:["sunny", "rainy", "cloudy", "snowy", "windy", "cap", "T-shirt"] },
+        { id:"g4_u3", grade:"grade4", unit:"Unit 3", name:"曜日", icon:"📅", app:"曜日タイムテーブルビルダー",
+          items:["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "play soccer", "play the piano", "swim", "watch TV", "jump rope", "play cards", "read", "study"] },
+        { id:"g4_u4", grade:"grade4", unit:"Unit 4", name:"時こく", icon:"🕐", app:"なんじなにをする?時計アプリ",
+          items:["get up", "eat breakfast", "go to school", "study", "eat lunch", "play", "do my homework", "eat dinner", "watch TV", "take a bath", "go to bed", "breakfast time", "lunch time", "snack time", "dinner time", "bath time", "bed time", "AM", "PM"] },
+        { id:"g4_u5", grade:"grade4", unit:"Unit 5", name:"文房具", icon:"✏️", app:"文房具ショップごっこ",
+          items:["pen", "pencil", "eraser", "ruler", "notebook", "scissors=scissors_janken", "marker", "crayon", "pencil case"] },
+        { id:"g4_u6", grade:"grade4", unit:"Unit 6", name:"アルファベット小文字", icon:"🔡", app:"小文字タイピング&神経衰弱",
+          items:["a=a_small", "b=b_small", "c=c_small", "d=d_small", "e=e_small", "f=f_small", "g=g_small", "h=h_small", "i=i_small", "j=j_small", "k=k_small", "l=l_small", "m=m_small", "n=n_small", "o=o_small", "p=p_small", "q=q_small", "r=r_small", "s=s_small", "t=t_small", "u=u_small", "v=v_small", "w=w_small", "x=x_small", "y=y_small", "z=z_small"] },
+        { id:"g4_u7", grade:"grade4", unit:"Unit 7", name:"たべもの", icon:"🍕", app:"オリジナルジュース・ピザ作り / オリジナルヨーグルトサラダをつくろう",
+          items:["apple", "banana", "orange=orange_color", "grapes", "strawberry", "melon", "peach", "pineapple", "kiwi fruit", "tomato", "onion", "green pepper", "mushroom", "corn", "sausage", "bacon", "cheese", "pizza", "watermelon", "cherry", "Japanese pear"] },
+        { id:"g4_u8", grade:"grade4", unit:"Unit 8", name:"道案内", icon:"🏫", app:"学校道案内メーカー",
+          items:["library", "gym", "music room", "science room", "computer room", "teachers' office", "classroom", "entrance", "swimming pool", "playground", "Go straight=go straight", "Turn right=turn right", "Turn left=turn left", "Stop=stop"] },
+        { id:"g4_u9", grade:"grade4", unit:"Unit 9", name:"1日の生活", icon:"🌅", app:"まいにちのタイムライン日課",
+          items:["get up", "wash my face", "eat breakfast", "go to school", "study", "eat lunch", "play with my friends", "go home", "do my homework", "eat dinner", "watch TV", "take a bath", "go to bed", "brush my teeth", "clean my room", "wash the dishes", "take out the garbage", "walk the dog", "play tag", "play cards", "play dodgeball", "jump rope", "play soccer", "play the piano", "play the recorder"] },
+        { id:"g5_u1", grade:"grade5", unit:"Unit 1", name:"自己紹介", icon:"🪪", app:"名前スペリング&自己紹介カード",
+          items:["red", "blue", "yellow", "green", "pink", "purple", "black", "orange=orange_color", "soccer", "baseball", "basketball", "tennis", "swimming", "dodgeball", "pizza", "sushi", "curry and rice", "ramen", "ice cream", "hamburger"] },
+        { id:"g5_u2", grade:"grade5", unit:"Unit 2", name:"誕生日", icon:"🎂", app:"バースデーカレンダー",
+          items:["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "cake", "ball", "smartphone", "racket", "jump rope", "cap", "T-shirt", "flower", "dog", "crayon"] },
+        { id:"g5_u3", grade:"grade5", unit:"Unit 3", name:"将来の夢", icon:"💭", app:"将来の夢マッチング",
+          items:["Japanese", "math", "science", "social studies", "music", "arts and crafts", "P.E.=PE", "English", "home economics", "calligraphy", "teacher", "doctor", "vet", "cook", "soccer player", "baseball player", "singer", "florist", "game creator", "astronaut", "firefighter", "baker"] },
+        { id:"g5_u4", grade:"grade5", unit:"Unit 4", name:"できること", icon:"🦸", app:"マイヒーロー紹介ジェネレーター",
+          items:["father", "mother", "brother", "sister", "grandfather", "grandmother", "friend", "teacher", "swim", "cook", "dance", "sing well", "run fast", "play the piano", "play the guitar", "play the recorder", "play soccer", "ride a unicycle", "jump rope", "draw"] },
+        { id:"g5_u5", grade:"grade5", unit:"Unit 5", name:"道案内", icon:"🗺️", app:"道案内マップアプリ",
+          items:["post office", "hospital", "station", "park", "supermarket", "library", "school", "police station", "convenience store", "flower shop", "restaurant", "fire station", "Go straight=go straight", "Turn right=turn right", "Turn left=turn left"] },
+        { id:"g5_u6", grade:"grade5", unit:"Unit 6", name:"レストラン", icon:"🍔", app:"バーチャルレストラン注文",
+          items:["hamburger", "pizza", "spaghetti", "curry and rice", "sandwich", "salad", "steak", "soup", "orange juice", "tea", "milk", "soda", "water", "ice cream", "cake", "pudding", "donut", "yogurt"] },
+        { id:"g5_u7", grade:"grade5", unit:"Unit 7", name:"季節と行事", icon:"🎲", app:"季節と行事すごろく",
+          items:["spring", "summer", "fall", "winter", "the Doll Festival", "the Star Festival", "a fireworks festival", "a summer festival", "setsubun", "a snow festival"] },
+        { id:"g5_u8", grade:"grade5", unit:"Unit 8", name:"ヒーロー紹介", icon:"🎤", app:"マイヒーロー投票&スピーチカード",
+          items:["father", "mother", "brother", "sister", "grandfather", "grandmother", "friend", "teacher", "soccer player", "singer", "kind", "funny", "cool=cool_nice", "smart", "brave", "strong", "cheerful", "friendly", "cooking", "singing", "dancing", "drawing pictures", "playing the piano", "swimming", "running"] },
+        { id:"g6_u1", grade:"grade6", unit:"Unit 1", name:"自己紹介", icon:"🙋", app:"自己紹介プロフィールカード",
+          items:["Japan", "America", "Australia", "China", "Korea", "France", "Italy", "Brazil", "India", "Canada", "Egypt", "Kenya", "dog", "cat", "rabbit", "panda", "lion", "dolphin", "penguin", "koala", "soccer", "baseball", "basketball", "tennis", "swimming", "dancing", "music", "cooking", "pizza", "sushi", "ice cream"] },
+        { id:"g6_u2", grade:"grade6", unit:"Unit 2", name:"学校生活", icon:"🚌", app:"スクールライフ比較アプリ",
+          items:["always", "usually", "sometimes", "never", "play soccer", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] },
+        { id:"g6_u3", grade:"grade6", unit:"Unit 3", name:"世界の国", icon:"🌍", app:"世界の国紹介ポスタービルダー",
+          items:["Italy", "America", "Australia", "France", "China", "Korea", "Egypt", "Brazil", "India", "beautiful", "famous", "exciting", "delicious", "big", "wonderful", "pizza", "spaghetti", "noodles", "cheese"] },
+        { id:"g6_u4", grade:"grade6", unit:"Unit 4", name:"夏の思い出", icon:"🏖️", app:"サマーバケーション思い出マップ",
+          items:["beach", "mountain", "river", "zoo", "aquarium", "museum", "a fireworks festival", "hot spring", "swimming", "fishing", "watermelon", "ice cream", "curry and rice", "noodles", "fun", "great", "exciting", "delicious", "beautiful", "nice", "went", "ate", "saw", "enjoyed"] },
+        { id:"g6_u5", grade:"grade6", unit:"Unit 5", name:"食物連鎖", icon:"🦈", app:"食物連鎖クイズビルダー",
+          items:["seaweed", "shrimp", "crab", "squid", "octopus", "shark", "whale", "grass", "grasshopper", "mouse", "frog", "snake", "owl", "eagle"] },
+        { id:"g6_u6", grade:"grade6", unit:"Unit 6", name:"食べ物と国", icon:"🍚", app:"フードマップ食材の国調べ",
+          items:["Japan", "the U.S.=the_US", "Canada", "Australia", "Brazil", "Chile", "the Philippines", "New Zealand", "rice", "corn", "beef", "pork", "chicken", "salmon", "shrimp", "banana", "kiwi fruit"] },
+        { id:"g6_u7", grade:"grade6", unit:"Unit 7", name:"思い出", icon:"📔", app:"ベストメモリーアルバムメーカー",
+          items:["sports day", "school trip", "music festival", "field trip", "swimming meet", "drama festival", "camping trip", "volunteer day", "graduation ceremony", "mountain", "sea", "museum", "gym", "fun", "exciting", "great", "wonderful", "delicious", "saw", "ate", "enjoyed", "played"] },
+        { id:"g6_u8", grade:"grade6", unit:"Unit 8", name:"将来の夢", icon:"🌟", app:"将来の夢プレゼンカード",
+          items:["brass band", "soccer team", "baseball team", "basketball team", "tennis team", "volleyball team", "table tennis team", "track team", "science club", "drama club", "dance club", "singing", "running", "swimming", "cooking", "drawing pictures", "playing the piano", "math", "English", "teacher", "doctor", "vet", "cook", "soccer player", "baseball player", "singer", "game creator", "astronaut", "nurse", "firefighter", "comedian"] }
+    ];
+    const MY_SETS_KEY = 'pdMySets';
+    let setsTab = null;          // 'grade3'…'grade6' | 'mine'
+    let setsOpenId = null;       // ひらいている セット
+    let setsShared = null;       // URL で うけとった セット(まだ ほぞんしていない)
+    let setEditor = null;        // { id, name, items }
+
+    function getMySets(){
+        const a = loadJSON(MY_SETS_KEY, []);
+        return Array.isArray(a) ? a.filter(s=>s && typeof s.name === 'string' && Array.isArray(s.items)) : [];
+    }
+    function setMySets(a){ saveJSON(MY_SETS_KEY, a); }
+    function getAllSets(){ return UNIT_SETS.concat(getMySets().map(s=>Object.assign({ mine:true, icon:'⭐' }, s))); }
+    function findSet(id){ if(setsShared && setsShared.id === id) return setsShared; return getAllSets().find(s=>s.id === id) || null; }
+    function setLabel(s){ return s.mine || s.shared ? s.name : `${SPEECH_GRADE_LABEL[s.grade]} ${s.unit} ${s.name}`; }
+
+    // ことば(英語)から 絵じてんの カードを ひく。知らない ことばは すてる(共有URLから 変な画像パスを 入れさせない)
+    function itemForWord(w){
+        const e = getSearchIndex().find(x=>x.word === w) || getSearchIndex().find(x=>x.lower === String(w).toLowerCase());
+        return e ? e.s : null;
+    }
+    function setShareURL(s){
+        const words = s.items.map(x=>parseItem(x).word);
+        const base = location.href.split('#')[0];
+        return base + '#set=' + encodeURIComponent(s.name) + '/' + words.map(encodeURIComponent).join(',');
+    }
+    function parseSharedSet(hash){
+        const body = hash.slice('set='.length);
+        const at = body.indexOf('/');
+        if(at < 0) return null;
+        let name = '';
+        try{ name = decodeURIComponent(body.slice(0, at)).slice(0, 40); }catch(e){ return null; }
+        const items = uniqueItems(body.slice(at + 1).split(',').map(w=>{ try{ return itemForWord(decodeURIComponent(w)); }catch(e){ return null; } }).filter(Boolean));
+        if(!items.length) return null;
+        return { id:'shared', shared:true, icon:'🔗', name: name || 'もらったセット', items };
+    }
+
+    function openSetsView(tab){
+        ['grade-select-view','home-view','print-view','search-view'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+        document.getElementById('sets-view').classList.remove('hidden');
+        setsTab = tab || setsTab || (currentGrade && allData[currentGrade] ? currentGrade : 'grade5');
+        setEditor = null;
+        updateNavButtons();
+        speechSynthesis.cancel();
+        renderSets();
+        window.scrollTo(0,0);
+    }
+    function renderSets(){
+        const tabs = document.getElementById('sets-tabs');
+        tabs.innerHTML = '';
+        [['grade3','3年'],['grade4','4年'],['grade5','5年'],['grade6','6年'],['mine','⭐ じぶんの']].forEach(([k,label])=>{
+            const b = el('button','pv-chip' + (setsTab === k ? ' active' : ''), label + (k === 'mine' ? ` (${getMySets().length})` : ''));
+            b.onclick = ()=>{ setsTab = k; setsOpenId = null; renderSets(); };
+            tabs.appendChild(b);
+        });
+        const list = document.getElementById('sets-list');
+        list.innerHTML = '';
+        const sets = setsTab === 'mine' ? getAllSets().filter(s=>s.mine) : UNIT_SETS.filter(s=>s.grade === setsTab);
+        if(!sets.length){
+            list.appendChild(el('div','search-hint', setsTab === 'mine'
+                ? 'まだ ありません。「➕ セットを つくる」か、いんさつ画面の「💾 セットに ほぞん」で つくれます'
+                : 'この学年の セットは ありません'));
+            list.firstChild.style.gridColumn = '1/-1';
+        }
+        sets.forEach(s=>list.appendChild(setCard(s)));
+        renderSetDetail();
+    }
+    function setCard(s){
+        const c = el('button','set-card' + (s.mine ? ' mine' : ''));
+        c.dataset.id = s.id;
+        const top = el('div','set-card-top');
+        top.appendChild(el('div','set-ico', s.icon || '📚'));
+        const t = el('div');
+        if(!s.mine && !s.shared) t.appendChild(el('div','set-unit', `${SPEECH_GRADE_LABEL[s.grade]} ${s.unit}`));
+        t.appendChild(el('div','set-name', s.name));
+        top.appendChild(t);
+        c.appendChild(top);
+        const th = el('div','set-thumbs');
+        s.items.slice(0, 4).forEach(x=>{ const it = parseItem(x); const im = el('img'); fallbackImg(im, it.word); im.src = it.img; im.loading = 'lazy'; th.appendChild(im); });
+        th.appendChild(el('span','set-n', s.items.length + '語'));
+        c.appendChild(th);
+        c.onclick = ()=>{ setsOpenId = s.id; setEditor = null; renderSetDetail(); window.scrollTo(0,0); };
+        return c;
+    }
+    function renderSetDetail(){
+        const box = document.getElementById('sets-detail');
+        box.innerHTML = '';
+        if(setEditor){ renderSetEditor(box); return; }
+        const s = setsOpenId ? findSet(setsOpenId) : null;
+        if(!s) return;
+        const d = el('div','set-detail');
+        const h = el('h3', null, (s.icon || '📚') + ' ' + setLabel(s));
+        d.appendChild(h);
+        if(s.app) d.appendChild(el('div','set-unit', 'アプリ: ' + s.app));
+        if(s.shared) d.appendChild(el('div','pv-note', 'URLで もらった セットです。「💾 ほぞん」すると この端末の「じぶんの」に 入ります'));
+        const words = el('div','set-words');
+        s.items.forEach(x=>{
+            const it = parseItem(x);
+            const w = el('div','set-word'); w.title = it.word;
+            const im = el('img'); fallbackImg(im, it.word); im.src = it.img; im.loading = 'lazy';
+            w.appendChild(im);
+            words.appendChild(w);
+        });
+        d.appendChild(words);
+        const act = el('div','set-actions');
+        const add = (label, cls, fn)=>{ const b = el('button','set-btn' + (cls ? ' ' + cls : ''), label); b.onclick = fn; act.appendChild(b); return b; };
+        add('▶ このセットで 学ぶ・あそぶ', 'main', ()=>useSet(s));
+        add('🖨 いんさつ', '', ()=>openPrintView(s.items.slice(), s.mine || s.shared ? s.name : `${s.unit} ${s.name}`));
+        if(s.shared) add('💾 ほぞん', 'main', ()=>{ saveSetCopy(s, s.name); });
+        else if(s.mine){
+            add('✏ なおす', '', ()=>openSetEditor(s));
+            add('🔗 共有URL', '', ()=>showSetShare(d, s));
+            add('🗑 けす', 'warn', ()=>{
+                if(!confirm(`「${s.name}」を けしますか？`)) return;
+                setMySets(getMySets().filter(x=>x.id !== s.id)); setsOpenId = null; renderSets();
+            });
+        } else {
+            add('📋 コピーして じぶんの セットに', '', ()=>saveSetCopy(s, `${s.name}（${SPEECH_GRADE_LABEL[s.grade]}）`));
+        }
+        add('とじる', '', ()=>{ setsOpenId = null; if(s.shared) setsShared = null; renderSetDetail(); });
+        d.appendChild(act);
+        box.appendChild(d);
+    }
+    function showSetShare(box, s){
+        let row = box.querySelector('.set-share');
+        if(row){ row.remove(); return; }
+        row = el('div','set-share');
+        const inp = el('input'); inp.readOnly = true; inp.value = setShareURL(s);
+        const copy = el('button','set-btn','コピー');
+        copy.onclick = ()=>{
+            inp.select();
+            const done = ()=>{ copy.textContent = 'コピーしました'; };
+            if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(done, ()=>{ try{ document.execCommand('copy'); done(); }catch(e){} });
+            else { try{ document.execCommand('copy'); done(); }catch(e){} }
+        };
+        row.append(inp, copy);
+        const onGAS = location.hostname.endsWith('googleusercontent.com');
+        row.appendChild(el('div','pv-note', onGAS
+            ? 'Google Apps Script 版では このURLは そのまま ひらけません。「📥 URL・コードから よみこむ」に はりつけて つかってください'
+            : 'このURLを ひらくと、同じ セットが 見られます（ことばの なまえだけが 入っています）。「📥 URL・コードから よみこむ」に はりつけても よみこめます'));
+        box.appendChild(row);
+    }
+    // 共有URL(または その #set= の あと)を はりつけて よみこむ。GAS 版のように URL の # が とどかない ときに つかう
+    function importSetCode(){
+        const text = (prompt('共有URL か コードを はりつけてね') || '').trim();
+        if(!text) return;
+        const at = text.indexOf('set=');
+        const shared = parseSharedSet(at >= 0 ? text.slice(at) : 'set=' + text);
+        if(!shared){ alert('よみこめませんでした。URL を さいごまで コピーしたか たしかめてね'); return; }
+        setsShared = shared; setsOpenId = 'shared'; setEditor = null;
+        renderSetDetail();
+        window.scrollTo(0,0);
+    }
+    function newSetId(){ return 'my' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+    function saveSetCopy(s, name){
+        const mine = getMySets();
+        const n = { id:newSetId(), name:(name || s.name).slice(0, 40), items:uniqueItems(s.items) };
+        mine.push(n); setMySets(mine);
+        if(s.shared){ setsShared = null; history.replaceState(null, '', location.pathname + location.search); }
+        setsTab = 'mine'; setsOpenId = n.id;
+        renderSets();
+        showOverlay('💾','ほぞん したよ！');
+    }
+    // いんさつ画面の ことばを そのまま セットに する
+    function savePrintSelAsSet(){
+        const items = getPrintSel();
+        if(!items.length) return;
+        const name = (prompt('セットの なまえ', printTitle || 'じぶんの セット') || '').trim();
+        if(!name) return;
+        const mine = getMySets();
+        mine.push({ id:newSetId(), name:name.slice(0, 40), items });
+        setMySets(mine);
+        showOverlay('💾','セットに ほぞん したよ！');
+    }
+
+    // ── セットを つくる・なおす ──
+    function openSetEditor(s){
+        setEditor = { id: s && s.mine ? s.id : null, name: s ? s.name : '', items: s ? s.items.slice() : [], q:'', grade: setsTab && allData[setsTab] ? setsTab : 'grade5' };
+        renderSetDetail();
+        window.scrollTo(0,0);
+    }
+    function renderSetEditor(box){
+        const E = setEditor;
+        const d = el('div','set-detail');
+        d.appendChild(el('h3', null, E.id ? '✏ セットを なおす' : '➕ セットを つくる'));
+        const nr = el('div','pv-row');
+        nr.appendChild(el('span','pv-label','なまえ'));
+        const name = el('input','pv-input'); name.id = 'set-name-input'; name.maxLength = 40; name.value = E.name; name.placeholder = 'れい: 5年 Unit3 しごと';
+        name.oninput = ()=>{ E.name = name.value; saveBtn.disabled = !(E.name.trim() && E.items.length); };
+        nr.appendChild(name);
+        d.appendChild(nr);
+        d.appendChild(el('div','pv-step', `えらんだ ことば ${E.items.length}語（タップで はずす）`));
+        const cur = el('div','set-words');
+        E.items.forEach(x=>{
+            const it = parseItem(x);
+            const w = el('div','set-word del'); w.title = it.word;
+            const im = el('img'); fallbackImg(im, it.word); im.src = it.img; w.appendChild(im);
+            w.onclick = ()=>{ E.items = E.items.filter(y=>y !== x); renderSetDetail(); };
+            cur.appendChild(w);
+        });
+        if(!E.items.length){ const n = el('div','pv-note','下から ことばを えらんでね'); n.style.gridColumn = '1/-1'; cur.appendChild(n); }
+        d.appendChild(cur);
+        // 足す: 英語で さがす / 学年のカテゴリーから
+        d.appendChild(el('div','pv-step','ことばを たす'));
+        const sr = el('div','pv-row');
+        const q = el('input','pv-input'); q.id = 'set-search-input'; q.placeholder = 'えいごで さがす'; q.value = E.q; q.autocomplete = 'off';
+        sr.appendChild(q);
+        d.appendChild(sr);
+        const gr = el('div','pv-row');
+        [['grade3','3年'],['grade4','4年'],['grade5','5年'],['grade6','6年']].forEach(([g,label])=>{
+            const b = el('button','pv-chip' + (g === E.grade && !E.q ? ' active' : ''), label);
+            b.onclick = ()=>{ E.grade = g; E.q = ''; E.cat = null; renderSetDetail(); };
+            gr.appendChild(b);
+        });
+        d.appendChild(gr);
+        const cr = el('div','pv-row');
+        const data = allData[E.grade];
+        Object.keys(data).forEach(k=>{
+            const b = el('button','pv-chip' + (k === E.cat && !E.q ? ' active' : ''), data[k].label_en);
+            b.onclick = ()=>{ E.cat = k; E.q = ''; renderSetDetail(); };
+            cr.appendChild(b);
+        });
+        if(!E.q) d.appendChild(cr);
+        const pool = el('div','set-words');
+        pool.id = 'set-pool';
+        const fill = ()=>{
+            pool.innerHTML = '';
+            const have = new Set(E.items.map(x=>parseItem(x).word));
+            const src = E.q ? searchWords(E.q).slice(0, 60).map(e=>e.s) : (E.cat ? data[E.cat].items : []);
+            if(!src.length){ const n = el('div','pv-note', E.q ? 'みつからなかったよ' : 'カテゴリーを えらぶか、えいごで さがしてね'); n.style.gridColumn = '1/-1'; pool.appendChild(n); return; }
+            if(!E.q && E.cat){
+                const all = el('button','set-btn','この カテゴリーを ぜんぶ たす');
+                all.style.gridColumn = '1/-1';
+                all.onclick = ()=>{ E.items = uniqueItems(E.items.concat(data[E.cat].items)); renderSetDetail(); };
+                pool.appendChild(all);
+            }
+            src.forEach(x=>{
+                const it = parseItem(x);
+                const w = el('div','set-word pick' + (have.has(it.word) ? ' on' : '')); w.title = it.word;
+                const im = el('img'); fallbackImg(im, it.word); im.src = it.img; im.loading = 'lazy'; w.appendChild(im);
+                w.onclick = ()=>{
+                    if(have.has(it.word)) E.items = E.items.filter(y=>parseItem(y).word !== it.word);
+                    else E.items = E.items.concat([x]);
+                    const y = window.scrollY; renderSetDetail(); window.scrollTo(0, y);
+                    const qi = document.getElementById('set-search-input'); if(E.q && qi){ qi.focus(); }
+                };
+                pool.appendChild(w);
+            });
+        };
+        q.oninput = ()=>{ const had = !!E.q; E.q = q.value; if(had !== !!E.q){ renderSetDetail(); const qi = document.getElementById('set-search-input'); qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); } else fill(); };
+        fill();
+        d.appendChild(pool);
+        const act = el('div','set-actions');
+        const saveBtn = el('button','set-btn main','💾 ほぞん');
+        saveBtn.disabled = !(E.name.trim() && E.items.length);
+        saveBtn.onclick = ()=>{
+            const mine = getMySets();
+            const rec = { id: E.id || newSetId(), name: E.name.trim().slice(0, 40), items: uniqueItems(E.items) };
+            const at = mine.findIndex(x=>x.id === rec.id);
+            if(at >= 0) mine[at] = rec; else mine.push(rec);
+            setMySets(mine);
+            setEditor = null; setsTab = 'mine'; setsOpenId = rec.id;
+            renderSets();
+            showOverlay('💾','ほぞん したよ！');
+        };
+        const cancel = el('button','set-btn','やめる');
+        cancel.onclick = ()=>{ setEditor = null; renderSetDetail(); };
+        act.append(saveBtn, cancel);
+        d.appendChild(act);
+        box.appendChild(d);
+    }
+
+    // セットを えらぶと、その ことばだけの「カテゴリー」として 学ぶ・練習・ゲームの 画面を ひらく
+    function useSet(s){
+        const key = 'set_' + s.id;
+        const label = s.mine || s.shared ? s.name : `${s.unit} ${s.name}`;
+        currentGrade = (s.grade && allData[s.grade]) ? s.grade : null;
+        dictionary = { [key]: { label_en: label, label_jp: s.mine || s.shared ? 'じぶんの セット' : `${SPEECH_GRADE_LABEL[s.grade]} ${s.app || ''}`, icon: '', group: 'grp-5', items: s.items.slice() } };
+        document.getElementById('sets-view').classList.add('hidden');
+        document.getElementById('home-view').classList.remove('hidden');
+        document.getElementById('grade-title').innerText = '📚 ' + label;
+        switchMode(mode === 'quiz' || mode === 'game' ? mode : 'study');
+        renderCategories();
+        updateNavButtons();
+        window.scrollTo(0,0);
+    }
+
     // Terms Modal
     function openTerms(){ document.getElementById('terms-modal').classList.remove('hidden'); }
     function closeTerms(){ document.getElementById('terms-modal').classList.add('hidden'); }
@@ -2298,10 +4302,25 @@
     // --- ポータルからのクイックアクセス(URLハッシュでモードを直接ひらく) ---
     // 例) #g3(3年生), #g5-game(5年生のゲームタブ), #bank(全学年の単語バンク)
     function routeFromHash(){
-        const h = (location.hash || '').replace('#', '').toLowerCase();
+        const raw = (location.hash || '').replace('#', '');
+        const h = raw.toLowerCase();
         if(!h) return;
         try{
+            // 共有された セット: #set=なまえ/word,word,…  単元セット: #unit=g5_u3  一覧: #sets
+            if(raw.indexOf('set=') === 0){
+                const shared = parseSharedSet(raw);
+                goTop();
+                setsShared = shared;
+                openSetsView('mine');
+                if(shared){ setsOpenId = 'shared'; renderSetDetail(); }
+                return;
+            }
+            if(h === 'sets'){ goTop(); openSetsView(); return; }
+            const u = h.match(/^unit=(g[3-6]_u\w+)$/);
+            if(u){ const us = UNIT_SETS.find(x=>x.id === u[1]); goTop(); openSetsView(us ? us.grade : null); if(us){ setsOpenId = us.id; renderSetDetail(); } return; }
             if(h === 'bank'){ goTop(); openBankMenu(); return; }
+            if(h === 'print'){ goTop(); openPrintView(); return; }
+            if(h === 'search'){ goTop(); openSearchView(); return; }
             const m = h.match(/^g([3-6])(?:-(study|quiz|game))?$/);
             if(m){
                 goTop();
